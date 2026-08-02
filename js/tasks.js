@@ -578,13 +578,17 @@ let taskInterface = {
     start = new Date(task.start); // read from DB
     stop = new Date(); // now
     dif = Number(task.time) + Math.floor((stop.getTime() - start.getTime()) / 1000); // time diff in seconds
-    $('#item' + task.id + ' .timer').text(taskInterface.hms(dif));
+
+    let elapsed = Math.floor((stop.getTime() - start.getTime()) / 1000);
+    let min_seconds = taskInterface.options?.min_timer_seconds || 0;
+    let final_time = (elapsed < min_seconds) ? task.time : Number(dif);
+    $('#item' + task.id + ' .timer').text(taskInterface.hms(final_time));
 
     // update record
     await tasks.update(
       {
         running: 0,
-        time: Number(dif)
+        time: final_time
       },
       {
         id: task.id

@@ -154,6 +154,7 @@ p.buttons {
 ----------------------------------------------------------------------------- */
 
 input[type=text],
+input[type=number],
 select,
 textarea {
   border: solid 1px #D6D6BE;
