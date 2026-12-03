@@ -37,22 +37,53 @@
             <label class="check"><input type="checkbox" name="group_by_project"> <span data-i18n="groupByProject">Group tasks by project</span></label>
         </div>
         <div class="field">
-            <label class="check"><input type="checkbox" name="project_colors"> <span data-i18n="colorByProject">Color tasks by project</span></label>
+            <label class="check"><input type="checkbox" name="badge_time"> <span data-i18n="badgeTime">Show the running time on the toolbar icon</span></label>
         </div>
         <div class="field row">
             <label for="running_color" data-i18n="runningColor">Running task color</label>
             <input type="color" id="running_color" name="running_color">
-            <button type="button" class="link" id="reset-color" data-i18n="defaultColor">Default</button>
+            <button type="button" class="link" data-reset-color="running_color" data-i18n="defaultColor">Default</button>
+        </div>
+        <div class="field row">
+            <label for="hover_color" data-i18n="hoverColor">Highlight color</label>
+            <input type="color" id="hover_color" name="hover_color">
+            <button type="button" class="link" data-reset-color="hover_color" data-i18n="defaultColor">Default</button>
         </div>
     </fieldset>
 
     <fieldset>
+        <legend data-i18n="sectionProjectColors">Project colors</legend>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="project_colors"> <span data-i18n="colorByProject">Color tasks by project</span></label>
+        </div>
+        <div id="project-colors"></div>
+    </fieldset>
+
+    <fieldset>
         <legend data-i18n="sectionTimer">Timer</legend>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="single_task"> <span data-i18n="singleTask">Only one task can run at a time</span></label>
+        </div>
         <div class="field row">
             <label for="min_timer_seconds" data-i18n="minSeconds">Ignore sessions shorter than (seconds)</label>
             <input type="number" id="min_timer_seconds" name="min_timer_seconds" min="0" max="3600" step="1">
         </div>
         <p class="hint" data-i18n="minSecondsHint">Stopping a timer sooner than this puts it back to its previous time. 0 turns this off.</p>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="countdown_notify"> <span data-i18n="countdownNotify">Show a notification when a countdown ends</span></label>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend data-i18n="sectionIdle">Idle detection</legend>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="idle_detection"> <span data-i18n="idleDetection">Offer to remove the time I was away from the computer</span></label>
+        </div>
+        <div class="field row">
+            <label for="idle_minutes" data-i18n="idleAfter">Away after</label>
+            <select id="idle_minutes" name="idle_minutes"></select>
+        </div>
+        <p class="hint" data-i18n="idleHint">Counts the computer as idle without keyboard or mouse input, or when it is locked.</p>
     </fieldset>
 
     <fieldset>
