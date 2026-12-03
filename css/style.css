@@ -13,6 +13,7 @@
   --accent: #2e7d32;
   --danger: #a90329;
   --error-bg: #f8d7da;
+  --warning-bg: #fff3cd;
   --button-bg: #fff;
   --button-border: #ddd;
 }
@@ -32,6 +33,7 @@
     --accent: #81c784;
     --danger: #ef9a9a;
     --error-bg: #4a2227;
+    --warning-bg: #45391a;
     --button-bg: #2f3035;
     --button-border: #45464c;
   }
@@ -229,7 +231,7 @@ button {
 }
 
 .task:hover {
-  background: var(--hover);
+  background: var(--hover-custom, var(--hover));
 }
 
 .task.running {
@@ -260,7 +262,8 @@ button {
 .task-actions {
   margin-top: .1rem;
   display: flex;
-  gap: .4rem;
+  flex-wrap: wrap;
+  gap: .1rem .4rem;
 }
 
 .link {
@@ -293,6 +296,51 @@ button {
   font-size: 16px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.timer.counting-down::before {
+  content: "\23F3";
+  margin-right: .2rem;
+  font-size: 12px;
+}
+
+.task.archived {
+  opacity: .6;
+}
+
+.task.archived:hover {
+  opacity: 1;
+}
+
+/* +5 / -5, shown when the row is hovered or focused */
+.adjust {
+  display: flex;
+  gap: 2px;
+  visibility: hidden;
+}
+
+.task:hover .adjust,
+.task:focus-within .adjust {
+  visibility: visible;
+}
+
+.adjust-button {
+  min-width: 26px;
+  height: 20px;
+  padding: 0 .25rem;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: var(--button-bg);
+  border: 1px solid var(--button-border);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.adjust-button:hover {
+  color: var(--fg);
+  border-color: var(--muted);
 }
 
 /* Play / pause button, drawn with borders like v2 */
@@ -386,6 +434,22 @@ textarea:focus {
   overflow-wrap: anywhere;
 }
 
+.banner {
+  margin: .5rem .75rem 0;
+  padding: .5rem .6rem;
+  background: var(--warning-bg);
+  border-radius: 4px;
+}
+
+.banner p {
+  margin: 0;
+}
+
+.banner .buttons {
+  justify-content: flex-start;
+  margin-top: .5rem;
+}
+
 .error {
   margin: .5rem .75rem 0;
   padding: .4rem .6rem;
@@ -398,12 +462,18 @@ textarea:focus {
 
 #footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   padding: .35rem .75rem;
   background: var(--bar);
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+#earnings {
+  flex-basis: 100%;
+  text-align: right;
 }
 
 /* Options page
@@ -470,6 +540,10 @@ body.options {
   color: var(--muted);
 }
 
+.options .hint + .field {
+  margin-top: .6rem;
+}
+
 .options .status {
   min-height: 1.4em;
   margin: 0 0 .5rem;
@@ -479,6 +553,14 @@ body.options {
 
 .options .status.error-text {
   color: var(--danger);
+}
+
+.options .project-color {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .35rem;
+  font-size: 13px;
 }
 
 .options .credits {

@@ -1,27 +1,35 @@
-import { toggleTask } from './lib/actions.js';
+import { adjust, discardIdle, setArchived, toggleTask } from './lib/actions.js';
 import { sessionsCsv, summaryCsv } from './lib/csv.js';
+import { formatEarnings, taskEarnings } from './lib/earnings.js';
 import { setupI18n } from './lib/i18n.js';
 import { migrate } from './lib/migrate.js';
 import { getSettings, isSettingKey } from './lib/settings.js';
 import { isLogKey, isTaskKey, TaskStore } from './lib/store.js';
 import {
-  createTask, elapsed, groupByProject, projectColor, resetTask, secondsToday, sortTasks, totalSeconds, updateTask,
+  countdownEnd, createTask, elapsed, groupByProject, projectColor, remainingSeconds, resetTask, secondsToday,
+  sortTasks, totalSeconds, updateTask,
 } from './lib/tasks.js';
-import { fileStamp, formatDuration, parseDuration } from './lib/time.js';
+import { fileStamp, formatClock, formatDuration, parseDuration } from './lib/time.js';
 
 const store = new TaskStore(chrome.storage);
+const local = chrome.storage.local;
 const $ = (selector) => document.querySelector(selector);
+
+const ADJUST_SECONDS = 5 * 60;
+const FLAG_KEYS = ['idle_pending'];
 
 const state = {
   t: (key) => key,
   settings: null,
   tasks: [],
   logs: {},
-  /** id -> { task, timer } for the rendered rows, so the clock only touches running rows */
+  idlePending: null,
+  /** id -> { task, timer, meta } for the rendered rows, so the clock only touches what changes */
   rows: new Map(),
   groups: [],
   editing: null,
   editingTime: '',
+  editingCountdown: '',
   confirm: null,
 };
 
@@ -45,9 +53,12 @@ async function init() {
   // are picked up by the refresh at the end of init.
   chrome.storage.onChanged.addListener(onStorageChanged);
 
-  await migrate({ local: chrome.storage.local });
-  state.settings = await getSettings(chrome.storage.local);
+  await migrate({ local });
+  state.settings = await getSettings(local);
   state.t = await setupI18n(state.settings.language);
+
+  // Opening the tracker acknowledges a finished countdown ("END" on the icon).
+  await local.remove('countdown_done');
 
   document.addEventListener('click', onClick);
   $('#task-form').addEventListener('submit', onSaveTask);
@@ -67,7 +78,7 @@ async function init() {
 
 /** Re-reads the settings; a new language needs the page translated again, so it reloads. */
 async function refreshSettings() {
-  const settings = await getSettings(chrome.storage.local);
+  const settings = await getSettings(local);
 
   if (settings.language !== state.settings.language) {
     location.reload();
@@ -79,13 +90,19 @@ async function refreshSettings() {
 }
 
 function applyAppearance() {
-  const color = state.settings.running_color;
-  document.documentElement.style.setProperty('--running', /^#[0-9a-f]{6}$/i.test(color) ? color : '');
-  document.body.classList.toggle('project-colors', state.settings.project_colors);
+  const { settings } = state;
+  const color = (value) => (/^#[0-9a-f]{6}$/i.test(value) ? value : '');
+  document.documentElement.style.setProperty('--running', color(settings.running_color));
+  document.documentElement.style.setProperty('--hover-custom', color(settings.hover_color));
+  document.body.classList.toggle('project-colors', settings.project_colors);
+  $('#toggle-archived').textContent = state.t(settings.show_archived ? 'hideArchived' : 'showArchived');
 }
 
 async function reload() {
-  [state.tasks, state.logs] = await Promise.all([store.list(), store.logs()]);
+  const [tasks, logs, flags] = await Promise.all([store.list(), store.logs(), local.get(FLAG_KEYS)]);
+  state.tasks = tasks;
+  state.logs = logs;
+  state.idlePending = flags.idle_pending ?? null;
   render();
 }
 
@@ -104,7 +121,7 @@ async function onStorageChanged(changes) {
 
   // Changes come from this page, the service worker, the options page or another
   // device; reload once for a burst of them.
-  if (!reloadScheduled && keys.some((key) => isTaskKey(key) || isLogKey(key) || isSettingKey(key))) {
+  if (!reloadScheduled && keys.some((key) => isTaskKey(key) || isLogKey(key) || isSettingKey(key) || FLAG_KEYS.includes(key))) {
     reloadScheduled = true;
     setTimeout(() => {
       reloadScheduled = false;
@@ -116,48 +133,60 @@ async function onStorageChanged(changes) {
 // ---------------------------------------------------------------------------
 // Rendering
 
+const activeTasks = () => state.tasks.filter((task) => !task.archived);
+
 function render() {
   const now = Date.now();
   const { t, settings } = state;
-  const sorted = sortTasks(state.tasks, settings, now);
+  const active = sortTasks(activeTasks(), settings, now);
+  const archived = sortTasks(state.tasks.filter((task) => task.archived), settings, now);
   const fragment = document.createDocumentFragment();
 
   state.rows.clear();
   state.groups = [];
 
-  if (sorted.length === 0) {
+  if (active.length === 0 && (archived.length === 0 || !settings.show_archived)) {
     const empty = document.createElement('p');
     empty.className = 'empty';
     empty.textContent = t('noTasks');
     fragment.append(empty);
   } else if (settings.group_by_project) {
-    for (const group of groupByProject(sorted)) {
-      const header = $('#group-template').content.firstElementChild.cloneNode(true);
-      header.querySelector('.group-name').textContent = group.project || t('noProject');
-      fragment.append(header);
-      state.groups.push({ tasks: group.tasks, timer: header.querySelector('.group-time') });
-      fragment.append(...group.tasks.map(renderTask));
+    for (const group of groupByProject(active)) {
+      fragment.append(renderGroup(group.project || t('noProject'), group.tasks), ...group.tasks.map(renderTask));
     }
   } else {
-    fragment.append(...sorted.map(renderTask));
+    fragment.append(...active.map(renderTask));
+  }
+
+  if (settings.show_archived && archived.length > 0) {
+    fragment.append(renderGroup(`${t('archived')} (${archived.length})`, null), ...archived.map(renderTask));
   }
 
   $('#list').replaceChildren(fragment);
+  renderIdleBanner();
   updateProjectsList();
   updateClock(now);
 }
 
+/** A group header; `tasks` gets a live subtotal, null shows none. */
+function renderGroup(title, tasks) {
+  const header = $('#group-template').content.firstElementChild.cloneNode(true);
+  header.querySelector('.group-name').textContent = title;
+  if (tasks) {
+    state.groups.push({ tasks, timer: header.querySelector('.group-time') });
+  }
+  return header;
+}
+
 function renderTask(task) {
-  const { t } = state;
+  const { t, settings } = state;
   const row = $('#task-template').content.firstElementChild.cloneNode(true);
-  const meta = [task.project, task.rate].filter(Boolean).join(' / ');
-  const color = projectColor(task.project);
+  const color = projectColor(task.project, settings.project_color_map);
 
   row.dataset.id = task.id;
   row.classList.toggle('running', task.running);
+  row.classList.toggle('archived', task.archived);
   row.querySelector('.task-name').textContent = task.name;
-  row.querySelector('.task-meta').textContent = meta;
-  row.querySelector('.task-meta').hidden = meta === '';
 
   if (task.notes) {
     row.querySelector('.task-main').title = task.notes;
@@ -167,22 +196,56 @@ function renderTask(task) {
     row.style.setProperty('--project-color', color);
   }
 
-  const play = row.querySelector('.play');
-  const label = t(task.running ? 'stop' : 'start');
-  play.title = label;
-  play.setAttribute('aria-label', `${label}: ${task.name}`);
-  play.setAttribute('aria-pressed', String(task.running));
+  // Archived tasks can only be edited, brought back or deleted.
+  const remove = task.archived ? ['reset', 'archive', '.adjust', '.play'] : ['unarchive'];
+  for (const name of remove) {
+    row.querySelector(name.startsWith('.') ? name : `[data-action="${name}"]`).remove();
+  }
 
-  state.rows.set(task.id, { task, timer: row.querySelector('.timer') });
+  const play = row.querySelector('.play');
+  if (play) {
+    const label = t(task.running ? 'stop' : 'start');
+    play.title = label;
+    play.setAttribute('aria-label', `${label}: ${task.name}`);
+    play.setAttribute('aria-pressed', String(task.running));
+  }
+
+  state.rows.set(task.id, { task, timer: row.querySelector('.timer'), meta: row.querySelector('.task-meta') });
   return row;
 }
 
+function metaText(task, now) {
+  const parts = [[task.project, task.rate].filter(Boolean).join(' / ')];
+  const earned = taskEarnings(task, now);
+
+  if (earned) {
+    parts.push(earned.rate.format(earned.value));
+  }
+  if (task.countdown > 0) {
+    parts.push(`⏳ ${formatDuration(task.countdown)}`);
+  }
+
+  return parts.filter(Boolean).join(' · ');
+}
+
+let countdownReported = 0;
+
 /** Updates only the text that changes every second. */
 function updateClock(now = Date.now()) {
-  for (const { task, timer } of state.rows.values()) {
-    const text = formatDuration(elapsed(task, now));
+  const { t } = state;
+
+  for (const { task, timer, meta } of state.rows.values()) {
+    const countingDown = task.running && task.countdown > 0;
+    const text = formatDuration(countingDown ? remainingSeconds(task, now) : elapsed(task, now));
+    const info = metaText(task, now);
+
     if (timer.textContent !== text) {
       timer.textContent = text;
+    }
+    timer.classList.toggle('counting-down', countingDown);
+    if (meta.textContent !== info) {
+      meta.textContent = info;
+      meta.hidden = info === '';
     }
   }
 
@@ -190,8 +253,21 @@ function updateClock(now = Date.now()) {
     group.timer.textContent = formatDuration(totalSeconds(group.tasks, now));
   }
 
-  $('#today').textContent = state.t('todayTime', formatDuration(secondsToday(state.tasks, state.logs, now)));
-  $('#total').textContent = state.t('totalTime', formatDuration(totalSeconds(state.tasks, now)));
+  const active = activeTasks();
+  $('#today').textContent = t('todayTime', formatDuration(secondsToday(state.tasks, state.logs, now)));
+  $('#total').textContent = t('totalTime', formatDuration(totalSeconds(active, now)));
+
+  const earnings = formatEarnings(active, now);
+  $('#earnings').hidden = earnings.length === 0;
+  $('#earnings').textContent = earnings.length > 0 ? t('earnedTotal', earnings.join(' · ')) : '';
+
+  // A countdown is over: the service worker stops it and notifies. Wake it once in
+  // case its alarm is late.
+  const ended = state.tasks.some((task) => countdownEnd(task) !== null && countdownEnd(task) <= now);
+  if (ended && now - countdownReported > 5000) {
+    countdownReported = now;
+    chrome.runtime.sendMessage({ type: 'refresh' }).catch(() => {});
+  }
 }
 
 function startClock() {
@@ -200,6 +276,20 @@ function startClock() {
     setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
   };
   tick();
+}
+
+function renderIdleBanner() {
+  const pending = state.idlePending;
+  const banner = $('#idle-banner');
+
+  if (!pending) {
+    banner.hidden = true;
+    return;
+  }
+
+  const seconds = Math.round((pending.to - pending.from) / 1000);
+  $('#idle-message').textContent = state.t('idleMessage', formatClock(pending.from).slice(0, 5), formatClock(pending.to).slice(0, 5), formatDuration(seconds));
+  banner.hidden = false;
 }
 
 function updateProjectsList() {
@@ -221,6 +311,7 @@ function showPanel(panel) {
   hideError();
   closeMenu();
   $('#list').hidden = panel !== null;
+  $('#idle-banner').hidden = panel !== null || !state.idlePending;
   $('#task-form').hidden = panel !== 'task';
   $('#confirm-form').hidden = panel !== 'confirm';
 }
@@ -237,6 +328,8 @@ function openTaskForm(task = null) {
   form.reset();
   form.classList.toggle('editing', task !== null);
   state.editing = task?.id ?? null;
+  state.editingCountdown = task?.countdown ? formatDuration(task.countdown) : '';
+  form.elements.countdown.value = state.editingCountdown;
 
   if (task) {
     state.editingTime = formatDuration(elapsed(task));
@@ -291,7 +384,7 @@ async function onClick(event) {
 
   const id = button.closest('[data-id]')?.dataset.id;
   const task = id ? state.tasks.find((item) => item.id === id) : null;
-  const { t } = state;
+  const { t, settings } = state;
 
   try {
     switch (button.dataset.action) {
@@ -302,10 +395,22 @@ async function onClick(event) {
         showList();
         break;
       case 'toggle':
-        await toggleTask(store, id, state.settings);
+        await toggleTask(store, id, settings);
+        break;
+      case 'minus':
+        await adjust(store, id, -ADJUST_SECONDS);
+        break;
+      case 'plus':
+        await adjust(store, id, ADJUST_SECONDS);
         break;
       case 'edit':
         openTaskForm(task);
+        break;
+      case 'archive':
+        await setArchived(store, id, true, settings);
+        break;
+      case 'unarchive':
+        await setArchived(store, id, false, settings);
         break;
       case 'reset':
         askConfirm(t('confirmReset', task.name), t('reset'), async () => {
@@ -329,6 +434,17 @@ async function onClick(event) {
       case 'delete-all':
         askConfirm(t('confirmDeleteAll'), t('deleteAll'), () => store.removeAll());
         break;
+      case 'toggle-archived':
+        closeMenu();
+        await local.set({ show_archived: !settings.show_archived });
+        break;
+      case 'idle-discard':
+        await discardIdle(store, state.idlePending);
+        await local.remove('idle_pending');
+        break;
+      case 'idle-keep':
+        await local.remove('idle_pending');
+        break;
       case 'export-summary':
         closeMenu();
         download(`SimpleTimeTracker_${fileStamp(Date.now())}.csv`, summaryCsv(state.tasks));
@@ -349,6 +465,12 @@ async function onClick(event) {
   }
 }
 
+/** Reads the countdown field: "" for none, else seconds, or null when it is not a duration. */
+function readCountdown(input) {
+  const text = input.value.trim();
+  return text === '' ? 0 : parseDuration(text);
+}
+
 async function onSaveTask(event) {
   event.preventDefault();
   const { elements } = event.target;
@@ -360,11 +482,18 @@ async function onSaveTask(event) {
     return;
   }
 
+  const countdown = readCountdown(elements.countdown);
+  if (countdown === null) {
+    showError(state.t('errorInvalidCountdown'));
+    elements.countdown.focus();
+    return;
+  }
+
   try {
     const now = Date.now();
 
     if (state.editing === null) {
-      await store.save([createTask({ name, project: elements.project.value }, now)]);
+      await store.save([createTask({ name, project: elements.project.value, countdown }, now)]);
     } else {
       const task = await store.get(state.editing);
       if (!task) {
@@ -373,6 +502,10 @@ async function onSaveTask(event) {
       }
 
       const fields = { name, project: elements.project.value, rate: elements.rate.value, notes: elements.notes.value };
+
+      if (elements.countdown.value.trim() !== state.editingCountdown) {
+        fields.countdown = countdown;
+      }
 
       if (elements.time.value.trim() !== state.editingTime) {
         const seconds = parseDuration(elements.time.value);

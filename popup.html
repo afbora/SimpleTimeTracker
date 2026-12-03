@@ -20,12 +20,22 @@
     <button type="button" data-action="export-summary" data-i18n="exportSummary">Export tasks (CSV)</button>
     <button type="button" data-action="export-sessions" data-i18n="exportSessions">Export sessions (CSV)</button>
     <hr>
+    <button type="button" data-action="toggle-archived" id="toggle-archived"></button>
+    <hr>
     <button type="button" data-action="reset-all" data-i18n="resetAll">Reset all</button>
     <button type="button" data-action="delete-all" class="danger" data-i18n="deleteAll">Delete all</button>
 </div>
 
 <main id="content">
     <p id="error" class="error" role="alert" hidden></p>
+
+    <div id="idle-banner" class="banner" role="alert" hidden>
+        <p id="idle-message"></p>
+        <div class="buttons">
+            <button type="button" class="button" data-action="idle-discard" data-i18n="idleDiscard">Remove that time</button>
+            <button type="button" class="button" data-action="idle-keep" data-i18n="idleKeep">Keep it</button>
+        </div>
+    </div>
 
     <section id="list"></section>
 
@@ -42,6 +52,10 @@
         <div class="field edit-only">
             <label for="task-time" data-i18n="taskTime">Time</label>
             <input type="text" id="task-time" name="time" data-i18n-placeholder="timeHint">
+        </div>
+        <div class="field">
+            <label for="task-countdown" data-i18n="countdown">Countdown</label>
+            <input type="text" id="task-countdown" name="countdown" data-i18n-placeholder="countdownHint">
         </div>
         <div class="field edit-only">
             <label for="task-rate" data-i18n="hourlyRate">Hourly rate</label>
@@ -69,6 +83,7 @@
 <footer id="footer">
     <span>v<span id="version"></span></span>
     <span><span id="today"></span> &middot; <span id="total"></span></span>
+    <span id="earnings" hidden></span>
 </footer>
 
 <template id="task-template">
@@ -79,8 +94,14 @@
             <div class="task-actions">
                 <button type="button" class="link" data-action="edit" data-i18n="edit">Edit</button>
                 <button type="button" class="link" data-action="reset" data-i18n="reset">Reset</button>
+                <button type="button" class="link" data-action="archive" data-i18n="archive">Archive</button>
+                <button type="button" class="link" data-action="unarchive" data-i18n="unarchive">Unarchive</button>
                 <button type="button" class="link danger" data-action="delete" data-i18n="delete">Delete</button>
             </div>
+        </div>
+        <div class="adjust">
+            <button type="button" class="adjust-button" data-action="minus" data-i18n-title="subtractFive" data-i18n-label="subtractFive">&minus;5</button>
+            <button type="button" class="adjust-button" data-action="plus" data-i18n-title="addFive" data-i18n-label="addFive">+5</button>
         </div>
         <span class="timer"></span>
         <button type="button" class="play" data-action="toggle"></button>
