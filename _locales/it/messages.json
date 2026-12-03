@@ -1,0 +1,266 @@
+{
+  "extName": {
+    "message": "Simple Time Tracker"
+  },
+  "extDescription": {
+    "message": "Inizia subito a tracciare il tempo dedicato alle tue attività. Nessuna registrazione, nessun permesso o funzione superflua."
+  },
+  "cmdToggle": {
+    "message": "Metti in pausa o riprendi il cronometro"
+  },
+  "cmdOpen": {
+    "message": "Apri Simple Time Tracker"
+  },
+  "newTask": {
+    "message": "Nuova"
+  },
+  "openWindow": {
+    "message": "Apri in una finestra separata"
+  },
+  "options": {
+    "message": "Opzioni"
+  },
+  "more": {
+    "message": "Altro"
+  },
+  "exportSummary": {
+    "message": "Esporta attività (CSV)"
+  },
+  "exportSessions": {
+    "message": "Esporta sessioni (CSV)"
+  },
+  "resetAll": {
+    "message": "Azzera tutto"
+  },
+  "deleteAll": {
+    "message": "Elimina tutto"
+  },
+  "noTasks": {
+    "message": "Ancora nessuna attività."
+  },
+  "noProject": {
+    "message": "Senza progetto"
+  },
+  "taskName": {
+    "message": "Nome attività"
+  },
+  "projectName": {
+    "message": "Nome progetto"
+  },
+  "taskTime": {
+    "message": "Tempo"
+  },
+  "timeHint": {
+    "message": "es. 1:30:00, 90m o 1h 30m"
+  },
+  "hourlyRate": {
+    "message": "Tariffa oraria"
+  },
+  "notes": {
+    "message": "Note"
+  },
+  "save": {
+    "message": "Salva"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "edit": {
+    "message": "Modifica"
+  },
+  "reset": {
+    "message": "Azzera"
+  },
+  "delete": {
+    "message": "Elimina"
+  },
+  "start": {
+    "message": "Avvia"
+  },
+  "stop": {
+    "message": "Ferma"
+  },
+  "todayTime": {
+    "message": "Oggi $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "totalTime": {
+    "message": "Totale $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "confirmReset": {
+    "message": "Azzerare il tempo e la cronologia delle sessioni di «$name$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmDelete": {
+    "message": "Eliminare «$name$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmResetAll": {
+    "message": "Azzerare il tempo e la cronologia delle sessioni di tutte le attività?"
+  },
+  "confirmDeleteAll": {
+    "message": "Eliminare tutte le attività? L’operazione non può essere annullata."
+  },
+  "errorNameRequired": {
+    "message": "Il nome dell’attività è obbligatorio."
+  },
+  "errorInvalidTime": {
+    "message": "Inserisci il tempo come 1:30:00, 90m o 1h 30m."
+  },
+  "errorSave": {
+    "message": "Salvataggio non riuscito: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "errorSyncQuota": {
+    "message": "Lo spazio di sincronizzazione è pieno. Elimina alcune attività o disattiva la sincronizzazione nelle opzioni."
+  },
+  "optionsTitle": {
+    "message": "Opzioni di Simple Time Tracker"
+  },
+  "language": {
+    "message": "Lingua"
+  },
+  "languageAuto": {
+    "message": "Lingua del browser"
+  },
+  "sectionDisplay": {
+    "message": "Visualizzazione"
+  },
+  "dynamicOrdering": {
+    "message": "Mostra prima le attività in corso"
+  },
+  "sortBy": {
+    "message": "Ordina per"
+  },
+  "sortCreated": {
+    "message": "Ordine di creazione"
+  },
+  "sortName": {
+    "message": "Nome"
+  },
+  "sortProject": {
+    "message": "Progetto"
+  },
+  "sortStart": {
+    "message": "Ultimo avvio"
+  },
+  "sortTime": {
+    "message": "Tempo"
+  },
+  "sortDirection": {
+    "message": "Direzione"
+  },
+  "ascending": {
+    "message": "Crescente"
+  },
+  "descending": {
+    "message": "Decrescente"
+  },
+  "groupByProject": {
+    "message": "Raggruppa le attività per progetto"
+  },
+  "colorByProject": {
+    "message": "Colora le attività per progetto"
+  },
+  "runningColor": {
+    "message": "Colore dell’attività in corso"
+  },
+  "defaultColor": {
+    "message": "Predefinito"
+  },
+  "sectionTimer": {
+    "message": "Cronometro"
+  },
+  "minSeconds": {
+    "message": "Ignora le sessioni più brevi di (secondi)"
+  },
+  "minSecondsHint": {
+    "message": "Se il cronometro viene fermato prima, torna al tempo precedente. 0 disattiva l’opzione."
+  },
+  "sectionSync": {
+    "message": "Sincronizzazione"
+  },
+  "syncEnabled": {
+    "message": "Sincronizza le attività tra i browser Chrome con lo stesso account"
+  },
+  "syncHint": {
+    "message": "Usa la sincronizzazione di Chrome, senza un account separato. La cronologia delle sessioni resta su ogni dispositivo."
+  },
+  "syncFailed": {
+    "message": "Impossibile modificare la sincronizzazione: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "sectionShortcuts": {
+    "message": "Scorciatoie da tastiera"
+  },
+  "shortcutNotSet": {
+    "message": "non impostata"
+  },
+  "configureShortcuts": {
+    "message": "Modifica scorciatoie"
+  },
+  "sectionBackup": {
+    "message": "Backup"
+  },
+  "backupDownload": {
+    "message": "Scarica backup"
+  },
+  "backupRestore": {
+    "message": "Ripristina backup"
+  },
+  "backupRestored": {
+    "message": "$count$ attività ripristinate.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "backupInvalid": {
+    "message": "Questo file non è un backup di Simple Time Tracker."
+  },
+  "saved": {
+    "message": "Salvato."
+  },
+  "developer": {
+    "message": "Sviluppatore"
+  },
+  "contribute": {
+    "message": "Contribuisci su GitHub"
+  },
+  "buyCoffee": {
+    "message": "Offrimi un caffè"
+  }
+}

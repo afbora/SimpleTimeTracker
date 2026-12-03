@@ -1,25 +1,45 @@
 {
-  "name": "Simple Time Tracker",
-  "update_url": "https://clients2.google.com/service/update2/crx",
-  "description": "Start tracking it right now with Simple Time Tracker. No need any registration, permissions or unnecessary features.",
-  "version": "2.3.0",
   "manifest_version": 3,
-  "options_ui": {
-    "page": "options.html",
-    "open_in_tab": false
-  },
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
-  },
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
+  "version": "3.0.0",
+  "default_locale": "en",
+  "minimum_chrome_version": "116",
+  "update_url": "https://clients2.google.com/service/update2/crx",
   "icons": {
+    "32": "stt32x32.png",
     "128": "stt128x128.png"
   },
   "permissions": [
     "storage"
   ],
+  "background": {
+    "service_worker": "js/background.js",
+    "type": "module"
+  },
   "action": {
-    "default_title": "Simple Time Tracker",
+    "default_title": "__MSG_extName__",
     "default_icon": "stt32x32.png",
     "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      }
+    },
+    "toggle-timer": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "__MSG_cmdToggle__"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }

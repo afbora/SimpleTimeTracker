@@ -1,66 +1,88 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Simple Time Tracker Application Options</title>
-    <meta http-equiv="Content-type" content="text/html; charset=UTF-8">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="shortcut icon" type="image/ico" href="stt32x32.png">
+    <meta charset="utf-8">
+    <title data-i18n="optionsTitle">Options</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="stt32x32.png">
+    <script type="module" src="js/options.js"></script>
 </head>
-<body>
-<div id="holder">
-    <div id="content">
-        <div id="options" class="form">
-            <div class="item">
-                <label>
-                    <input type="checkbox" id="dynamic_tasks" value="1">
-                    Dynamic task ordering
-                </label>
-            </div>
+<body class="options">
+<form id="options">
+    <fieldset>
+        <legend data-i18n="language">Language</legend>
+        <select id="language" name="language" data-i18n-label="language"></select>
+    </fieldset>
 
-            <div class="item">
-                <label>
-                    Sort by
-                </label>
-                <select id="sort_by">
-                    <option value="id">Id</option>
-                    <option value="name">Name</option>
-                    <option value="project">Project</option>
-                    <option value="start">Start</option>
-                    <option value="time">Time</option>
-                </select>
-            </div>
-
-            <div class="item">
-                <label>
-                    Sort direction
-                </label>
-                <select id="sort_direction">
-                    <option value="asc">Ascending</option>
-                    <option value="desc">Descending</option>
-                </select>
-            </div>
-
-            <p id="status"></p>
-            <div class="buttons">
-                <input type="button" id="save" value="Save">
-            </div>
-            
-            <div class="copyright">
-                <p>
-                    Developer <a href="https://github.com/afbora" title="Developer Ahmet Bora" target="_blank">@afbora</a>
-                </p>
-                <p>&middot;</p>
-                <p>
-                    Contribute on <a href="https://github.com/afbora/SimpleTimeTracker" target="_blank">GitHub</a>
-                </p>
-                <p>&middot;</p>
-                <p>
-                    <a href="https://market.owebstudio.com/checkout/buy/42165b00-93fe-4dad-aaaa-e8a8b9b7435a" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>.
-                </p>
-            </div>
+    <fieldset>
+        <legend data-i18n="sectionDisplay">Display</legend>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="dynamic_tasks"> <span data-i18n="dynamicOrdering">Show running tasks first</span></label>
         </div>
-    </div>
+        <div class="field row">
+            <label for="sort_by" data-i18n="sortBy">Sort by</label>
+            <select id="sort_by" name="sort_by">
+                <option value="id" data-i18n="sortCreated">Creation order</option>
+                <option value="name" data-i18n="sortName">Name</option>
+                <option value="project" data-i18n="sortProject">Project</option>
+                <option value="start" data-i18n="sortStart">Last started</option>
+                <option value="time" data-i18n="sortTime">Time</option>
+            </select>
+            <select id="sort_direction" name="sort_direction" data-i18n-label="sortDirection">
+                <option value="asc" data-i18n="ascending">Ascending</option>
+                <option value="desc" data-i18n="descending">Descending</option>
+            </select>
+        </div>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="group_by_project"> <span data-i18n="groupByProject">Group tasks by project</span></label>
+        </div>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="project_colors"> <span data-i18n="colorByProject">Color tasks by project</span></label>
+        </div>
+        <div class="field row">
+            <label for="running_color" data-i18n="runningColor">Running task color</label>
+            <input type="color" id="running_color" name="running_color">
+            <button type="button" class="link" id="reset-color" data-i18n="defaultColor">Default</button>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend data-i18n="sectionTimer">Timer</legend>
+        <div class="field row">
+            <label for="min_timer_seconds" data-i18n="minSeconds">Ignore sessions shorter than (seconds)</label>
+            <input type="number" id="min_timer_seconds" name="min_timer_seconds" min="0" max="3600" step="1">
+        </div>
+        <p class="hint" data-i18n="minSecondsHint">Stopping a timer sooner than this puts it back to its previous time. 0 turns this off.</p>
+    </fieldset>
+
+    <fieldset>
+        <legend data-i18n="sectionSync">Sync</legend>
+        <label class="check"><input type="checkbox" name="sync_enabled"> <span data-i18n="syncEnabled">Sync tasks between Chrome browsers signed in to the same account</span></label>
+        <p class="hint" data-i18n="syncHint">Uses Chrome sync, without an account of its own. Session history stays on each device.</p>
+    </fieldset>
+
+    <fieldset>
+        <legend data-i18n="sectionShortcuts">Keyboard shortcuts</legend>
+        <div id="shortcuts"></div>
+        <p><button type="button" class="button" id="configure-shortcuts" data-i18n="configureShortcuts">Change shortcuts</button></p>
+    </fieldset>
+
+    <fieldset>
+        <legend data-i18n="sectionBackup">Backup</legend>
+        <div class="row">
+            <button type="button" class="button" id="backup-download" data-i18n="backupDownload">Download backup</button>
+            <button type="button" class="button" id="backup-restore" data-i18n="backupRestore">Restore backup</button>
+            <input type="file" id="backup-file" accept="application/json,.json" hidden>
+        </div>
+    </fieldset>
+
+    <p id="status" class="status" role="status"></p>
+</form>
+
+<div class="credits">
+    <span><span data-i18n="developer">Developer</span> <a href="https://github.com/afbora" target="_blank" rel="noopener noreferrer">@afbora</a></span>
+    <a href="https://github.com/afbora/SimpleTimeTracker" target="_blank" rel="noopener noreferrer" data-i18n="contribute">Contribute on GitHub</a>
+    <a href="https://market.owebstudio.com/checkout/buy/42165b00-93fe-4dad-aaaa-e8a8b9b7435a" target="_blank" rel="noopener noreferrer" data-i18n="buyCoffee">Buy me a coffee</a>
 </div>
-<script type="text/javascript" src="js/options.js"></script>
 </body>
 </html>

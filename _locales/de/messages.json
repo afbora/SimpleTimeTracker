@@ -1,0 +1,266 @@
+{
+  "extName": {
+    "message": "Simple Time Tracker"
+  },
+  "extDescription": {
+    "message": "Erfasse sofort, wie viel Zeit du für deine Aufgaben brauchst. Keine Registrierung, keine unnötigen Berechtigungen oder Funktionen."
+  },
+  "cmdToggle": {
+    "message": "Timer anhalten oder fortsetzen"
+  },
+  "cmdOpen": {
+    "message": "Simple Time Tracker öffnen"
+  },
+  "newTask": {
+    "message": "Neu"
+  },
+  "openWindow": {
+    "message": "In eigenem Fenster öffnen"
+  },
+  "options": {
+    "message": "Einstellungen"
+  },
+  "more": {
+    "message": "Mehr"
+  },
+  "exportSummary": {
+    "message": "Aufgaben exportieren (CSV)"
+  },
+  "exportSessions": {
+    "message": "Sitzungen exportieren (CSV)"
+  },
+  "resetAll": {
+    "message": "Alle zurücksetzen"
+  },
+  "deleteAll": {
+    "message": "Alle löschen"
+  },
+  "noTasks": {
+    "message": "Noch keine Aufgaben."
+  },
+  "noProject": {
+    "message": "Ohne Projekt"
+  },
+  "taskName": {
+    "message": "Aufgabe"
+  },
+  "projectName": {
+    "message": "Projekt"
+  },
+  "taskTime": {
+    "message": "Zeit"
+  },
+  "timeHint": {
+    "message": "z. B. 1:30:00, 90m oder 1h 30m"
+  },
+  "hourlyRate": {
+    "message": "Stundensatz"
+  },
+  "notes": {
+    "message": "Notizen"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "edit": {
+    "message": "Bearbeiten"
+  },
+  "reset": {
+    "message": "Zurücksetzen"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "start": {
+    "message": "Starten"
+  },
+  "stop": {
+    "message": "Stoppen"
+  },
+  "todayTime": {
+    "message": "Heute $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "totalTime": {
+    "message": "Gesamt $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "confirmReset": {
+    "message": "Zeit und Sitzungsverlauf von „$name$“ zurücksetzen?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmDelete": {
+    "message": "„$name$“ löschen?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmResetAll": {
+    "message": "Zeit und Sitzungsverlauf aller Aufgaben zurücksetzen?"
+  },
+  "confirmDeleteAll": {
+    "message": "Alle Aufgaben löschen? Das kann nicht rückgängig gemacht werden."
+  },
+  "errorNameRequired": {
+    "message": "Bitte einen Aufgabennamen eingeben."
+  },
+  "errorInvalidTime": {
+    "message": "Zeit bitte wie 1:30:00, 90m oder 1h 30m eingeben."
+  },
+  "errorSave": {
+    "message": "Speichern fehlgeschlagen: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "errorSyncQuota": {
+    "message": "Der Sync-Speicher ist voll. Lösche einige Aufgaben oder schalte die Synchronisierung in den Einstellungen aus."
+  },
+  "optionsTitle": {
+    "message": "Simple Time Tracker – Einstellungen"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "languageAuto": {
+    "message": "Browsersprache"
+  },
+  "sectionDisplay": {
+    "message": "Anzeige"
+  },
+  "dynamicOrdering": {
+    "message": "Laufende Aufgaben zuerst anzeigen"
+  },
+  "sortBy": {
+    "message": "Sortieren nach"
+  },
+  "sortCreated": {
+    "message": "Erstellungsreihenfolge"
+  },
+  "sortName": {
+    "message": "Name"
+  },
+  "sortProject": {
+    "message": "Projekt"
+  },
+  "sortStart": {
+    "message": "Zuletzt gestartet"
+  },
+  "sortTime": {
+    "message": "Zeit"
+  },
+  "sortDirection": {
+    "message": "Sortierrichtung"
+  },
+  "ascending": {
+    "message": "Aufsteigend"
+  },
+  "descending": {
+    "message": "Absteigend"
+  },
+  "groupByProject": {
+    "message": "Aufgaben nach Projekt gruppieren"
+  },
+  "colorByProject": {
+    "message": "Aufgaben nach Projekt einfärben"
+  },
+  "runningColor": {
+    "message": "Farbe laufender Aufgaben"
+  },
+  "defaultColor": {
+    "message": "Standard"
+  },
+  "sectionTimer": {
+    "message": "Timer"
+  },
+  "minSeconds": {
+    "message": "Sitzungen ignorieren, die kürzer sind als (Sekunden)"
+  },
+  "minSecondsHint": {
+    "message": "Wird ein Timer früher gestoppt, springt er auf die vorherige Zeit zurück. 0 schaltet das aus."
+  },
+  "sectionSync": {
+    "message": "Synchronisierung"
+  },
+  "syncEnabled": {
+    "message": "Aufgaben zwischen Chrome-Browsern mit demselben Konto synchronisieren"
+  },
+  "syncHint": {
+    "message": "Nutzt die Chrome-Synchronisierung, kein eigenes Konto nötig. Der Sitzungsverlauf bleibt auf dem jeweiligen Gerät."
+  },
+  "syncFailed": {
+    "message": "Synchronisierung konnte nicht geändert werden: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "sectionShortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "shortcutNotSet": {
+    "message": "nicht festgelegt"
+  },
+  "configureShortcuts": {
+    "message": "Tastenkürzel ändern"
+  },
+  "sectionBackup": {
+    "message": "Sicherung"
+  },
+  "backupDownload": {
+    "message": "Sicherung herunterladen"
+  },
+  "backupRestore": {
+    "message": "Sicherung wiederherstellen"
+  },
+  "backupRestored": {
+    "message": "$count$ Aufgaben wiederhergestellt.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "backupInvalid": {
+    "message": "Diese Datei ist keine Simple-Time-Tracker-Sicherung."
+  },
+  "saved": {
+    "message": "Gespeichert."
+  },
+  "developer": {
+    "message": "Entwickler"
+  },
+  "contribute": {
+    "message": "Auf GitHub mitwirken"
+  },
+  "buyCoffee": {
+    "message": "Spendier mir einen Kaffee"
+  }
+}

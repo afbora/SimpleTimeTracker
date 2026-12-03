@@ -6,7 +6,69 @@ How much time spend on tasks? Start tracking it right now with Simple Time Track
 
 https://chrome.google.com/webstore/detail/simple-time-tracker/ifdmgpcchapjlldljfegfdnojaieacmn
 
+## Features
+
+- Start and stop timers for any number of tasks, grouped by project if you like
+- Timers keep running while the popup is closed, and the icon shows `RUN`
+- Sync tasks between Chrome browsers signed in to the same account (optional, uses Chrome sync)
+- Keyboard shortcuts: open the tracker and pause or resume the timer
+- Open the tracker in its own window and keep it on screen
+- Export tasks or every start/stop session as CSV, back up and restore as JSON
+- Ignore accidental short sessions with a minimum session length
+- Today's and the total time at a glance
+- English, Türkçe, Deutsch, Français, Español, Italiano and Русский
+- Light and dark theme, optional colors per project
+
+## Development
+
+There is no bundler: the extension runs the files in this repository as they are.
+
+```sh
+npm install
+npm test           # unit tests (Vitest)
+npm run build      # dist/extension and dist/simple-time-tracker-<version>.zip
+npm run test:e2e   # builds, then runs the extension in Chromium (Playwright)
+```
+
+Load `dist/extension` (or the repository folder) as an unpacked extension from `chrome://extensions` to try it.
+For the end-to-end tests run `npx playwright install chromium` once. To use an installed browser instead,
+set `PW_CHANNEL`, for example `PW_CHANNEL=msedge npm run test:e2e`.
+
+| Path               | What it holds                                                      |
+|--------------------|--------------------------------------------------------------------|
+| `js/lib/`          | Logic without DOM: tasks, time, storage, migration, CSV, i18n      |
+| `js/popup.js`      | The popup and the separate window                                  |
+| `js/options.js`    | The options page                                                   |
+| `js/background.js` | Service worker: upgrade from v2, badge, keyboard shortcuts         |
+| `_locales/`        | Translations in the `chrome.i18n` format                           |
+| `tests/unit/`      | Vitest tests, with an in-memory `chrome.storage`                   |
+| `tests/e2e/`       | Playwright tests against the built extension                       |
+
 # CHANGELOG
+
+## 3.0.0
+
+- Rewritten without jQuery and JsStore: the extension is about 160 KB smaller and opens faster
+- Tasks are stored in `chrome.storage`; tasks from 2.x are moved over automatically on the first start, running timers included (the old database is kept as a backup)
+- Sync tasks between Chrome browsers signed in to the same account (#9)
+- Keyboard shortcuts to open the tracker and to pause or resume the timer (#17)
+- Open the tracker in a separate window that can stay open, e.g. on a second screen (#7, #18)
+- Minimum session length: stopping a timer sooner puts it back to its previous time (#19)
+- Every start/stop session is recorded: export them as CSV with date, start and end time (#6, #11)
+- Today's time in the footer (#6)
+- Group tasks by project with a subtotal per project (#10)
+- Optional colors per project and a custom color for the running task (#14)
+- Backup and restore as JSON
+- Translations: English, Turkish, German, French, Spanish, Italian and Russian; the language follows the browser and can be changed in the options
+- Dark theme
+- Fix: "Reset all" did not reset running tasks
+- Fix: editing the time could save `NaN`; durations like `1:30:00`, `90m` or `1h 30m` are now accepted
+- Fix: CSV export broke on commas, quotes and new lines and garbled non-English characters in Excel
+- Fix: task names and notes with HTML or quotes were not shown as typed
+- Fix: the `RUN` badge was only updated while the popup was open
+- Fix: the total time did not include running timers
+- Resetting a single task now asks for confirmation
+- Removed the WebSQL migration from 2.1.0 and its expired origin trial
 
 ## 2.3.0
 
