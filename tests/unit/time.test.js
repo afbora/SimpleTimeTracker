@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { fileStamp, formatClock, formatDate, formatDuration, parseDuration, startOfDay } from '../../js/lib/time.js';
+import {
+  fileStamp, firstDayOfWeek, formatClock, formatDate, formatDuration, parseDuration, startOfDay, startOfWeek,
+} from '../../js/lib/time.js';
 
 describe('formatDuration', () => {
   it.each([
@@ -60,5 +62,28 @@ describe('dates', () => {
 
   it('finds local midnight', () => {
     expect(startOfDay(ms)).toBe(Date.UTC(2026, 0, 5));
+  });
+});
+
+describe('weeks', () => {
+  const thursday = Date.UTC(2026, 11, 3, 10, 0, 0);
+  const sunday = Date.UTC(2026, 11, 6, 23, 59, 0);
+
+  it('starts on Monday or Sunday', () => {
+    expect(startOfWeek(thursday)).toBe(Date.UTC(2026, 10, 30));
+    expect(startOfWeek(thursday, 7)).toBe(Date.UTC(2026, 10, 29));
+    expect(startOfWeek(sunday, 1)).toBe(Date.UTC(2026, 10, 30));
+    expect(startOfWeek(sunday, 7)).toBe(Date.UTC(2026, 11, 6));
+  });
+
+  it('crosses months and years', () => {
+    expect(startOfWeek(Date.UTC(2027, 0, 1, 12))).toBe(Date.UTC(2026, 11, 28));
+  });
+
+  it('knows where the week starts', () => {
+    expect(firstDayOfWeek('tr')).toBe(1);
+    expect(firstDayOfWeek('de-DE')).toBe(1);
+    expect(firstDayOfWeek('en-US')).toBe(7);
+    expect(firstDayOfWeek('not a locale')).toBe(1);
   });
 });

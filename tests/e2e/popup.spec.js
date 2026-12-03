@@ -18,6 +18,7 @@ test('creates, starts and stops a task', async ({ popup }) => {
   await expect(task).not.toHaveClass(/running/);
   await expect.poll(() => badgeText(popup)).toBe('');
   await expect(popup.locator('#total')).not.toHaveText('Total 0:00:00');
+  await expect(popup.locator('#week')).toHaveText(await popup.locator('#today').textContent().then((today) => today.replace('Today', 'This week')));
 });
 
 test('keeps counting while the popup is closed', async ({ context, popup, extensionUrl }) => {
