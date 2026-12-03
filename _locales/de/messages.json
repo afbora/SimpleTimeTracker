@@ -262,5 +262,112 @@
   },
   "buyCoffee": {
     "message": "Spendier mir einen Kaffee"
+  },
+  "archive": {
+    "message": "Archivieren"
+  },
+  "unarchive": {
+    "message": "Wiederherstellen"
+  },
+  "archived": {
+    "message": "Archiviert"
+  },
+  "showArchived": {
+    "message": "Archivierte Aufgaben anzeigen"
+  },
+  "hideArchived": {
+    "message": "Archivierte Aufgaben ausblenden"
+  },
+  "addFive": {
+    "message": "5 Minuten hinzufügen"
+  },
+  "subtractFive": {
+    "message": "5 Minuten abziehen"
+  },
+  "countdown": {
+    "message": "Countdown"
+  },
+  "countdownHint": {
+    "message": "Optional, z. B. 25m oder 1h"
+  },
+  "countdownDone": {
+    "message": "Countdown abgelaufen"
+  },
+  "errorInvalidCountdown": {
+    "message": "Countdown bitte wie 25m, 1h 30m oder 0:25:00 eingeben."
+  },
+  "idleMessage": {
+    "message": "Du warst von $from$ bis $to$ nicht am Computer ($duration$). Diese Zeit von den laufenden Aufgaben abziehen?",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "14:05"
+      },
+      "to": {
+        "content": "$2",
+        "example": "14:40"
+      },
+      "duration": {
+        "content": "$3",
+        "example": "0:35:00"
+      }
+    }
+  },
+  "idleDiscard": {
+    "message": "Zeit abziehen"
+  },
+  "idleKeep": {
+    "message": "Behalten"
+  },
+  "earnedTotal": {
+    "message": "Verdient $amount$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "12.50 USD"
+      }
+    }
+  },
+  "badgeTime": {
+    "message": "Laufende Zeit im Symbol der Symbolleiste anzeigen"
+  },
+  "hoverColor": {
+    "message": "Hervorhebungsfarbe"
+  },
+  "sectionProjectColors": {
+    "message": "Projektfarben"
+  },
+  "noProjects": {
+    "message": "Hier erscheinen die Projekte deiner Aufgaben."
+  },
+  "singleTask": {
+    "message": "Nur eine Aufgabe gleichzeitig laufen lassen"
+  },
+  "countdownNotify": {
+    "message": "Benachrichtigung anzeigen, wenn ein Countdown abläuft"
+  },
+  "countdownNotifyDenied": {
+    "message": "Benachrichtigungen wurden nicht erlaubt."
+  },
+  "sectionIdle": {
+    "message": "Abwesenheit erkennen"
+  },
+  "idleDetection": {
+    "message": "Anbieten, die Zeit abzuziehen, in der ich nicht am Computer war"
+  },
+  "idleAfter": {
+    "message": "Abwesend nach"
+  },
+  "minutesOption": {
+    "message": "$count$ Minuten",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "idleHint": {
+    "message": "Ohne Tastatur- oder Mauseingabe oder bei gesperrtem Computer gilt man als abwesend."
   }
 }

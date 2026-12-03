@@ -107,6 +107,14 @@ export class TaskStore {
     }
   }
 
+  async replaceSessions(id, sessions) {
+    if (sessions.length > 0) {
+      await this.local.set({ [logKey(id)]: sessions });
+    } else {
+      await this.local.remove(logKey(id));
+    }
+  }
+
   /**
    * Moves tasks between local and sync storage. Turning sync on merges this device's
    * tasks into what other devices already synced; if sync storage is full it throws and

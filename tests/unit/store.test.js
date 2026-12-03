@@ -43,6 +43,16 @@ describe('TaskStore', () => {
     expect(await store.logs()).toEqual({});
   });
 
+  it('replaces the session log of one task', async () => {
+    await store.addSessions([{ taskId: 'a', session: [1, 2] }, { taskId: 'b', session: [5, 6] }]);
+
+    await store.replaceSessions('a', [[1, 3], [4, 5]]);
+    expect(await store.logs()).toEqual({ a: [[1, 3], [4, 5]], b: [[5, 6]] });
+
+    await store.replaceSessions('a', []);
+    expect(await storage.local.get(null)).toEqual({ 'log:b': [[5, 6]] });
+  });
+
   it('removeAll leaves settings alone', async () => {
     await storage.local.set({ sort_by: 'name' });
     await store.save([task('a')]);

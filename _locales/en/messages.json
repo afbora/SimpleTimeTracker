@@ -262,5 +262,112 @@
   },
   "buyCoffee": {
     "message": "Buy me a coffee"
+  },
+  "archive": {
+    "message": "Archive"
+  },
+  "unarchive": {
+    "message": "Unarchive"
+  },
+  "archived": {
+    "message": "Archived"
+  },
+  "showArchived": {
+    "message": "Show archived tasks"
+  },
+  "hideArchived": {
+    "message": "Hide archived tasks"
+  },
+  "addFive": {
+    "message": "Add 5 minutes"
+  },
+  "subtractFive": {
+    "message": "Subtract 5 minutes"
+  },
+  "countdown": {
+    "message": "Countdown"
+  },
+  "countdownHint": {
+    "message": "Optional, e.g. 25m or 1h"
+  },
+  "countdownDone": {
+    "message": "Countdown finished"
+  },
+  "errorInvalidCountdown": {
+    "message": "Enter the countdown like 25m, 1h 30m or 0:25:00."
+  },
+  "idleMessage": {
+    "message": "You were away from $from$ to $to$ ($duration$). Remove that time from the running tasks?",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "14:05"
+      },
+      "to": {
+        "content": "$2",
+        "example": "14:40"
+      },
+      "duration": {
+        "content": "$3",
+        "example": "0:35:00"
+      }
+    }
+  },
+  "idleDiscard": {
+    "message": "Remove that time"
+  },
+  "idleKeep": {
+    "message": "Keep it"
+  },
+  "earnedTotal": {
+    "message": "Earned $amount$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "12.50 USD"
+      }
+    }
+  },
+  "badgeTime": {
+    "message": "Show the running time on the toolbar icon"
+  },
+  "hoverColor": {
+    "message": "Highlight color"
+  },
+  "sectionProjectColors": {
+    "message": "Project colors"
+  },
+  "noProjects": {
+    "message": "The projects of your tasks show up here."
+  },
+  "singleTask": {
+    "message": "Only one task can run at a time"
+  },
+  "countdownNotify": {
+    "message": "Show a notification when a countdown ends"
+  },
+  "countdownNotifyDenied": {
+    "message": "Notifications were not allowed."
+  },
+  "sectionIdle": {
+    "message": "Idle detection"
+  },
+  "idleDetection": {
+    "message": "Offer to remove the time I was away from the computer"
+  },
+  "idleAfter": {
+    "message": "Away after"
+  },
+  "minutesOption": {
+    "message": "$count$ minutes",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "idleHint": {
+    "message": "The computer counts as away when there is no keyboard or mouse input, or when it is locked."
   }
 }

@@ -4,12 +4,14 @@
 //   id         string   random UUID (unique across devices, needed for sync)
 //   name       string
 //   project    string
-//   rate       string   hourly rate as typed by the user
+//   rate       string   hourly rate as typed by the user, e.g. "50 USD"
 //   notes      string
 //   time       number   seconds tracked in finished sessions
 //   running    boolean
 //   start      number   epoch ms of the last start (the current session start while running)
 //   stoppedAt  number   epoch ms of the last stop, 0 if never stopped
+//   countdown  number   seconds a session may last before it stops by itself, 0 for none (issue #16)
+//   archived   boolean  hidden from the list unless archived tasks are shown
 //   createdAt  number   epoch ms
 //   updatedAt  number   epoch ms, newer wins when two copies are merged
 //
@@ -24,6 +26,8 @@ const toNumber = (value, fallback = 0) => {
   return Number.isFinite(number) ? number : fallback;
 };
 
+const wholeSeconds = (value) => Math.max(0, Math.floor(toNumber(value)));
+
 /** Returns a task with every field present and of the right type. */
 export function normalizeTask(raw, now = Date.now()) {
   return {
@@ -32,10 +36,12 @@ export function normalizeTask(raw, now = Date.now()) {
     project: String(raw.project ?? ''),
     rate: String(raw.rate ?? ''),
     notes: String(raw.notes ?? ''),
-    time: Math.max(0, Math.floor(toNumber(raw.time))),
+    time: wholeSeconds(raw.time),
     running: Boolean(raw.running),
     start: toNumber(raw.start, now),
     stoppedAt: toNumber(raw.stoppedAt),
+    countdown: wholeSeconds(raw.countdown),
+    archived: Boolean(raw.archived),
     createdAt: toNumber(raw.createdAt),
     updatedAt: toNumber(raw.updatedAt),
   };
@@ -47,11 +53,13 @@ export function createTask(fields, now = Date.now(), id = newId()) {
     project: fields.project?.trim(),
     rate: fields.rate?.trim(),
     notes: fields.notes,
+    countdown: fields.countdown,
     id,
     time: 0,
     running: false,
     start: now,
     stoppedAt: 0,
+    archived: false,
     createdAt: now,
     updatedAt: now,
   }, now);
@@ -71,7 +79,7 @@ export function startTask(task, now = Date.now()) {
   if (task.running) {
     return task;
   }
-  return { ...task, running: true, start: now, updatedAt: now };
+  return { ...task, running: true, start: now, archived: false, updatedAt: now };
 }
 
 /**
@@ -105,8 +113,8 @@ export function resetTask(task, now = Date.now()) {
 }
 
 /**
- * Applies edited fields. When `time` is given it becomes the new total; a running
- * task then continues counting from that total.
+ * Applies edited fields. When `time` is given it becomes the new total. A running
+ * task keeps its session start where possible, so the session history stays right.
  */
 export function updateTask(task, fields, now = Date.now()) {
   const next = { ...task, updatedAt: now };
@@ -121,21 +129,55 @@ export function updateTask(task, fields, now = Date.now()) {
     next.notes = String(fields.notes);
   }
 
+  if (fields.countdown !== undefined) {
+    next.countdown = wholeSeconds(fields.countdown);
+  }
+
   if (fields.time !== undefined) {
-    next.time = Math.max(0, Math.floor(fields.time));
-    if (task.running) {
-      next.start = now;
+    const total = wholeSeconds(fields.time);
+    const session = sessionSeconds(task, now);
+
+    if (total >= session) {
+      next.time = total - session;
+    } else {
+      next.time = 0;
+      next.start = now - total * 1000;
     }
   }
 
   return next;
 }
 
+/** Adds or subtracts seconds (the +5/−5 buttons). Never goes below zero. */
+export function adjustTask(task, deltaSeconds, now = Date.now()) {
+  if (deltaSeconds >= 0) {
+    return { ...task, time: task.time + Math.floor(deltaSeconds), updatedAt: now };
+  }
+
+  let remove = Math.floor(-deltaSeconds);
+  const fromTime = Math.min(task.time, remove);
+  const next = { ...task, time: task.time - fromTime, updatedAt: now };
+  remove -= fromTime;
+
+  if (remove > 0 && task.running) {
+    next.start = Math.min(now, task.start + remove * 1000);
+  }
+
+  return next;
+}
+
+/** Archives a task, stopping it first, or brings it back. */
+export function archiveTask(task, archived, now = Date.now(), { minSeconds = 0 } = {}) {
+  const { task: stopped, session } = archived ? stopTask(task, now, { minSeconds }) : { task, session: null };
+  return { task: { ...stopped, archived, updatedAt: now }, session };
+}
+
 /**
  * Pause or resume, for the keyboard shortcut (issue #17): stops every running task,
- * or when nothing runs, starts again the task(s) stopped last.
+ * or when nothing runs, starts again the task(s) stopped last. With `single` only one
+ * task is resumed.
  */
-export function toggleTimers(tasks, now = Date.now(), { minSeconds = 0 } = {}) {
+export function toggleTimers(tasks, now = Date.now(), { minSeconds = 0, single = false } = {}) {
   const running = tasks.filter((task) => task.running);
 
   if (running.length > 0) {
@@ -146,15 +188,98 @@ export function toggleTimers(tasks, now = Date.now(), { minSeconds = 0 } = {}) {
     };
   }
 
-  const lastStop = Math.max(0, ...tasks.map((task) => task.stoppedAt));
-  let resume = tasks.filter((task) => lastStop > 0 && task.stoppedAt === lastStop);
+  const candidates = tasks.filter((task) => !task.archived);
+  const lastStop = Math.max(0, ...candidates.map((task) => task.stoppedAt));
+  let resume = candidates.filter((task) => lastStop > 0 && task.stoppedAt === lastStop);
 
-  if (resume.length === 0 && tasks.length > 0) {
-    resume = [tasks.reduce((latest, task) => (task.createdAt > latest.createdAt ? task : latest))];
+  if (resume.length === 0 && candidates.length > 0) {
+    resume = [candidates.reduce((latest, task) => (task.createdAt > latest.createdAt ? task : latest))];
+  }
+
+  if (single && resume.length > 1) {
+    resume = [resume.reduce((latest, task) => (task.start > latest.start ? task : latest))];
   }
 
   return { tasks: resume.map((task) => startTask(task, now)), sessions: [] };
 }
+
+// ---------------------------------------------------------------------------
+// Countdown (issue #16)
+
+/** When the running countdown ends (epoch ms), or null. */
+export function countdownEnd(task) {
+  return task.running && task.countdown > 0 ? task.start + task.countdown * 1000 : null;
+}
+
+export function remainingSeconds(task, now = Date.now()) {
+  return Math.max(0, task.countdown - sessionSeconds(task, now));
+}
+
+/** Stops every countdown that has ended, at the moment it ended. */
+export function finishCountdowns(tasks, now = Date.now()) {
+  const finished = tasks.filter((task) => {
+    const end = countdownEnd(task);
+    return end !== null && end <= now;
+  });
+
+  const results = finished.map((task) => stopTask(task, countdownEnd(task)));
+
+  return {
+    tasks: results.map((result) => result.task),
+    sessions: results.filter((result) => result.session).map((result) => ({ taskId: result.task.id, session: result.session })),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Idle time
+
+/**
+ * Removes the time between `from` and `to` (epoch ms) from a task: from its finished
+ * sessions and from the running one. Returns the new task and its new session list.
+ */
+export function removeInterval(task, sessions, from, to, now = Date.now()) {
+  const fromSeconds = from / 1000;
+  const toSeconds = to / 1000;
+  let removed = 0;
+  const kept = [];
+
+  for (const [start, end] of sessions) {
+    const overlapStart = Math.max(start, fromSeconds);
+    const overlapEnd = Math.min(end, toSeconds);
+
+    if (overlapEnd <= overlapStart) {
+      kept.push([start, end]);
+      continue;
+    }
+
+    removed += Math.round(overlapEnd - overlapStart);
+    if (overlapStart > start) {
+      kept.push([start, Math.floor(overlapStart)]);
+    }
+    if (end > overlapEnd) {
+      kept.push([Math.ceil(overlapEnd), end]);
+    }
+  }
+
+  const next = { ...task, time: Math.max(0, task.time - removed), updatedAt: now };
+
+  // The running session: end it where the idle time began and continue from `to`.
+  if (task.running && task.start < to && to <= now) {
+    const cut = Math.max(task.start, from);
+    const before = Math.floor((cut - task.start) / 1000);
+    if (before > 0) {
+      const startSeconds = Math.floor(task.start / 1000);
+      kept.push([startSeconds, startSeconds + before]);
+      next.time += before;
+    }
+    next.start = to;
+  }
+
+  return { task: next, sessions: kept.sort((a, b) => a[0] - b[0]) };
+}
+
+// ---------------------------------------------------------------------------
+// Lists
 
 const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
 
@@ -237,16 +362,25 @@ export function mergeTasks(...lists) {
 
 const PROJECT_COLORS = ['#e57373', '#f06292', '#ba68c8', '#7986cb', '#4fc3f7', '#4db6ac', '#aed581', '#ffb74d', '#a1887f', '#90a4ae'];
 
-/** A stable color for a project name, or null without a project (issue #14). */
-export function projectColor(project) {
-  const name = String(project ?? '').trim().toLowerCase();
+export const projectKey = (project) => String(project ?? '').trim().toLowerCase();
 
-  if (name === '') {
+/**
+ * The color of a project: the one picked in the options, else a stable color
+ * derived from the name, or null without a project (issue #14).
+ */
+export function projectColor(project, custom = {}) {
+  const key = projectKey(project);
+
+  if (key === '') {
     return null;
   }
 
+  if (/^#[0-9a-f]{6}$/i.test(custom[key] ?? '')) {
+    return custom[key];
+  }
+
   let hash = 7;
-  for (const char of name) {
+  for (const char of key) {
     hash = (hash * 31 + char.codePointAt(0)) >>> 0;
   }
 

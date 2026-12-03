@@ -1,14 +1,19 @@
 import { createBackup, mergeBackup, parseBackup } from './lib/backup.js';
 import { LANGUAGES, setupI18n } from './lib/i18n.js';
+import { IDLE_MINUTES } from './lib/idle.js';
 import { DEFAULT_SETTINGS, getSettings } from './lib/settings.js';
-import { logKey, TaskStore } from './lib/store.js';
+import { isTaskKey, logKey, TaskStore } from './lib/store.js';
+import { projectColor, projectKey } from './lib/tasks.js';
 import { fileStamp } from './lib/time.js';
 
 const store = new TaskStore(chrome.storage);
 const local = chrome.storage.local;
 const $ = (selector) => document.querySelector(selector);
 const form = $('#options');
-const DEFAULT_RUNNING_COLOR = '#eaffd6';
+
+// The color inputs show the theme's own color until one is picked.
+const COLOR_VARIABLES = { running_color: '--running-default', hover_color: '--hover' };
+const NOTIFICATIONS = { permissions: ['notifications'] };
 
 let t = (key) => key;
 let statusTimer;
@@ -19,34 +24,50 @@ async function init() {
   const settings = await getSettings(local);
   t = await setupI18n(settings.language);
 
-  const language = $('#language');
-  language.append(new Option(t('languageAuto'), 'auto'), ...Object.entries(LANGUAGES).map(([code, name]) => new Option(name, code)));
+  $('#language').append(new Option(t('languageAuto'), 'auto'), ...Object.entries(LANGUAGES).map(([code, name]) => new Option(name, code)));
+  $('#idle_minutes').append(...IDLE_MINUTES.map((minutes) => new Option(t('minutesOption', minutes), minutes)));
+
+  // A setting saved as on is shown off when the permission was taken back since.
+  settings.countdown_notify &&= await chrome.permissions.contains(NOTIFICATIONS);
 
   fill(settings);
-  await showShortcuts();
+  await Promise.all([showShortcuts(), renderProjectColors(settings.project_color_map)]);
 
   form.addEventListener('change', onChange);
   form.addEventListener('submit', (event) => event.preventDefault());
-  $('#reset-color').addEventListener('click', () => save({ running_color: '' }, () => {
-    form.elements.running_color.value = DEFAULT_RUNNING_COLOR;
-  }));
+  form.addEventListener('click', onClick);
   $('#configure-shortcuts').addEventListener('click', () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }));
   $('#backup-download').addEventListener('click', downloadBackup);
   $('#backup-restore').addEventListener('click', () => $('#backup-file').click());
   $('#backup-file').addEventListener('change', restoreBackup);
+
+  chrome.storage.onChanged.addListener((changes) => {
+    if (Object.keys(changes).some(isTaskKey)) {
+      getSettings(local).then((latest) => renderProjectColors(latest.project_color_map));
+    }
+  });
 }
 
 function fill(settings) {
   const { elements } = form;
-  elements.language.value = settings.language;
-  elements.dynamic_tasks.checked = settings.dynamic_tasks;
-  elements.sort_by.value = settings.sort_by;
-  elements.sort_direction.value = settings.sort_direction;
-  elements.group_by_project.checked = settings.group_by_project;
-  elements.project_colors.checked = settings.project_colors;
-  elements.running_color.value = settings.running_color || DEFAULT_RUNNING_COLOR;
-  elements.min_timer_seconds.value = settings.min_timer_seconds;
-  elements.sync_enabled.checked = settings.sync_enabled;
+
+  for (const name of ['dynamic_tasks', 'group_by_project', 'badge_time', 'project_colors', 'single_task', 'countdown_notify', 'idle_detection', 'sync_enabled']) {
+    elements[name].checked = settings[name];
+  }
+
+  for (const name of ['language', 'sort_by', 'sort_direction', 'min_timer_seconds', 'idle_minutes']) {
+    elements[name].value = settings[name];
+  }
+
+  for (const name of Object.keys(COLOR_VARIABLES)) {
+    elements[name].value = settings[name] || defaultColor(name);
+  }
+
+  elements.idle_minutes.disabled = !settings.idle_detection;
+}
+
+function defaultColor(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(COLOR_VARIABLES[name]).trim();
 }
 
 async function onChange(event) {
@@ -62,6 +83,13 @@ async function onChange(event) {
     return;
   }
 
+  // The permission prompt needs the click that turned it on, so it is asked first.
+  if (name === 'countdown_notify' && input.checked && !(await chrome.permissions.request(NOTIFICATIONS))) {
+    input.checked = false;
+    showStatus(t('countdownNotifyDenied'), true);
+    return;
+  }
+
   let value = input.type === 'checkbox' ? input.checked : input.value;
 
   if (name === 'min_timer_seconds') {
@@ -69,7 +97,26 @@ async function onChange(event) {
     input.value = value;
   }
 
+  if (name === 'idle_minutes') {
+    value = Number(value);
+  }
+
+  if (name === 'idle_detection') {
+    form.elements.idle_minutes.disabled = !value;
+  }
+
   await save({ [name]: value }, name === 'language' ? () => location.reload() : undefined);
+}
+
+function onClick(event) {
+  const button = event.target.closest('[data-reset-color]');
+
+  if (button) {
+    const name = button.dataset.resetColor;
+    save({ [name]: '' }, () => {
+      form.elements[name].value = defaultColor(name);
+    });
+  }
 }
 
 async function save(values, after) {
@@ -94,6 +141,58 @@ async function changeSync(input) {
   } finally {
     input.disabled = false;
   }
+}
+
+/** One color picker per project of the current tasks (issue #14). */
+async function renderProjectColors(colors) {
+  const projects = new Map();
+
+  for (const task of await store.list()) {
+    const key = projectKey(task.project);
+    if (key !== '' && !projects.has(key)) {
+      projects.set(key, task.project.trim());
+    }
+  }
+
+  const rows = [...projects].sort(([, a], [, b]) => a.localeCompare(b)).map(([key, project]) => {
+    const row = document.createElement('div');
+    row.className = 'project-color';
+
+    const input = Object.assign(document.createElement('input'), { type: 'color', value: projectColor(project, colors) });
+    input.setAttribute('aria-label', project);
+    input.addEventListener('change', () => setProjectColor(key, input.value));
+
+    const name = document.createElement('span');
+    name.textContent = project;
+
+    const reset = Object.assign(document.createElement('button'), { type: 'button', className: 'link', textContent: t('defaultColor') });
+    reset.addEventListener('click', async () => {
+      await setProjectColor(key, null);
+      input.value = projectColor(project);
+    });
+
+    row.append(input, name, reset);
+    return row;
+  });
+
+  if (rows.length === 0) {
+    const empty = Object.assign(document.createElement('p'), { className: 'hint', textContent: t('noProjects') });
+    rows.push(empty);
+  }
+
+  $('#project-colors').replaceChildren(...rows);
+}
+
+async function setProjectColor(key, color) {
+  const { project_color_map: colors } = await getSettings(local);
+
+  if (color) {
+    colors[key] = color;
+  } else {
+    delete colors[key];
+  }
+
+  await save({ project_color_map: colors });
 }
 
 async function showShortcuts() {

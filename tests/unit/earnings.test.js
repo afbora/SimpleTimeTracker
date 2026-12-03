@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import { earningsNumber, formatEarnings, parseRate, taskEarnings } from '../../js/lib/earnings.js';
+import { createTask, startTask } from '../../js/lib/tasks.js';
+
+const T0 = Date.UTC(2026, 11, 3, 10, 0, 0);
+const task = (rate, time) => ({ ...createTask({ name: 'Task', rate }, T0, `t-${rate}-${time}`), time });
+
+describe('parseRate', () => {
+  it.each([
+    ['50 USD', 50, 'USD', 51.708, '51.71 USD'],
+    ['€40', 40, '€', 80, '€80.00'],
+    ['40,5 EUR/h', 40.5, 'EUR', 81, '81,00 EUR'],
+    ['$25/hr', 25, '$', 50, '$50.00'],
+    ['₺750 / saat', 750, '₺', 375, '₺375.00'],
+    ['60', 60, '', 30, '30.00'],
+  ])('reads %j', (rate, amount, currency, value, formatted) => {
+    const parsed = parseRate(rate);
+    expect(parsed).toMatchObject({ amount, currency });
+    expect(parsed.format(value)).toBe(formatted);
+  });
+
+  it.each(['', 'free', '0 USD', null, undefined])('has no rate for %j', (rate) => {
+    expect(parseRate(rate)).toBeNull();
+  });
+});
+
+describe('taskEarnings', () => {
+  it('counts the running session', () => {
+    const running = startTask(task('60', 1800), T0);
+    expect(taskEarnings(running, T0 + 1_800_000).value).toBe(60);
+  });
+
+  it('is null without a rate', () => {
+    expect(taskEarnings(task('', 3600), T0)).toBeNull();
+  });
+});
+
+describe('formatEarnings', () => {
+  it('adds up per currency and skips tasks without a rate', () => {
+    const tasks = [task('50 USD', 3600), task('20 USD', 1800), task('€40', 3600), task('', 3600)];
+    expect(formatEarnings(tasks, T0)).toEqual(['60.00 USD', '€40.00']);
+  });
+
+  it('is empty without rates', () => {
+    expect(formatEarnings([task('', 100)], T0)).toEqual([]);
+  });
+});
+
+describe('earningsNumber', () => {
+  it('rounds to cents for CSV files', () => {
+    expect(earningsNumber(51.708)).toBe('51.71');
+    expect(earningsNumber(null)).toBe('');
+    expect(earningsNumber(undefined)).toBe('');
+  });
+});

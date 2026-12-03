@@ -12,7 +12,7 @@ test('creates, starts and stops a task', async ({ popup }) => {
   await task.getByRole('button', { name: 'Start: Write report' }).click();
   await expect(task).toHaveClass(/running/);
   await expect(task.locator('.timer')).not.toHaveText('0:00:00', { timeout: 3000 });
-  await expect.poll(() => badgeText(popup)).toBe('RUN');
+  await expect.poll(() => badgeText(popup)).toBe('0m');
 
   await task.getByRole('button', { name: 'Stop: Write report' }).click();
   await expect(task).not.toHaveClass(/running/);
@@ -49,8 +49,9 @@ test('edits a task and validates the time', async ({ popup }) => {
 
   const task = popup.locator('.task', { hasText: 'Meeting' });
   await expect(task.locator('.timer')).toHaveText('1:30:00');
-  await expect(task.locator('.task-meta')).toHaveText('40 EUR');
+  await expect(task.locator('.task-meta')).toHaveText('40 EUR · 60.00 EUR');
   await expect(task.locator('.task-main')).toHaveAttribute('title', 'Weekly sync');
+  await expect(popup.locator('#earnings')).toHaveText('Earned 60.00 EUR');
 });
 
 test('shows names as text, never as HTML', async ({ popup }) => {
@@ -89,8 +90,8 @@ test('exports tasks and sessions as CSV', async ({ popup }) => {
   const text = fs.readFileSync(await sessions.path(), 'utf8');
   expect(text.startsWith('﻿')).toBe(true);
   const lines = text.slice(1).trimEnd().split('\r\n');
-  expect(lines[0]).toBe('Project,Task,Date,Start,End,Duration,Seconds');
-  expect(lines[1]).toMatch(/^Client,"Export me, please",\d{4}-\d{2}-\d{2},\d{2}:\d{2}:\d{2},\d{2}:\d{2}:\d{2},0:00:0\d,\d$/);
+  expect(lines[0]).toBe('Project,Task,Date,Start,End,Duration,Seconds,Earnings');
+  expect(lines[1]).toMatch(/^Client,"Export me, please",\d{4}-\d{2}-\d{2},\d{2}:\d{2}:\d{2},\d{2}:\d{2}:\d{2},0:00:0\d,\d,$/);
 });
 
 test('groups by project and switches language from the options', async ({ context, popup, extensionUrl }) => {
