@@ -2,9 +2,10 @@
 
 How much time spend on tasks? Start tracking it right now with Simple Time Tracker. Tired of complicated time tracking applications? No need any registration, permissions or unnecessary features. Add a task, start and stop the timer. And that's it 🎉
 
-## Install Chrome Extension
+## Install
 
-https://chrome.google.com/webstore/detail/simple-time-tracker/ifdmgpcchapjlldljfegfdnojaieacmn
+- Chrome: https://chrome.google.com/webstore/detail/simple-time-tracker/ifdmgpcchapjlldljfegfdnojaieacmn
+- Microsoft Edge: install it from the Chrome Web Store link above after turning on "Allow extensions from other stores"
 
 ## Features
 
@@ -16,12 +17,12 @@ https://chrome.google.com/webstore/detail/simple-time-tracker/ifdmgpcchapjlldljf
 - Archive finished tasks instead of deleting them
 - Single-task mode: starting a task stops the others (optional)
 - Idle detection: offers to remove the time you were away from the computer (optional, off by default)
-- Sync tasks between Chrome browsers signed in to the same account (optional, uses Chrome sync)
+- Sync tasks between browsers signed in to the same account (optional, uses the browser's own sync)
 - Keyboard shortcuts: open the tracker and pause or resume the timer
 - Open the tracker in its own window and keep it on screen
 - Export tasks or every start/stop session as CSV, back up and restore as JSON
 - Ignore accidental short sessions with a minimum session length
-- Today's and the total time at a glance
+- Today's, this week's and the total time at a glance
 - English, Türkçe, Deutsch, Français, Español, Italiano and Русский
 - Light and dark theme, colors per project and custom colors
 
@@ -37,6 +38,7 @@ npm run test:e2e   # builds, then runs the extension in Chromium (Playwright)
 ```
 
 Load `dist/extension` (or the repository folder) as an unpacked extension from `chrome://extensions` to try it.
+The zip in `dist/` is the package for both the Chrome Web Store and Microsoft Edge Add-ons.
 For the end-to-end tests run `npx playwright install chromium` once. To use an installed browser instead,
 set `PW_CHANNEL`, for example `PW_CHANNEL=msedge npm run test:e2e`.
 
@@ -53,6 +55,11 @@ set `PW_CHANNEL`, for example `PW_CHANNEL=msedge npm run test:e2e`.
 | `tests/e2e/`       | Playwright tests against the built extension                       |
 
 # CHANGELOG
+
+## 3.2.0
+
+- This week's time in the footer; the week starts on Monday or Sunday, as is usual where the browser is set up
+- Ready for Microsoft Edge Add-ons: the same package works in both stores, and the sync option no longer says Chrome only
 
 ## 3.1.0
 
