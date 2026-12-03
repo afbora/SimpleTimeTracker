@@ -9,7 +9,13 @@ https://chrome.google.com/webstore/detail/simple-time-tracker/ifdmgpcchapjlldljf
 ## Features
 
 - Start and stop timers for any number of tasks, grouped by project if you like
-- Timers keep running while the popup is closed, and the icon shows `RUN`
+- Timers keep running while the popup is closed, and the icon shows the running time
+- Countdowns: a task stops by itself after the time you set, with an optional notification
+- Earnings from the hourly rate, per task and in total
+- Add or take off 5 minutes when you forgot to start or stop a timer
+- Archive finished tasks instead of deleting them
+- Single-task mode: starting a task stops the others (optional)
+- Idle detection: offers to remove the time you were away from the computer (optional, off by default)
 - Sync tasks between Chrome browsers signed in to the same account (optional, uses Chrome sync)
 - Keyboard shortcuts: open the tracker and pause or resume the timer
 - Open the tracker in its own window and keep it on screen
@@ -17,7 +23,7 @@ https://chrome.google.com/webstore/detail/simple-time-tracker/ifdmgpcchapjlldljf
 - Ignore accidental short sessions with a minimum session length
 - Today's and the total time at a glance
 - English, Türkçe, Deutsch, Français, Español, Italiano and Русский
-- Light and dark theme, optional colors per project
+- Light and dark theme, colors per project and custom colors
 
 ## Development
 
@@ -36,15 +42,29 @@ set `PW_CHANNEL`, for example `PW_CHANNEL=msedge npm run test:e2e`.
 
 | Path               | What it holds                                                      |
 |--------------------|--------------------------------------------------------------------|
-| `js/lib/`          | Logic without DOM: tasks, time, storage, migration, CSV, i18n      |
+| `js/lib/`          | Logic without DOM: tasks, time, storage, migration, CSV, i18n,     |
+|                    | earnings, badge and idle detection                                 |
 | `js/popup.js`      | The popup and the separate window                                  |
 | `js/options.js`    | The options page                                                   |
-| `js/background.js` | Service worker: upgrade from v2, badge, keyboard shortcuts         |
+| `js/background.js` | Service worker: upgrade from v2, badge, countdowns, idle detection |
+|                    | and keyboard shortcuts                                             |
 | `_locales/`        | Translations in the `chrome.i18n` format                           |
 | `tests/unit/`      | Vitest tests, with an in-memory `chrome.storage`                   |
 | `tests/e2e/`       | Playwright tests against the built extension                       |
 
 # CHANGELOG
+
+## 3.1.0
+
+- The toolbar icon shows the running time, or the time left of a countdown; `RUN` is still available in the options
+- Countdown per task: the timer stops by itself when the time is up, with an optional notification (#16)
+- Earnings from the hourly rate, per task, in the footer and in both CSV exports (as a last column, so existing spreadsheets keep working)
+- +5 and −5 minute buttons on each task
+- Archive tasks: archived tasks are hidden, kept out of the totals and can be shown from the menu
+- Single-task mode: starting a task stops the one that runs (optional)
+- Idle detection: after a break away from the computer, the popup offers to remove that time from the running tasks (optional, off by default)
+- Pick a color per project in the options, and a custom highlight color (#14)
+- Fix: editing the time of a running task left the session so far out of the session export and today's time
 
 ## 3.0.0
 
