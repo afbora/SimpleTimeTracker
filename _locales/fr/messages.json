@@ -262,5 +262,112 @@
   },
   "buyCoffee": {
     "message": "Offrez-moi un café"
+  },
+  "archive": {
+    "message": "Archiver"
+  },
+  "unarchive": {
+    "message": "Désarchiver"
+  },
+  "archived": {
+    "message": "Archivées"
+  },
+  "showArchived": {
+    "message": "Afficher les tâches archivées"
+  },
+  "hideArchived": {
+    "message": "Masquer les tâches archivées"
+  },
+  "addFive": {
+    "message": "Ajouter 5 minutes"
+  },
+  "subtractFive": {
+    "message": "Retirer 5 minutes"
+  },
+  "countdown": {
+    "message": "Compte à rebours"
+  },
+  "countdownHint": {
+    "message": "Facultatif, ex. 25m ou 1h"
+  },
+  "countdownDone": {
+    "message": "Compte à rebours terminé"
+  },
+  "errorInvalidCountdown": {
+    "message": "Saisissez le compte à rebours comme 25m, 1h 30m ou 0:25:00."
+  },
+  "idleMessage": {
+    "message": "Vous étiez absent de $from$ à $to$ ($duration$). Retirer ce temps des tâches en cours ?",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "14:05"
+      },
+      "to": {
+        "content": "$2",
+        "example": "14:40"
+      },
+      "duration": {
+        "content": "$3",
+        "example": "0:35:00"
+      }
+    }
+  },
+  "idleDiscard": {
+    "message": "Retirer ce temps"
+  },
+  "idleKeep": {
+    "message": "Le garder"
+  },
+  "earnedTotal": {
+    "message": "Gagné $amount$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "12.50 USD"
+      }
+    }
+  },
+  "badgeTime": {
+    "message": "Afficher le temps en cours sur l’icône de la barre d’outils"
+  },
+  "hoverColor": {
+    "message": "Couleur de surbrillance"
+  },
+  "sectionProjectColors": {
+    "message": "Couleurs des projets"
+  },
+  "noProjects": {
+    "message": "Les projets de vos tâches apparaissent ici."
+  },
+  "singleTask": {
+    "message": "Une seule tâche peut tourner à la fois"
+  },
+  "countdownNotify": {
+    "message": "Afficher une notification à la fin d’un compte à rebours"
+  },
+  "countdownNotifyDenied": {
+    "message": "Les notifications n’ont pas été autorisées."
+  },
+  "sectionIdle": {
+    "message": "Détection d’absence"
+  },
+  "idleDetection": {
+    "message": "Proposer de retirer le temps passé loin de l’ordinateur"
+  },
+  "idleAfter": {
+    "message": "Absent après"
+  },
+  "minutesOption": {
+    "message": "$count$ minutes",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "idleHint": {
+    "message": "L’ordinateur est considéré comme inactif sans saisie au clavier ou à la souris, ou lorsqu’il est verrouillé."
   }
 }

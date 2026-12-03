@@ -262,5 +262,112 @@
   },
   "buyCoffee": {
     "message": "Угостить меня кофе"
+  },
+  "archive": {
+    "message": "В архив"
+  },
+  "unarchive": {
+    "message": "Из архива"
+  },
+  "archived": {
+    "message": "Архив"
+  },
+  "showArchived": {
+    "message": "Показать архивные задачи"
+  },
+  "hideArchived": {
+    "message": "Скрыть архивные задачи"
+  },
+  "addFive": {
+    "message": "Добавить 5 минут"
+  },
+  "subtractFive": {
+    "message": "Убрать 5 минут"
+  },
+  "countdown": {
+    "message": "Обратный отсчёт"
+  },
+  "countdownHint": {
+    "message": "Необязательно, напр. 25m или 1h"
+  },
+  "countdownDone": {
+    "message": "Обратный отсчёт завершён"
+  },
+  "errorInvalidCountdown": {
+    "message": "Введите обратный отсчёт в виде 25m, 1h 30m или 0:25:00."
+  },
+  "idleMessage": {
+    "message": "Вас не было с $from$ до $to$ ($duration$). Убрать это время из запущенных задач?",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "14:05"
+      },
+      "to": {
+        "content": "$2",
+        "example": "14:40"
+      },
+      "duration": {
+        "content": "$3",
+        "example": "0:35:00"
+      }
+    }
+  },
+  "idleDiscard": {
+    "message": "Убрать это время"
+  },
+  "idleKeep": {
+    "message": "Оставить"
+  },
+  "earnedTotal": {
+    "message": "Заработано $amount$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "12.50 USD"
+      }
+    }
+  },
+  "badgeTime": {
+    "message": "Показывать время на значке панели инструментов"
+  },
+  "hoverColor": {
+    "message": "Цвет выделения"
+  },
+  "sectionProjectColors": {
+    "message": "Цвета проектов"
+  },
+  "noProjects": {
+    "message": "Здесь появятся проекты ваших задач."
+  },
+  "singleTask": {
+    "message": "Одновременно может работать только одна задача"
+  },
+  "countdownNotify": {
+    "message": "Показывать уведомление, когда обратный отсчёт закончится"
+  },
+  "countdownNotifyDenied": {
+    "message": "Уведомления не разрешены."
+  },
+  "sectionIdle": {
+    "message": "Определение отсутствия"
+  },
+  "idleDetection": {
+    "message": "Предлагать убрать время, когда меня не было за компьютером"
+  },
+  "idleAfter": {
+    "message": "Отсутствие после"
+  },
+  "minutesOption": {
+    "message": "$count$ мин",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "idleHint": {
+    "message": "Компьютер считается неактивным, если нет ввода с клавиатуры или мыши или он заблокирован."
   }
 }

@@ -262,5 +262,112 @@
   },
   "buyCoffee": {
     "message": "Bana bir kahve ısmarla"
+  },
+  "archive": {
+    "message": "Arşivle"
+  },
+  "unarchive": {
+    "message": "Arşivden çıkar"
+  },
+  "archived": {
+    "message": "Arşiv"
+  },
+  "showArchived": {
+    "message": "Arşivlenen görevleri göster"
+  },
+  "hideArchived": {
+    "message": "Arşivlenen görevleri gizle"
+  },
+  "addFive": {
+    "message": "5 dakika ekle"
+  },
+  "subtractFive": {
+    "message": "5 dakika çıkar"
+  },
+  "countdown": {
+    "message": "Geri sayım"
+  },
+  "countdownHint": {
+    "message": "İsteğe bağlı, ör. 25m veya 1h"
+  },
+  "countdownDone": {
+    "message": "Geri sayım bitti"
+  },
+  "errorInvalidCountdown": {
+    "message": "Geri sayımı 25m, 1h 30m veya 0:25:00 gibi gir."
+  },
+  "idleMessage": {
+    "message": "$from$ ile $to$ arasında bilgisayardan uzaktaydın ($duration$). Bu süre çalışan görevlerden çıkarılsın mı?",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "14:05"
+      },
+      "to": {
+        "content": "$2",
+        "example": "14:40"
+      },
+      "duration": {
+        "content": "$3",
+        "example": "0:35:00"
+      }
+    }
+  },
+  "idleDiscard": {
+    "message": "Bu süreyi çıkar"
+  },
+  "idleKeep": {
+    "message": "Kalsın"
+  },
+  "earnedTotal": {
+    "message": "Kazanç $amount$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "12.50 USD"
+      }
+    }
+  },
+  "badgeTime": {
+    "message": "Çalışan süreyi araç çubuğu simgesinde göster"
+  },
+  "hoverColor": {
+    "message": "Vurgu rengi"
+  },
+  "sectionProjectColors": {
+    "message": "Proje renkleri"
+  },
+  "noProjects": {
+    "message": "Görevlerinin projeleri burada listelenir."
+  },
+  "singleTask": {
+    "message": "Aynı anda yalnızca bir görev çalışsın"
+  },
+  "countdownNotify": {
+    "message": "Geri sayım bitince bildirim göster"
+  },
+  "countdownNotifyDenied": {
+    "message": "Bildirim izni verilmedi."
+  },
+  "sectionIdle": {
+    "message": "Uzakta olma algılama"
+  },
+  "idleDetection": {
+    "message": "Bilgisayardan uzakta geçen süreyi çıkarmayı öner"
+  },
+  "idleAfter": {
+    "message": "Uzakta sayılma süresi"
+  },
+  "minutesOption": {
+    "message": "$count$ dakika",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "idleHint": {
+    "message": "Klavye veya fare kullanılmadığında ya da bilgisayar kilitlendiğinde uzakta sayılırsın."
   }
 }

@@ -262,5 +262,112 @@
   },
   "buyCoffee": {
     "message": "Offrimi un caffè"
+  },
+  "archive": {
+    "message": "Archivia"
+  },
+  "unarchive": {
+    "message": "Ripristina"
+  },
+  "archived": {
+    "message": "Archiviate"
+  },
+  "showArchived": {
+    "message": "Mostra attività archiviate"
+  },
+  "hideArchived": {
+    "message": "Nascondi attività archiviate"
+  },
+  "addFive": {
+    "message": "Aggiungi 5 minuti"
+  },
+  "subtractFive": {
+    "message": "Togli 5 minuti"
+  },
+  "countdown": {
+    "message": "Conto alla rovescia"
+  },
+  "countdownHint": {
+    "message": "Facoltativo, es. 25m o 1h"
+  },
+  "countdownDone": {
+    "message": "Conto alla rovescia terminato"
+  },
+  "errorInvalidCountdown": {
+    "message": "Inserisci il conto alla rovescia come 25m, 1h 30m o 0:25:00."
+  },
+  "idleMessage": {
+    "message": "Sei stato lontano dalle $from$ alle $to$ ($duration$). Togliere quel tempo dalle attività in corso?",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "14:05"
+      },
+      "to": {
+        "content": "$2",
+        "example": "14:40"
+      },
+      "duration": {
+        "content": "$3",
+        "example": "0:35:00"
+      }
+    }
+  },
+  "idleDiscard": {
+    "message": "Togli quel tempo"
+  },
+  "idleKeep": {
+    "message": "Mantienilo"
+  },
+  "earnedTotal": {
+    "message": "Guadagnato $amount$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "12.50 USD"
+      }
+    }
+  },
+  "badgeTime": {
+    "message": "Mostra il tempo in corso sull’icona della barra degli strumenti"
+  },
+  "hoverColor": {
+    "message": "Colore di evidenziazione"
+  },
+  "sectionProjectColors": {
+    "message": "Colori dei progetti"
+  },
+  "noProjects": {
+    "message": "Qui compaiono i progetti delle tue attività."
+  },
+  "singleTask": {
+    "message": "Una sola attività alla volta può essere in corso"
+  },
+  "countdownNotify": {
+    "message": "Mostra una notifica quando finisce un conto alla rovescia"
+  },
+  "countdownNotifyDenied": {
+    "message": "Le notifiche non sono state consentite."
+  },
+  "sectionIdle": {
+    "message": "Rilevamento assenza"
+  },
+  "idleDetection": {
+    "message": "Proponi di togliere il tempo passato lontano dal computer"
+  },
+  "idleAfter": {
+    "message": "Assente dopo"
+  },
+  "minutesOption": {
+    "message": "$count$ minuti",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "idleHint": {
+    "message": "Il computer risulta inattivo senza uso di tastiera o mouse, oppure quando è bloccato."
   }
 }

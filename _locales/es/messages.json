@@ -262,5 +262,112 @@
   },
   "buyCoffee": {
     "message": "Invítame a un café"
+  },
+  "archive": {
+    "message": "Archivar"
+  },
+  "unarchive": {
+    "message": "Desarchivar"
+  },
+  "archived": {
+    "message": "Archivadas"
+  },
+  "showArchived": {
+    "message": "Mostrar tareas archivadas"
+  },
+  "hideArchived": {
+    "message": "Ocultar tareas archivadas"
+  },
+  "addFive": {
+    "message": "Sumar 5 minutos"
+  },
+  "subtractFive": {
+    "message": "Restar 5 minutos"
+  },
+  "countdown": {
+    "message": "Cuenta atrás"
+  },
+  "countdownHint": {
+    "message": "Opcional, p. ej. 25m o 1h"
+  },
+  "countdownDone": {
+    "message": "Cuenta atrás terminada"
+  },
+  "errorInvalidCountdown": {
+    "message": "Escribe la cuenta atrás como 25m, 1h 30m o 0:25:00."
+  },
+  "idleMessage": {
+    "message": "Estuviste ausente de $from$ a $to$ ($duration$). ¿Quitar ese tiempo de las tareas en marcha?",
+    "placeholders": {
+      "from": {
+        "content": "$1",
+        "example": "14:05"
+      },
+      "to": {
+        "content": "$2",
+        "example": "14:40"
+      },
+      "duration": {
+        "content": "$3",
+        "example": "0:35:00"
+      }
+    }
+  },
+  "idleDiscard": {
+    "message": "Quitar ese tiempo"
+  },
+  "idleKeep": {
+    "message": "Mantenerlo"
+  },
+  "earnedTotal": {
+    "message": "Ganado $amount$",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "12.50 USD"
+      }
+    }
+  },
+  "badgeTime": {
+    "message": "Mostrar el tiempo en marcha en el icono de la barra de herramientas"
+  },
+  "hoverColor": {
+    "message": "Color de resaltado"
+  },
+  "sectionProjectColors": {
+    "message": "Colores de proyecto"
+  },
+  "noProjects": {
+    "message": "Aquí aparecen los proyectos de tus tareas."
+  },
+  "singleTask": {
+    "message": "Solo puede haber una tarea en marcha a la vez"
+  },
+  "countdownNotify": {
+    "message": "Mostrar una notificación cuando termine una cuenta atrás"
+  },
+  "countdownNotifyDenied": {
+    "message": "No se permitieron las notificaciones."
+  },
+  "sectionIdle": {
+    "message": "Detección de ausencia"
+  },
+  "idleDetection": {
+    "message": "Ofrecer quitar el tiempo que estuve lejos del ordenador"
+  },
+  "idleAfter": {
+    "message": "Ausente tras"
+  },
+  "minutesOption": {
+    "message": "$count$ minutos",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "idleHint": {
+    "message": "El ordenador cuenta como inactivo sin uso del teclado o el ratón, o cuando está bloqueado."
   }
 }
