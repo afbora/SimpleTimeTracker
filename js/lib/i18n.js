@@ -72,15 +72,21 @@ async function loadMessages(lang) {
 
 /** Loads the language for this page, translates it and returns t(key, ...values). */
 export async function setupI18n(languageSetting) {
-  const lang = resolveLanguage(languageSetting, chrome.i18n.getUILanguage());
-  const [messages, fallback] = await Promise.all([
-    loadMessages(lang),
-    lang === DEFAULT_LANGUAGE ? null : loadMessages(DEFAULT_LANGUAGE),
-  ]);
-  const t = createTranslator(messages, fallback ?? {});
+  const { lang, t } = await loadTranslator(languageSetting);
 
   document.documentElement.lang = lang;
   translateDocument(document, t);
 
   return t;
+}
+
+/** Loads the language without touching a document, e.g. for the service worker. */
+export async function loadTranslator(languageSetting) {
+  const lang = resolveLanguage(languageSetting, chrome.i18n.getUILanguage());
+  const [messages, fallback] = await Promise.all([
+    loadMessages(lang),
+    lang === DEFAULT_LANGUAGE ? null : loadMessages(DEFAULT_LANGUAGE),
+  ]);
+
+  return { lang, t: createTranslator(messages, fallback ?? {}) };
 }

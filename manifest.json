@@ -11,7 +11,12 @@
     "128": "stt128x128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "alarms",
+    "idle"
+  ],
+  "optional_permissions": [
+    "notifications"
   ],
   "background": {
     "service_worker": "js/background.js",
