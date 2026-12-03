@@ -216,10 +216,10 @@
     "message": "Synchronisierung"
   },
   "syncEnabled": {
-    "message": "Aufgaben zwischen Chrome-Browsern mit demselben Konto synchronisieren"
+    "message": "Aufgaben zwischen Browsern mit demselben Konto synchronisieren"
   },
   "syncHint": {
-    "message": "Nutzt die Chrome-Synchronisierung, kein eigenes Konto nötig. Der Sitzungsverlauf bleibt auf dem jeweiligen Gerät."
+    "message": "Nutzt die Synchronisierung des Browsers, kein eigenes Konto nötig. Chrome und Edge synchronisieren nicht miteinander. Der Sitzungsverlauf bleibt auf dem jeweiligen Gerät."
   },
   "syncFailed": {
     "message": "Synchronisierung konnte nicht geändert werden: $message$",

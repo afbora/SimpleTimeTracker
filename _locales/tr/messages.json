@@ -216,10 +216,10 @@
     "message": "Senkronizasyon"
   },
   "syncEnabled": {
-    "message": "Görevleri aynı hesapla oturum açılmış Chrome tarayıcıları arasında senkronize et"
+    "message": "Görevleri aynı hesapla oturum açılmış tarayıcılar arasında senkronize et"
   },
   "syncHint": {
-    "message": "Chrome senkronizasyonunu kullanır, ayrı bir hesap gerekmez. Oturum geçmişi her cihazda ayrı kalır."
+    "message": "Tarayıcının kendi senkronizasyonunu kullanır, ayrı bir hesap gerekmez. Chrome ile Edge birbiriyle senkronize olmaz. Oturum geçmişi her cihazda ayrı kalır."
   },
   "syncFailed": {
     "message": "Senkronizasyon değiştirilemedi: $message$",

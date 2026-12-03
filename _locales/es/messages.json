@@ -216,10 +216,10 @@
     "message": "Sincronización"
   },
   "syncEnabled": {
-    "message": "Sincronizar tareas entre navegadores Chrome con la misma cuenta"
+    "message": "Sincronizar tareas entre navegadores con la misma cuenta"
   },
   "syncHint": {
-    "message": "Usa la sincronización de Chrome, sin una cuenta aparte. El historial de sesiones se queda en cada dispositivo."
+    "message": "Usa la sincronización del navegador, sin una cuenta aparte. Chrome y Edge no se sincronizan entre sí. El historial de sesiones se queda en cada dispositivo."
   },
   "syncFailed": {
     "message": "No se pudo cambiar la sincronización: $message$",
