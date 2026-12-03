@@ -1,0 +1,131 @@
+import { addTask, badgeText, expect, test } from './fixtures.js';
+
+const row = (popup, name) => popup.locator('.task', { hasText: name });
+
+async function openOptions(context, extensionUrl) {
+  const options = await context.newPage();
+  await options.goto(extensionUrl('options.html'));
+  await expect(options.locator('#shortcuts')).not.toBeEmpty();
+  return options;
+}
+
+test('adds and subtracts five minutes', async ({ popup }) => {
+  await addTask(popup, 'Forgot to start');
+  const task = row(popup, 'Forgot to start');
+
+  await task.hover();
+  await task.getByRole('button', { name: 'Add 5 minutes' }).click();
+  await task.getByRole('button', { name: 'Add 5 minutes' }).click();
+  await expect(task.locator('.timer')).toHaveText('0:10:00');
+
+  await task.getByRole('button', { name: 'Subtract 5 minutes' }).click();
+  await expect(task.locator('.timer')).toHaveText('0:05:00');
+});
+
+test('archives a task and brings it back', async ({ popup }) => {
+  await addTask(popup, 'Finished project');
+  await addTask(popup, 'Still going');
+  await row(popup, 'Finished project').locator('.play').click();
+  await expect(row(popup, 'Finished project')).toHaveClass(/running/);
+
+  await row(popup, 'Finished project').getByRole('button', { name: 'Archive' }).click();
+  await expect(row(popup, 'Finished project')).toHaveCount(0);
+  await expect.poll(() => badgeText(popup)).toBe('');
+
+  await popup.getByRole('button', { name: 'More' }).click();
+  await popup.getByRole('button', { name: 'Show archived tasks' }).click();
+  await expect(popup.locator('.group-name')).toHaveText('Archived (1)');
+  const archived = row(popup, 'Finished project');
+  await expect(archived).toHaveClass(/archived/);
+  await expect(archived.locator('.play')).toHaveCount(0);
+
+  await archived.getByRole('button', { name: 'Unarchive' }).click();
+  await expect(popup.locator('.group-name')).toHaveCount(0);
+  await expect(row(popup, 'Finished project')).not.toHaveClass(/archived/);
+});
+
+test('stops a countdown when it ends', async ({ popup }) => {
+  await popup.getByRole('button', { name: 'New' }).click();
+  await popup.getByLabel('Task name').fill('Pomodoro');
+  await popup.getByLabel('Countdown').fill('soon');
+  await popup.getByRole('button', { name: 'Save' }).click();
+  await expect(popup.locator('#error')).toHaveText('Enter the countdown like 25m, 1h 30m or 0:25:00.');
+
+  await popup.getByLabel('Countdown').fill('2s');
+  await popup.getByRole('button', { name: 'Save' }).click();
+
+  const task = row(popup, 'Pomodoro');
+  await expect(task.locator('.task-meta')).toHaveText('⏳ 0:00:02');
+  await task.locator('.play').click();
+  await expect(task.locator('.timer')).toHaveClass(/counting-down/);
+
+  await expect(task).not.toHaveClass(/running/, { timeout: 10_000 });
+  await expect(task.locator('.timer')).toHaveText('0:00:02');
+  await expect.poll(() => badgeText(popup), { timeout: 10_000 }).toBe('END');
+
+  await popup.reload();
+  await expect.poll(() => badgeText(popup)).toBe('');
+});
+
+test('runs one task at a time in single-task mode', async ({ context, popup, extensionUrl }) => {
+  const options = await openOptions(context, extensionUrl);
+  await options.getByLabel('Only one task can run at a time').check();
+  await expect(options.locator('#status')).toHaveText('Saved.');
+
+  await addTask(popup, 'First');
+  await addTask(popup, 'Second');
+  await row(popup, 'First').locator('.play').click();
+  await expect(row(popup, 'First')).toHaveClass(/running/);
+
+  await row(popup, 'Second').locator('.play').click();
+  await expect(row(popup, 'Second')).toHaveClass(/running/);
+  await expect(row(popup, 'First')).not.toHaveClass(/running/);
+});
+
+test('picks a color per project in the options', async ({ context, popup, extensionUrl }) => {
+  await addTask(popup, 'Logo', 'Branding');
+
+  const options = await openOptions(context, extensionUrl);
+  await options.getByLabel('Color tasks by project').check();
+  const picker = options.locator('.project-color', { hasText: 'Branding' }).locator('input[type=color]');
+  await picker.fill('#123456');
+  await expect(options.locator('#status')).toHaveText('Saved.');
+
+  await expect.poll(() => row(popup, 'Logo').evaluate((element) => getComputedStyle(element).borderLeftColor)).toBe('rgb(18, 52, 86)');
+});
+
+test('offers to remove the time away from the computer', async ({ popup }) => {
+  await addTask(popup, 'Deep work');
+  await row(popup, 'Deep work').locator('.play').click();
+  const id = await row(popup, 'Deep work').getAttribute('data-id');
+
+  // What the service worker stores when chrome.idle reports the user back.
+  await popup.evaluate((taskIds) => {
+    const to = Date.now();
+    return chrome.storage.local.set({ idle_pending: { from: to - 20 * 60_000, to, taskIds } });
+  }, [id]);
+
+  await expect(popup.locator('#idle-message')).toContainText('(0:20:00)');
+  await expect.poll(() => badgeText(popup)).toBe('0m');
+
+  await popup.getByRole('button', { name: 'Remove that time' }).click();
+  await expect(popup.locator('#idle-banner')).toBeHidden();
+  expect(await popup.evaluate(() => chrome.storage.local.get('idle_pending'))).toEqual({});
+  await expect(row(popup, 'Deep work')).toHaveClass(/running/);
+});
+
+test('keeps idle detection off until it is turned on', async ({ context, extensionUrl }) => {
+  const options = await openOptions(context, extensionUrl);
+  const toggle = options.getByLabel('Offer to remove the time I was away from the computer');
+  const minutes = options.getByLabel('Away after');
+
+  await expect(toggle).not.toBeChecked();
+  await expect(minutes).toBeDisabled();
+  await expect(minutes).toHaveValue('10');
+
+  await toggle.check();
+  await expect(minutes).toBeEnabled();
+  await minutes.selectOption('5');
+  await expect(options.locator('#status')).toHaveText('Saved.');
+  expect(await options.evaluate(() => chrome.storage.local.get(['idle_detection', 'idle_minutes']))).toEqual({ idle_detection: true, idle_minutes: 5 });
+});

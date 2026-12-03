@@ -26,7 +26,7 @@ describe('toCsv', () => {
 });
 
 describe('summaryCsv', () => {
-  it('keeps the v2 columns and escapes text (v2 broke rows on commas and new lines)', () => {
+  it('keeps the v2 columns, adds earnings and escapes text (v2 broke rows on commas and new lines)', () => {
     const task = {
       ...createTask({ name: 'Şirket toplantısı, "haftalık"', project: 'İç işler', rate: '50 USD' }, T0, 'id-1'),
       time: 3723,
@@ -34,7 +34,7 @@ describe('summaryCsv', () => {
     };
 
     expect(lines(summaryCsv([task], T0))).toEqual([
-      'id-1,İç işler,"Şirket toplantısı, ""haftalık""",1:02:03,2026-12-03,50 USD,"line1, with comma\nline2"',
+      'id-1,İç işler,"Şirket toplantısı, ""haftalık""",1:02:03,2026-12-03,50 USD,"line1, with comma\nline2",51.71',
     ]);
   });
 
@@ -52,15 +52,21 @@ describe('sessionsCsv (issues #6 and #11)', () => {
     const logs = { d: [[T0 / 1000 + 3600, T0 / 1000 + 5400], [T0 / 1000, T0 / 1000 + 600]] };
 
     expect(lines(sessionsCsv([task], logs, T0))).toEqual([
-      'Project,Task,Date,Start,End,Duration,Seconds',
-      'Acme,Design,2026-12-03,09:05:00,09:15:00,0:10:00,600',
-      'Acme,Design,2026-12-03,10:05:00,10:35:00,0:30:00,1800',
+      'Project,Task,Date,Start,End,Duration,Seconds,Earnings',
+      'Acme,Design,2026-12-03,09:05:00,09:15:00,0:10:00,600,',
+      'Acme,Design,2026-12-03,10:05:00,10:35:00,0:30:00,1800,',
     ]);
+  });
+
+  it('adds what each session earned', () => {
+    const task = createTask({ name: 'Paid', rate: '€40/h' }, T0, 'p');
+    const logs = { p: [[T0 / 1000, T0 / 1000 + 1800]] };
+    expect(lines(sessionsCsv([task], logs, T0))[1]).toBe(',Paid,2026-12-03,09:05:00,09:35:00,0:30:00,1800,20.00');
   });
 
   it('lists a running session with an empty end', () => {
     const task = startTask(createTask({ name: 'Live' }, T0, 'l'), T0);
-    expect(lines(sessionsCsv([task], {}, T0 + 90_000))[1]).toBe(',Live,2026-12-03,09:05:00,,0:01:30,90');
+    expect(lines(sessionsCsv([task], {}, T0 + 90_000))[1]).toBe(',Live,2026-12-03,09:05:00,,0:01:30,90,');
   });
 
   it('skips sessions of deleted tasks', () => {
