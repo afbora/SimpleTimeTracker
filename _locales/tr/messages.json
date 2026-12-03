@@ -89,6 +89,15 @@
       }
     }
   },
+  "weekTime": {
+    "message": "Bu hafta $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12:34:56"
+      }
+    }
+  },
   "totalTime": {
     "message": "Toplam $time$",
     "placeholders": {

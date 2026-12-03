@@ -6,16 +6,18 @@ import { migrate } from './lib/migrate.js';
 import { getSettings, isSettingKey } from './lib/settings.js';
 import { isLogKey, isTaskKey, TaskStore } from './lib/store.js';
 import {
-  countdownEnd, createTask, elapsed, groupByProject, projectColor, remainingSeconds, resetTask, secondsToday,
-  sortTasks, totalSeconds, updateTask,
+  countdownEnd, createTask, elapsed, groupByProject, projectColor, remainingSeconds, resetTask, secondsThisWeek,
+  secondsToday, sortTasks, totalSeconds, updateTask,
 } from './lib/tasks.js';
-import { fileStamp, formatClock, formatDuration, parseDuration } from './lib/time.js';
+import { fileStamp, firstDayOfWeek, formatClock, formatDuration, parseDuration } from './lib/time.js';
 
 const store = new TaskStore(chrome.storage);
 const local = chrome.storage.local;
 const $ = (selector) => document.querySelector(selector);
 
 const ADJUST_SECONDS = 5 * 60;
+// The week starts on Monday or Sunday depending on where the browser is set up.
+const FIRST_DAY_OF_WEEK = firstDayOfWeek(navigator.language);
 const FLAG_KEYS = ['idle_pending'];
 
 const state = {
@@ -255,6 +257,7 @@ function updateClock(now = Date.now()) {
 
   const active = activeTasks();
   $('#today').textContent = t('todayTime', formatDuration(secondsToday(state.tasks, state.logs, now)));
+  $('#week').textContent = t('weekTime', formatDuration(secondsThisWeek(state.tasks, state.logs, now, FIRST_DAY_OF_WEEK)));
   $('#total').textContent = t('totalTime', formatDuration(totalSeconds(active, now)));
 
   const earnings = formatEarnings(active, now);

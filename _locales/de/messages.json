@@ -89,6 +89,15 @@
       }
     }
   },
+  "weekTime": {
+    "message": "Diese Woche $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12:34:56"
+      }
+    }
+  },
   "totalTime": {
     "message": "Gesamt $time$",
     "placeholders": {
