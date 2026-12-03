@@ -89,6 +89,15 @@
       }
     }
   },
+  "weekTime": {
+    "message": "Questa settimana $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12:34:56"
+      }
+    }
+  },
   "totalTime": {
     "message": "Totale $time$",
     "placeholders": {
@@ -207,10 +216,10 @@
     "message": "Sincronizzazione"
   },
   "syncEnabled": {
-    "message": "Sincronizza le attività tra i browser Chrome con lo stesso account"
+    "message": "Sincronizza le attività tra i browser con lo stesso account"
   },
   "syncHint": {
-    "message": "Usa la sincronizzazione di Chrome, senza un account separato. La cronologia delle sessioni resta su ogni dispositivo."
+    "message": "Usa la sincronizzazione del browser, senza un account separato. Chrome ed Edge non si sincronizzano tra loro. La cronologia delle sessioni resta su ogni dispositivo."
   },
   "syncFailed": {
     "message": "Impossibile modificare la sincronizzazione: $message$",

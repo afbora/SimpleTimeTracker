@@ -70,3 +70,26 @@ export function startOfDay(ms) {
   d.setHours(0, 0, 0, 0);
   return d.getTime();
 }
+
+/**
+ * Local midnight of the first day of the week that contains `ms`.
+ * `firstDay` counts like Intl: 1 is Monday, 7 is Sunday.
+ */
+export function startOfWeek(ms, firstDay = 1) {
+  const d = new Date(startOfDay(ms));
+  const weekday = d.getDay() || 7;
+  d.setDate(d.getDate() - ((weekday - firstDay + 7) % 7));
+  return d.getTime();
+}
+
+/** The first day of the week where `locale` is used (1 is Monday, 7 is Sunday); Monday if unknown. */
+export function firstDayOfWeek(locale) {
+  try {
+    const intl = new Intl.Locale(locale);
+    // getWeekInfo() since Chrome 130, the weekInfo property before.
+    const firstDay = (intl.getWeekInfo?.() ?? intl.weekInfo)?.firstDay;
+    return Number.isInteger(firstDay) && firstDay >= 1 && firstDay <= 7 ? firstDay : 1;
+  } catch {
+    return 1;
+  }
+}

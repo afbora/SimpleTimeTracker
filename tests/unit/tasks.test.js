@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   adjustTask, archiveTask, countdownEnd, createTask, elapsed, finishCountdowns, groupByProject, mergeTasks,
-  normalizeTask, projectColor, remainingSeconds, removeInterval, resetTask, secondsToday, sortTasks, startTask,
+  normalizeTask, projectColor, remainingSeconds, removeInterval, resetTask, secondsThisWeek, secondsToday, sortTasks, startTask,
   stopTask, toggleTimers, totalSeconds, updateTask,
 } from '../../js/lib/tasks.js';
 
@@ -324,6 +324,19 @@ describe('totals', () => {
     };
     const running = startTask(make(), (midnight + 2000) * 1000);
     expect(secondsToday([running], logs, (midnight + 2060) * 1000)).toBe(300 + 100 + 60);
+  });
+
+  it('counts the time since the week began', () => {
+    // Thursday 3 December 2026; the week began on Monday 30 November, or on Sunday 29 November.
+    const monday = Date.UTC(2026, 10, 30) / 1000;
+    const logs = {
+      a: [[monday - 7200, monday - 3600], [monday - 600, monday + 600]],
+      b: [[monday + 86_400, monday + 90_000]],
+    };
+    const now = T0;
+    const running = startTask(make(), now - sec(60));
+    expect(secondsThisWeek([running], logs, now)).toBe(600 + 3600 + 60);
+    expect(secondsThisWeek([running], logs, now, 7)).toBe(3600 + 1200 + 3600 + 60);
   });
 });
 

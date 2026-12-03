@@ -89,6 +89,15 @@
       }
     }
   },
+  "weekTime": {
+    "message": "This week $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "12:34:56"
+      }
+    }
+  },
   "totalTime": {
     "message": "Total $time$",
     "placeholders": {
@@ -207,10 +216,10 @@
     "message": "Sync"
   },
   "syncEnabled": {
-    "message": "Sync tasks between Chrome browsers signed in to the same account"
+    "message": "Sync tasks between browsers signed in to the same account"
   },
   "syncHint": {
-    "message": "Uses Chrome sync, no separate account needed. Session history stays on each device."
+    "message": "Uses the browser’s own sync, no separate account needed. Chrome and Edge do not sync with each other. Session history stays on each device."
   },
   "syncFailed": {
     "message": "Sync could not be changed: $message$",

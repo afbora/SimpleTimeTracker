@@ -17,7 +17,7 @@
 //
 // A session is [startSeconds, endSeconds] in epoch seconds.
 
-import { startOfDay } from './time.js';
+import { startOfDay, startOfWeek } from './time.js';
 
 export const newId = () => crypto.randomUUID();
 
@@ -325,9 +325,9 @@ export function totalSeconds(tasks, now = Date.now()) {
 
 const overlap = (start, end, from, to) => Math.max(0, Math.min(end, to) - Math.max(start, from));
 
-/** Seconds tracked since local midnight, from the session log plus running sessions (issue #6). */
-export function secondsToday(tasks, logs, now = Date.now()) {
-  const from = startOfDay(now) / 1000;
+/** Seconds tracked from `since` (epoch ms) until now: the session log plus running sessions. */
+export function secondsSince(tasks, logs, since, now = Date.now()) {
+  const from = since / 1000;
   const to = now / 1000;
   let sum = 0;
 
@@ -344,6 +344,16 @@ export function secondsToday(tasks, logs, now = Date.now()) {
   }
 
   return Math.floor(sum);
+}
+
+/** Seconds tracked since local midnight (issue #6). */
+export function secondsToday(tasks, logs, now = Date.now()) {
+  return secondsSince(tasks, logs, startOfDay(now), now);
+}
+
+/** Seconds tracked since the week began; `firstDay` is 1 for Monday … 7 for Sunday. */
+export function secondsThisWeek(tasks, logs, now = Date.now(), firstDay = 1) {
+  return secondsSince(tasks, logs, startOfWeek(now, firstDay), now);
 }
 
 /** Merges two task lists by id; the copy changed last wins. */
