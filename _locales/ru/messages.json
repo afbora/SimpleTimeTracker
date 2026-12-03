@@ -1,0 +1,266 @@
+{
+  "extName": {
+    "message": "Simple Time Tracker"
+  },
+  "extDescription": {
+    "message": "Начните учитывать время, потраченное на задачи, прямо сейчас. Без регистрации, лишних разрешений и функций."
+  },
+  "cmdToggle": {
+    "message": "Приостановить или возобновить таймер"
+  },
+  "cmdOpen": {
+    "message": "Открыть Simple Time Tracker"
+  },
+  "newTask": {
+    "message": "Новая"
+  },
+  "openWindow": {
+    "message": "Открыть в отдельном окне"
+  },
+  "options": {
+    "message": "Настройки"
+  },
+  "more": {
+    "message": "Ещё"
+  },
+  "exportSummary": {
+    "message": "Экспорт задач (CSV)"
+  },
+  "exportSessions": {
+    "message": "Экспорт сессий (CSV)"
+  },
+  "resetAll": {
+    "message": "Сбросить все"
+  },
+  "deleteAll": {
+    "message": "Удалить все"
+  },
+  "noTasks": {
+    "message": "Задач пока нет."
+  },
+  "noProject": {
+    "message": "Без проекта"
+  },
+  "taskName": {
+    "message": "Название задачи"
+  },
+  "projectName": {
+    "message": "Название проекта"
+  },
+  "taskTime": {
+    "message": "Время"
+  },
+  "timeHint": {
+    "message": "напр. 1:30:00, 90m или 1h 30m"
+  },
+  "hourlyRate": {
+    "message": "Почасовая ставка"
+  },
+  "notes": {
+    "message": "Заметки"
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "edit": {
+    "message": "Изменить"
+  },
+  "reset": {
+    "message": "Сбросить"
+  },
+  "delete": {
+    "message": "Удалить"
+  },
+  "start": {
+    "message": "Запустить"
+  },
+  "stop": {
+    "message": "Остановить"
+  },
+  "todayTime": {
+    "message": "Сегодня $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "totalTime": {
+    "message": "Всего $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "confirmReset": {
+    "message": "Сбросить время и историю сессий задачи «$name$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmDelete": {
+    "message": "Удалить «$name$»?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmResetAll": {
+    "message": "Сбросить время и историю сессий всех задач?"
+  },
+  "confirmDeleteAll": {
+    "message": "Удалить все задачи? Это действие нельзя отменить."
+  },
+  "errorNameRequired": {
+    "message": "Укажите название задачи."
+  },
+  "errorInvalidTime": {
+    "message": "Введите время в виде 1:30:00, 90m или 1h 30m."
+  },
+  "errorSave": {
+    "message": "Не удалось сохранить: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "errorSyncQuota": {
+    "message": "Хранилище синхронизации заполнено. Удалите часть задач или отключите синхронизацию в настройках."
+  },
+  "optionsTitle": {
+    "message": "Настройки Simple Time Tracker"
+  },
+  "language": {
+    "message": "Язык"
+  },
+  "languageAuto": {
+    "message": "Язык браузера"
+  },
+  "sectionDisplay": {
+    "message": "Отображение"
+  },
+  "dynamicOrdering": {
+    "message": "Показывать запущенные задачи первыми"
+  },
+  "sortBy": {
+    "message": "Сортировка"
+  },
+  "sortCreated": {
+    "message": "По порядку создания"
+  },
+  "sortName": {
+    "message": "Название"
+  },
+  "sortProject": {
+    "message": "Проект"
+  },
+  "sortStart": {
+    "message": "Последний запуск"
+  },
+  "sortTime": {
+    "message": "Время"
+  },
+  "sortDirection": {
+    "message": "Направление сортировки"
+  },
+  "ascending": {
+    "message": "По возрастанию"
+  },
+  "descending": {
+    "message": "По убыванию"
+  },
+  "groupByProject": {
+    "message": "Группировать задачи по проектам"
+  },
+  "colorByProject": {
+    "message": "Окрашивать задачи по проектам"
+  },
+  "runningColor": {
+    "message": "Цвет запущенной задачи"
+  },
+  "defaultColor": {
+    "message": "По умолчанию"
+  },
+  "sectionTimer": {
+    "message": "Таймер"
+  },
+  "minSeconds": {
+    "message": "Не учитывать сессии короче (секунд)"
+  },
+  "minSecondsHint": {
+    "message": "Если остановить таймер раньше, время вернётся к прежнему значению. 0 отключает эту функцию."
+  },
+  "sectionSync": {
+    "message": "Синхронизация"
+  },
+  "syncEnabled": {
+    "message": "Синхронизировать задачи между браузерами Chrome с одним аккаунтом"
+  },
+  "syncHint": {
+    "message": "Использует синхронизацию Chrome, отдельный аккаунт не нужен. История сессий хранится на каждом устройстве отдельно."
+  },
+  "syncFailed": {
+    "message": "Не удалось изменить синхронизацию: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "sectionShortcuts": {
+    "message": "Быстрые клавиши"
+  },
+  "shortcutNotSet": {
+    "message": "не назначено"
+  },
+  "configureShortcuts": {
+    "message": "Изменить быстрые клавиши"
+  },
+  "sectionBackup": {
+    "message": "Резервная копия"
+  },
+  "backupDownload": {
+    "message": "Скачать резервную копию"
+  },
+  "backupRestore": {
+    "message": "Восстановить из копии"
+  },
+  "backupRestored": {
+    "message": "Восстановлено задач: $count$.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "backupInvalid": {
+    "message": "Этот файл не является резервной копией Simple Time Tracker."
+  },
+  "saved": {
+    "message": "Сохранено."
+  },
+  "developer": {
+    "message": "Разработчик"
+  },
+  "contribute": {
+    "message": "Участвовать на GitHub"
+  },
+  "buyCoffee": {
+    "message": "Угостить меня кофе"
+  }
+}

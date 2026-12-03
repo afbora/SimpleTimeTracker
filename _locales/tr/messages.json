@@ -1,0 +1,266 @@
+{
+  "extName": {
+    "message": "Simple Time Tracker"
+  },
+  "extDescription": {
+    "message": "Görevlerine harcadığın zamanı hemen takip etmeye başla. Kayıt yok, gereksiz izin ve özellik yok."
+  },
+  "cmdToggle": {
+    "message": "Zamanlayıcıyı duraklat veya devam ettir"
+  },
+  "cmdOpen": {
+    "message": "Simple Time Tracker'ı aç"
+  },
+  "newTask": {
+    "message": "Yeni"
+  },
+  "openWindow": {
+    "message": "Ayrı pencerede aç"
+  },
+  "options": {
+    "message": "Ayarlar"
+  },
+  "more": {
+    "message": "Diğer"
+  },
+  "exportSummary": {
+    "message": "Görevleri dışa aktar (CSV)"
+  },
+  "exportSessions": {
+    "message": "Oturumları dışa aktar (CSV)"
+  },
+  "resetAll": {
+    "message": "Tümünü sıfırla"
+  },
+  "deleteAll": {
+    "message": "Tümünü sil"
+  },
+  "noTasks": {
+    "message": "Henüz görev yok."
+  },
+  "noProject": {
+    "message": "Projesiz"
+  },
+  "taskName": {
+    "message": "Görev adı"
+  },
+  "projectName": {
+    "message": "Proje adı"
+  },
+  "taskTime": {
+    "message": "Süre"
+  },
+  "timeHint": {
+    "message": "ör. 1:30:00, 90m veya 1h 30m"
+  },
+  "hourlyRate": {
+    "message": "Saatlik ücret"
+  },
+  "notes": {
+    "message": "Notlar"
+  },
+  "save": {
+    "message": "Kaydet"
+  },
+  "cancel": {
+    "message": "Vazgeç"
+  },
+  "edit": {
+    "message": "Düzenle"
+  },
+  "reset": {
+    "message": "Sıfırla"
+  },
+  "delete": {
+    "message": "Sil"
+  },
+  "start": {
+    "message": "Başlat"
+  },
+  "stop": {
+    "message": "Durdur"
+  },
+  "todayTime": {
+    "message": "Bugün $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "totalTime": {
+    "message": "Toplam $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "confirmReset": {
+    "message": "“$name$” görevinin süresi ve oturum geçmişi sıfırlansın mı?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmDelete": {
+    "message": "“$name$” silinsin mi?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmResetAll": {
+    "message": "Tüm görevlerin süresi ve oturum geçmişi sıfırlansın mı?"
+  },
+  "confirmDeleteAll": {
+    "message": "Tüm görevler silinsin mi? Bu işlem geri alınamaz."
+  },
+  "errorNameRequired": {
+    "message": "Görev adı gerekli."
+  },
+  "errorInvalidTime": {
+    "message": "Süreyi 1:30:00, 90m veya 1h 30m gibi gir."
+  },
+  "errorSave": {
+    "message": "Kaydedilemedi: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "errorSyncQuota": {
+    "message": "Senkronizasyon alanı dolu. Bazı görevleri sil ya da ayarlardan senkronizasyonu kapat."
+  },
+  "optionsTitle": {
+    "message": "Simple Time Tracker ayarları"
+  },
+  "language": {
+    "message": "Dil"
+  },
+  "languageAuto": {
+    "message": "Tarayıcı dili"
+  },
+  "sectionDisplay": {
+    "message": "Görünüm"
+  },
+  "dynamicOrdering": {
+    "message": "Çalışan görevleri üstte göster"
+  },
+  "sortBy": {
+    "message": "Sıralama"
+  },
+  "sortCreated": {
+    "message": "Oluşturulma sırası"
+  },
+  "sortName": {
+    "message": "Ad"
+  },
+  "sortProject": {
+    "message": "Proje"
+  },
+  "sortStart": {
+    "message": "Son başlatma"
+  },
+  "sortTime": {
+    "message": "Süre"
+  },
+  "sortDirection": {
+    "message": "Sıralama yönü"
+  },
+  "ascending": {
+    "message": "Artan"
+  },
+  "descending": {
+    "message": "Azalan"
+  },
+  "groupByProject": {
+    "message": "Görevleri projeye göre grupla"
+  },
+  "colorByProject": {
+    "message": "Görevleri projeye göre renklendir"
+  },
+  "runningColor": {
+    "message": "Çalışan görev rengi"
+  },
+  "defaultColor": {
+    "message": "Varsayılan"
+  },
+  "sectionTimer": {
+    "message": "Zamanlayıcı"
+  },
+  "minSeconds": {
+    "message": "Şu süreden kısa oturumları yok say (saniye)"
+  },
+  "minSecondsHint": {
+    "message": "Zamanlayıcı bu süreden önce durdurulursa önceki süresine döner. 0 bu özelliği kapatır."
+  },
+  "sectionSync": {
+    "message": "Senkronizasyon"
+  },
+  "syncEnabled": {
+    "message": "Görevleri aynı hesapla oturum açılmış Chrome tarayıcıları arasında senkronize et"
+  },
+  "syncHint": {
+    "message": "Chrome senkronizasyonunu kullanır, ayrı bir hesap gerekmez. Oturum geçmişi her cihazda ayrı kalır."
+  },
+  "syncFailed": {
+    "message": "Senkronizasyon değiştirilemedi: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "sectionShortcuts": {
+    "message": "Klavye kısayolları"
+  },
+  "shortcutNotSet": {
+    "message": "atanmadı"
+  },
+  "configureShortcuts": {
+    "message": "Kısayolları değiştir"
+  },
+  "sectionBackup": {
+    "message": "Yedekleme"
+  },
+  "backupDownload": {
+    "message": "Yedeği indir"
+  },
+  "backupRestore": {
+    "message": "Yedekten geri yükle"
+  },
+  "backupRestored": {
+    "message": "$count$ görev geri yüklendi.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "backupInvalid": {
+    "message": "Bu dosya bir Simple Time Tracker yedeği değil."
+  },
+  "saved": {
+    "message": "Kaydedildi."
+  },
+  "developer": {
+    "message": "Geliştirici"
+  },
+  "contribute": {
+    "message": "GitHub'da katkıda bulun"
+  },
+  "buyCoffee": {
+    "message": "Bana bir kahve ısmarla"
+  }
+}

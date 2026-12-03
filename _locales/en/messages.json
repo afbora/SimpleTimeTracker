@@ -1,0 +1,266 @@
+{
+  "extName": {
+    "message": "Simple Time Tracker"
+  },
+  "extDescription": {
+    "message": "Track the time you spend on tasks, right now. No sign-up, no unnecessary permissions or features."
+  },
+  "cmdToggle": {
+    "message": "Pause or resume the timer"
+  },
+  "cmdOpen": {
+    "message": "Open Simple Time Tracker"
+  },
+  "newTask": {
+    "message": "New"
+  },
+  "openWindow": {
+    "message": "Open in a separate window"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "more": {
+    "message": "More"
+  },
+  "exportSummary": {
+    "message": "Export tasks (CSV)"
+  },
+  "exportSessions": {
+    "message": "Export sessions (CSV)"
+  },
+  "resetAll": {
+    "message": "Reset all"
+  },
+  "deleteAll": {
+    "message": "Delete all"
+  },
+  "noTasks": {
+    "message": "No tasks yet."
+  },
+  "noProject": {
+    "message": "No project"
+  },
+  "taskName": {
+    "message": "Task name"
+  },
+  "projectName": {
+    "message": "Project name"
+  },
+  "taskTime": {
+    "message": "Time"
+  },
+  "timeHint": {
+    "message": "e.g. 1:30:00, 90m or 1h 30m"
+  },
+  "hourlyRate": {
+    "message": "Hourly rate"
+  },
+  "notes": {
+    "message": "Notes"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "todayTime": {
+    "message": "Today $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "totalTime": {
+    "message": "Total $time$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "1:23:45"
+      }
+    }
+  },
+  "confirmReset": {
+    "message": "Reset the time and session history of “$name$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmDelete": {
+    "message": "Delete “$name$”?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "confirmResetAll": {
+    "message": "Reset the time and session history of all tasks?"
+  },
+  "confirmDeleteAll": {
+    "message": "Delete all tasks? This cannot be undone."
+  },
+  "errorNameRequired": {
+    "message": "Task name is required."
+  },
+  "errorInvalidTime": {
+    "message": "Enter the time like 1:30:00, 90m or 1h 30m."
+  },
+  "errorSave": {
+    "message": "Could not save: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "errorSyncQuota": {
+    "message": "Sync storage is full. Delete some tasks or turn off sync in the options."
+  },
+  "optionsTitle": {
+    "message": "Simple Time Tracker options"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Browser language"
+  },
+  "sectionDisplay": {
+    "message": "Display"
+  },
+  "dynamicOrdering": {
+    "message": "Show running tasks first"
+  },
+  "sortBy": {
+    "message": "Sort by"
+  },
+  "sortCreated": {
+    "message": "Creation order"
+  },
+  "sortName": {
+    "message": "Name"
+  },
+  "sortProject": {
+    "message": "Project"
+  },
+  "sortStart": {
+    "message": "Last started"
+  },
+  "sortTime": {
+    "message": "Time"
+  },
+  "sortDirection": {
+    "message": "Sort direction"
+  },
+  "ascending": {
+    "message": "Ascending"
+  },
+  "descending": {
+    "message": "Descending"
+  },
+  "groupByProject": {
+    "message": "Group tasks by project"
+  },
+  "colorByProject": {
+    "message": "Color tasks by project"
+  },
+  "runningColor": {
+    "message": "Running task color"
+  },
+  "defaultColor": {
+    "message": "Default"
+  },
+  "sectionTimer": {
+    "message": "Timer"
+  },
+  "minSeconds": {
+    "message": "Ignore sessions shorter than (seconds)"
+  },
+  "minSecondsHint": {
+    "message": "Stopping a timer sooner than this puts it back to its previous time. 0 turns this off."
+  },
+  "sectionSync": {
+    "message": "Sync"
+  },
+  "syncEnabled": {
+    "message": "Sync tasks between Chrome browsers signed in to the same account"
+  },
+  "syncHint": {
+    "message": "Uses Chrome sync, no separate account needed. Session history stays on each device."
+  },
+  "syncFailed": {
+    "message": "Sync could not be changed: $message$",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "QUOTA_BYTES quota exceeded"
+      }
+    }
+  },
+  "sectionShortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutNotSet": {
+    "message": "not set"
+  },
+  "configureShortcuts": {
+    "message": "Change shortcuts"
+  },
+  "sectionBackup": {
+    "message": "Backup"
+  },
+  "backupDownload": {
+    "message": "Download backup"
+  },
+  "backupRestore": {
+    "message": "Restore backup"
+  },
+  "backupRestored": {
+    "message": "Restored $count$ tasks.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "backupInvalid": {
+    "message": "This file is not a Simple Time Tracker backup."
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "developer": {
+    "message": "Developer"
+  },
+  "contribute": {
+    "message": "Contribute on GitHub"
+  },
+  "buyCoffee": {
+    "message": "Buy me a coffee"
+  }
+}
