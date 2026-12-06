@@ -1,0 +1,74 @@
+Quanto tempo dedichi alle tue attività? Inizia subito a misurarlo con Simple Time Tracker. Stanco delle app complicate per il monitoraggio del tempo? Nessuna registrazione, nessun account, nessun permesso o funzione superflua. Aggiungi un’attività, avvia e ferma il cronometro. Tutto qui 🎉
+
+FUNZIONI
+- Cronometri per tutte le attività che vuoi; continuano a contare anche a popup chiuso
+- L’icona nella barra degli strumenti mostra il tempo in corso
+- Il tempo di oggi, di questa settimana e il totale a colpo d’occhio
+- Progetti, con raggruppamento facoltativo (ogni gruppo si apre e si chiude con un clic) e un colore per progetto
+- Guadagni in base alla tua tariffa oraria
+- Conto alla rovescia: l’attività si ferma da sola allo scadere del tempo impostato, con una notifica facoltativa
+- Aggiungi o togli 5 minuti quando hai dimenticato di avviare o fermare un cronometro
+- Archivia le attività finite invece di eliminarle
+- Una sola attività alla volta (facoltativo)
+- Rilevamento assenza: propone di togliere il tempo passato lontano dal computer (facoltativo)
+- Sincronizzazione tra browser con lo stesso account (facoltativo)
+- Scorciatoie da tastiera per aprire il tracker e per mettere in pausa o riprendere il cronometro
+- Apri il tracker in una finestra a parte e tienilo sempre sullo schermo
+- Esporta le attività o ogni sessione con data, ora di inizio e di fine in CSV; fai il backup e ripristinalo in JSON
+- Tema chiaro e scuro
+- English, Türkçe, Deutsch, Français, Español, Italiano e Русский
+
+PRIVACY
+Le tue attività restano nel tuo browser. Simple Time Tracker non ha un server e non invia i tuoi dati da nessuna parte. Con la sincronizzazione attiva, è la sincronizzazione del browser a portarle sugli altri tuoi dispositivi.
+
+Open source: https://github.com/afbora/SimpleTimeTracker
+
+NOVITÀ
+
+3.3.0
+- I gruppi di progetti si aprono e si chiudono con un clic sul titolo, e restano così
+- Archiviare un’attività chiede prima conferma, come azzerare ed eliminare
+
+3.2.1
+- Un piè di pagina più semplice: ore e minuti, senza i valori ancora a zero
+- Correzione: una tariffa seguita da una nota come «+ IVA» veniva contata come una valuta a parte
+
+3.0.0 – 3.2.0
+- Riscritto da zero: più leggero e più veloce, con tema scuro e 7 lingue
+- Le tue attività della 2.x vengono trasferite automaticamente, cronometri in corso compresi
+- Sincronizzazione tra browser, scorciatoie da tastiera e finestra separata
+- L’icona nella barra degli strumenti mostra il tempo in corso invece di RUN
+- Conto alla rovescia, guadagni, +5/−5 minuti, archivio, modalità attività singola e rilevamento assenza
+- Il tempo di oggi e di questa settimana; ogni sessione si può esportare con l’ora di inizio e di fine
+- Raggruppamento per progetto, un colore per progetto, backup e ripristino
+- Correzioni per l’azzeramento di tutte le attività, la modifica del tempo e l’esportazione CSV
+
+2.3.0
+- Corretto l’azzeramento delle attività
+- Aggiunti l’ordinamento dinamico e le opzioni di ordinamento
+
+2.2.0
+- Vista più compatta
+- Migliorato l’ordine predefinito delle attività
+
+2.1.0
+- Dati trasferiti da WebSQL a IndexedDB
+
+2.0.0
+- Passaggio da WebSQL a IndexedDB
+- Aggiunto il campo tariffa oraria
+- Aggiunto il campo note
+- Interfaccia migliorata
+
+1.0.3
+- Aggiunto il contatore del tempo totale
+
+1.0.2
+- Corrette le conferme di eliminazione
+
+1.0.1
+- Aggiunto l’azzeramento di tutte le attività
+- Interfaccia migliorata
+
+1.0.0
+- Prima versione
