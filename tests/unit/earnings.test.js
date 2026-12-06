@@ -13,6 +13,9 @@ describe('parseRate', () => {
     ['$25/hr', 25, '$', 50, '$50.00'],
     ['₺750 / saat', 750, '₺', 375, '₺375.00'],
     ['60', 60, '', 30, '30.00'],
+    ['₺500/h + KDV', 500, '₺', 250, '₺250.00'],
+    ['1500 TL/saat + KDV', 1500, 'TL', 750, '750.00 TL'],
+    ['40 EUR + VAT', 40, 'EUR', 20, '20.00 EUR'],
   ])('reads %j', (rate, amount, currency, value, formatted) => {
     const parsed = parseRate(rate);
     expect(parsed).toMatchObject({ amount, currency });
@@ -39,6 +42,11 @@ describe('formatEarnings', () => {
   it('adds up per currency and skips tasks without a rate', () => {
     const tasks = [task('50 USD', 3600), task('20 USD', 1800), task('€40', 3600), task('', 3600)];
     expect(formatEarnings(tasks, T0)).toEqual(['60.00 USD', '€40.00']);
+  });
+
+  it('adds up one currency written in different ways', () => {
+    const tasks = [task('₺500/h + KDV', 3600), task('₺300 + KDV', 3600), task('100 TL', 3600), task('50 tl/saat', 3600)];
+    expect(formatEarnings(tasks, T0)).toEqual(['₺800.00', '150.00 TL']);
   });
 
   it('is empty without rates', () => {

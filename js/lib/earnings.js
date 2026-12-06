@@ -4,7 +4,10 @@
 import { elapsed } from './tasks.js';
 
 const NUMBER = /\d+(?:[.,]\d+)?/;
-const PER_HOUR = /\s*\/\s*\p{L}+\.?\s*$/u;
+// "/h", "/ hr", "/saat", wherever it is after the amount.
+const PER_HOUR = /\s*\/\s*\p{L}+\.?/gu;
+// A note after the currency, like "+ VAT" or "+ KDV".
+const NOTE = /\s*\+.*$/;
 
 /** @returns {{amount: number, currency: string, format: (value: number) => string} | null} */
 export function parseRate(rate) {
@@ -22,11 +25,11 @@ export function parseRate(rate) {
 
   const comma = match[0].includes(',');
   const prefix = text.slice(0, match.index);
-  const suffix = text.slice(match.index + match[0].length).replace(PER_HOUR, '');
+  const suffix = text.slice(match.index + match[0].length).replace(NOTE, '').replace(PER_HOUR, '').trimEnd();
 
   return {
     amount,
-    currency: (prefix + suffix).trim(),
+    currency: (prefix + suffix).replace(/\s+/g, ' ').trim(),
     format: (value) => {
       const number = value.toFixed(2);
       return prefix + (comma ? number.replace('.', ',') : number) + suffix;
@@ -47,9 +50,11 @@ export function formatEarnings(tasks, now = Date.now()) {
   for (const task of tasks) {
     const earned = taskEarnings(task, now);
     if (earned) {
-      const entry = byCurrency.get(earned.rate.currency) ?? { value: 0, format: earned.rate.format };
+      // "TL" and "tl" are one currency.
+      const key = earned.rate.currency.toLocaleUpperCase();
+      const entry = byCurrency.get(key) ?? { value: 0, format: earned.rate.format };
       entry.value += earned.value;
-      byCurrency.set(earned.rate.currency, entry);
+      byCurrency.set(key, entry);
     }
   }
 
