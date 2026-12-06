@@ -125,6 +125,15 @@
       }
     }
   },
+  "confirmArchive": {
+    "message": "Archiver « $name$ » ?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
   "confirmResetAll": {
     "message": "Réinitialiser la durée et l’historique des sessions de toutes les tâches ?"
   },

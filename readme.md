@@ -9,7 +9,7 @@ How much time spend on tasks? Start tracking it right now with Simple Time Track
 
 ## Features
 
-- Start and stop timers for any number of tasks, grouped by project if you like
+- Start and stop timers for any number of tasks, grouped by project if you like; a project group opens and closes with a click
 - Timers keep running while the popup is closed, and the icon shows the running time
 - Countdowns: a task stops by itself after the time you set, with an optional notification
 - Earnings from the hourly rate, per task and in total
@@ -55,6 +55,12 @@ set `PW_CHANNEL`, for example `PW_CHANNEL=msedge npm run test:e2e`.
 | `tests/e2e/`       | Playwright tests against the built extension                       |
 
 # CHANGELOG
+
+## 3.3.0
+
+- Project groups open and close with a click on their header, and stay that way the next time the popup opens; a closed group with a running task has the running color
+- Saving a task into a closed group opens that group
+- Archiving a task asks first, like reset and delete
 
 ## 3.2.1
 

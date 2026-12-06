@@ -89,6 +89,7 @@ test('asks before resetting and deleting', async ({ popup }) => {
   await expect(task).toBeVisible();
 
   await task.getByRole('button', { name: 'Delete' }).click();
+  await expect(popup.locator('#confirm-button')).toHaveClass(/danger/);
   await popup.locator('#confirm-button').click();
   await expect(popup.getByText('No tasks yet.')).toBeVisible();
 });

@@ -207,6 +207,57 @@ button {
   margin-top: 0;
 }
 
+/* The header of a project group opens and closes it. */
+.group-toggle {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  text-align: left;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.group-toggle:hover {
+  color: var(--fg);
+}
+
+.group-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* A chevron that points down when the group is open and right when it is closed */
+.group-toggle .group-name::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 .5em .2em .1em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform 100ms ease;
+}
+
+.group-toggle[aria-expanded="false"] .group-name::before {
+  transform: rotate(-45deg);
+}
+
+/* A closed group with a running task */
+.group.running {
+  color: var(--fg);
+  background: var(--running, var(--running-default));
+  border-radius: 3px;
+  padding: .2rem 0 .2rem .25rem;
+  border-bottom-color: transparent;
+}
+
 .group-time {
   padding-right: 2rem;
   font-variant-numeric: tabular-nums;
@@ -430,8 +481,11 @@ textarea:focus {
   margin: .5rem 0 1rem;
   font-size: 13px;
   font-weight: 600;
-  color: var(--danger);
   overflow-wrap: anywhere;
+}
+
+.confirm-message.danger-text {
+  color: var(--danger);
 }
 
 .banner {

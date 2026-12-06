@@ -72,7 +72,7 @@
     </form>
 
     <form id="confirm-form" class="panel" hidden>
-        <p id="confirm-message" class="confirm-message"></p>
+        <p id="confirm-message" class="confirm-message danger-text"></p>
         <div class="buttons">
             <button type="submit" class="button danger" id="confirm-button"></button>
             <button type="button" class="button" data-action="cancel" data-i18n="cancel">Cancel</button>
@@ -108,7 +108,7 @@
 </template>
 
 <template id="group-template">
-    <h2 class="group"><span class="group-name"></span><span class="group-time"></span></h2>
+    <h2 class="group"><button type="button" class="group-toggle" data-action="toggle-group"><span class="group-name"></span><span class="group-time"></span></button></h2>
 </template>
 </body>
 </html>

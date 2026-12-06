@@ -3,7 +3,7 @@ import { sessionsCsv, summaryCsv } from './lib/csv.js';
 import { formatEarnings, taskEarnings } from './lib/earnings.js';
 import { setupI18n } from './lib/i18n.js';
 import { migrate } from './lib/migrate.js';
-import { getSettings, isSettingKey } from './lib/settings.js';
+import { expandGroup, getSettings, isSettingKey, toggleCollapsed } from './lib/settings.js';
 import { isLogKey, isTaskKey, TaskStore } from './lib/store.js';
 import {
   countdownEnd, createTask, elapsed, groupByProject, projectColor, remainingSeconds, resetTask, secondsThisWeek,
@@ -142,6 +142,8 @@ function render() {
   const active = sortTasks(activeTasks(), settings, now);
   const archived = sortTasks(state.tasks.filter((task) => task.archived), settings, now);
   const fragment = document.createDocumentFragment();
+  // The list is drawn again, so the group header that had the focus gets it back.
+  const focusedGroup = document.activeElement?.closest?.('.group-toggle')?.dataset.project;
 
   state.rows.clear();
   state.groups = [];
@@ -153,7 +155,11 @@ function render() {
     fragment.append(empty);
   } else if (settings.group_by_project) {
     for (const group of groupByProject(active)) {
-      fragment.append(renderGroup(group.project || t('noProject'), group.tasks), ...group.tasks.map(renderTask));
+      const collapsed = settings.collapsed_groups.includes(group.project);
+      fragment.append(renderGroup(group.project || t('noProject'), group.tasks, { project: group.project, collapsed }));
+      if (!collapsed) {
+        fragment.append(...group.tasks.map(renderTask));
+      }
     }
   } else {
     fragment.append(...active.map(renderTask));
@@ -164,15 +170,32 @@ function render() {
   }
 
   $('#list').replaceChildren(fragment);
+  if (focusedGroup !== undefined) {
+    [...$('#list').querySelectorAll('.group-toggle')].find((toggle) => toggle.dataset.project === focusedGroup)?.focus();
+  }
   renderIdleBanner();
   updateProjectsList();
   updateClock(now);
 }
 
-/** A group header; `tasks` gets a live subtotal, null shows none. */
-function renderGroup(title, tasks) {
+/**
+ * A group header; `tasks` gets a live subtotal, null shows none. A project group
+ * opens and closes with a click on its header; a closed group with a running task
+ * looks like a running task.
+ */
+function renderGroup(title, tasks, { project = null, collapsed = false } = {}) {
   const header = $('#group-template').content.firstElementChild.cloneNode(true);
+  const toggle = header.querySelector('.group-toggle');
   header.querySelector('.group-name').textContent = title;
+
+  if (project === null) {
+    toggle.replaceWith(...toggle.childNodes);
+  } else {
+    toggle.dataset.project = project;
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    header.classList.toggle('running', collapsed && tasks.some((task) => task.running));
+  }
+
   if (tasks) {
     state.groups.push({ tasks, timer: header.querySelector('.group-time') });
   }
@@ -361,10 +384,12 @@ function openTaskForm(task = null) {
   form.elements.name.focus();
 }
 
-function askConfirm(message, buttonLabel, action) {
+function askConfirm(message, buttonLabel, action, { danger = true } = {}) {
   state.confirm = action;
   $('#confirm-message').textContent = message;
+  $('#confirm-message').classList.toggle('danger-text', danger);
   $('#confirm-button').textContent = buttonLabel;
+  $('#confirm-button').classList.toggle('danger', danger);
   showPanel('confirm');
   $('#confirm-button').focus();
 }
@@ -411,6 +436,11 @@ async function onClick(event) {
       case 'cancel':
         showList();
         break;
+      case 'toggle-group':
+        settings.collapsed_groups = toggleCollapsed(settings.collapsed_groups, button.dataset.project);
+        render();
+        await local.set({ collapsed_groups: settings.collapsed_groups });
+        break;
       case 'toggle':
         await toggleTask(store, id, settings);
         break;
@@ -424,7 +454,8 @@ async function onClick(event) {
         openTaskForm(task);
         break;
       case 'archive':
-        await setArchived(store, id, true, settings);
+        // Archiving can be undone, so it is asked without the red of reset and delete.
+        askConfirm(t('confirmArchive', task.name), t('archive'), () => setArchived(store, id, true, settings), { danger: false });
         break;
       case 'unarchive':
         await setArchived(store, id, false, settings);
@@ -535,6 +566,12 @@ async function onSaveTask(event) {
       }
 
       await store.save([updateTask(task, fields, now)]);
+    }
+
+    // A task saved into a collapsed group would seem to disappear, so that group opens.
+    const project = elements.project.value.trim();
+    if (state.settings.collapsed_groups.includes(project)) {
+      await local.set({ collapsed_groups: expandGroup(state.settings.collapsed_groups, project) });
     }
 
     showList();

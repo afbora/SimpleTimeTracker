@@ -125,6 +125,15 @@
       }
     }
   },
+  "confirmArchive": {
+    "message": "„$name$“ archivieren?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
   "confirmResetAll": {
     "message": "Zeit und Sitzungsverlauf aller Aufgaben zurücksetzen?"
   },

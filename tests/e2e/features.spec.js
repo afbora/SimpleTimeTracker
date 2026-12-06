@@ -35,6 +35,13 @@ test('archives a task and brings it back', async ({ popup }) => {
   await expect(row(popup, 'Finished project')).toHaveClass(/running/);
 
   await row(popup, 'Finished project').getByRole('button', { name: 'Archive' }).click();
+  await expect(popup.locator('#confirm-message')).toHaveText('Archive “Finished project”?');
+  await expect(popup.locator('#confirm-button')).not.toHaveClass(/danger/);
+  await popup.getByRole('button', { name: 'Cancel' }).click();
+  await expect(row(popup, 'Finished project')).toHaveClass(/running/);
+
+  await row(popup, 'Finished project').getByRole('button', { name: 'Archive' }).click();
+  await popup.locator('#confirm-button').click();
   await expect(row(popup, 'Finished project')).toHaveCount(0);
   await expect.poll(() => badgeText(popup)).toBe('');
 
@@ -134,4 +141,52 @@ test('keeps idle detection off until it is turned on', async ({ context, extensi
   await minutes.selectOption('5');
   await expect(options.locator('#status')).toHaveText('Saved.');
   expect(await options.evaluate(() => chrome.storage.local.get(['idle_detection', 'idle_minutes']))).toEqual({ idle_detection: true, idle_minutes: 5 });
+});
+
+test('collapses a project group and keeps it collapsed', async ({ popup }) => {
+  await popup.evaluate(() => chrome.storage.local.set({ group_by_project: true }));
+  await addTask(popup, 'One', 'Alpha');
+  await addTask(popup, 'Two', 'Beta');
+
+  const alpha = popup.getByRole('button', { name: /^Alpha/ });
+  await expect(alpha).toHaveAttribute('aria-expanded', 'true');
+
+  await alpha.click();
+  await expect(alpha).toHaveAttribute('aria-expanded', 'false');
+  await expect(row(popup, 'One')).toHaveCount(0);
+  await expect(row(popup, 'Two')).toBeVisible();
+  await expect(alpha).toBeFocused();
+
+  await popup.reload();
+  await expect(popup.getByRole('button', { name: /^Alpha/ })).toHaveAttribute('aria-expanded', 'false');
+  await expect(row(popup, 'One')).toHaveCount(0);
+
+  await popup.getByRole('button', { name: /^Alpha/ }).press('Enter');
+  await expect(row(popup, 'One')).toBeVisible();
+  expect(await popup.evaluate(() => chrome.storage.local.get('collapsed_groups'))).toEqual({ collapsed_groups: [] });
+});
+
+test('shows a running task in a collapsed group and opens the group for a new task', async ({ popup }) => {
+  await popup.evaluate(() => chrome.storage.local.set({ group_by_project: true }));
+  await addTask(popup, 'One', 'Alpha');
+  await row(popup, 'One').getByRole('button', { name: 'Start: One' }).click();
+
+  const alpha = popup.getByRole('button', { name: /^Alpha/ });
+  await alpha.click();
+  await expect(popup.locator('.group', { has: alpha })).toHaveClass(/running/);
+
+  await addTask(popup, 'Three', 'Alpha');
+  await expect(alpha).toHaveAttribute('aria-expanded', 'true');
+  await expect(row(popup, 'One')).toBeVisible();
+  await expect(popup.locator('.group', { has: alpha })).not.toHaveClass(/running/);
+});
+
+test('keeps the archived header a plain heading', async ({ popup }) => {
+  await popup.evaluate(() => chrome.storage.local.set({ group_by_project: true, show_archived: true }));
+  await addTask(popup, 'Old', 'Alpha');
+  await row(popup, 'Old').getByRole('button', { name: 'Archive' }).click();
+  await popup.locator('#confirm-button').click();
+
+  await expect(popup.locator('.group-name')).toHaveText(['Archived (1)']);
+  await expect(popup.locator('.group-toggle')).toHaveCount(0);
 });
