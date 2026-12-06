@@ -1,0 +1,74 @@
+¿Cuánto tiempo dedicas a tus tareas? Empieza a medirlo ahora mismo con Simple Time Tracker. ¿Cansado de aplicaciones de control de tiempo complicadas? Sin registro, sin cuenta, sin permisos ni funciones innecesarias. Añade una tarea, inicia y detén el cronómetro. Y listo 🎉
+
+FUNCIONES
+- Cronómetros para todas las tareas que quieras; siguen en marcha aunque cierres la ventana emergente
+- El icono de la barra de herramientas muestra el tiempo en marcha
+- El tiempo de hoy, de esta semana y el total de un vistazo
+- Proyectos, con agrupación opcional (cada grupo se abre y se cierra con un clic) y un color por proyecto
+- Ganancias según tu tarifa por hora
+- Cuenta atrás: la tarea se detiene sola cuando pasa el tiempo que fijaste, con una notificación opcional
+- Suma o resta 5 minutos cuando olvidaste iniciar o detener un cronómetro
+- Archiva las tareas terminadas en lugar de eliminarlas
+- Solo una tarea a la vez (opcional)
+- Detección de ausencia: ofrece quitar el tiempo que estuviste lejos del ordenador (opcional)
+- Sincronización entre navegadores con la misma cuenta (opcional)
+- Atajos de teclado para abrir el control y para pausar o reanudar el cronómetro
+- Abre el control en su propia ventana y tenlo siempre a la vista
+- Exporta las tareas o cada sesión con fecha, hora de inicio y de fin en CSV; haz copias de seguridad y restáuralas en JSON
+- Tema claro y oscuro
+- English, Türkçe, Deutsch, Français, Español, Italiano y Русский
+
+PRIVACIDAD
+Tus tareas se quedan en tu navegador. Simple Time Tracker no tiene servidor y no envía tus datos a ninguna parte. Si activas la sincronización, es la sincronización de tu navegador la que las lleva a tus otros dispositivos.
+
+Código abierto: https://github.com/afbora/SimpleTimeTracker
+
+NOVEDADES
+
+3.3.0
+- Los grupos de proyectos se abren y se cierran con un clic en su título, y se quedan así
+- Archivar una tarea pide confirmación primero, como reiniciar y eliminar
+
+3.2.1
+- Un pie más sencillo: horas y minutos, sin los valores que siguen a cero
+- Corrección: una tarifa con una nota detrás, como «+ IVA», se contaba como otra moneda
+
+3.0.0 – 3.2.0
+- Reescrito desde cero: más ligero y más rápido, con tema oscuro y 7 idiomas
+- Tus tareas de la versión 2.x se pasan automáticamente, incluidos los cronómetros en marcha
+- Sincronización entre navegadores, atajos de teclado y ventana aparte
+- El icono de la barra de herramientas muestra el tiempo en marcha en lugar de RUN
+- Cuenta atrás, ganancias, +5/−5 minutos, archivo, modo de una sola tarea y detección de ausencia
+- El tiempo de hoy y de esta semana; cada sesión se puede exportar con su hora de inicio y de fin
+- Agrupación por proyecto, un color por proyecto, copia de seguridad y restauración
+- Correcciones al reiniciar todas las tareas, al editar el tiempo y en la exportación CSV
+
+2.3.0
+- Corregido el reinicio de tareas
+- Añadidos el orden dinámico y las opciones de ordenación
+
+2.2.0
+- Vista más compacta
+- Mejor orden predeterminado de las tareas
+
+2.1.0
+- Datos trasladados de WebSQL a IndexedDB
+
+2.0.0
+- Cambio de WebSQL a IndexedDB
+- Añadido el campo de tarifa por hora
+- Añadido el campo de notas
+- Interfaz mejorada
+
+1.0.3
+- Añadido el contador de tiempo total
+
+1.0.2
+- Corregidas las confirmaciones de eliminación
+
+1.0.1
+- Añadido el reinicio de todas las tareas
+- Interfaz mejorada
+
+1.0.0
+- Primera versión

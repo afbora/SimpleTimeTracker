@@ -1,0 +1,74 @@
+Wie viel Zeit verbringst du mit deinen Aufgaben? Erfasse sie ab sofort mit Simple Time Tracker. Keine Lust mehr auf komplizierte Zeiterfassungs-Apps? Keine Registrierung, kein Konto, keine unnötigen Berechtigungen oder Funktionen. Aufgabe anlegen, Timer starten und stoppen. Das war's 🎉
+
+FUNKTIONEN
+- Timer für beliebig viele Aufgaben; sie laufen weiter, wenn das Popup geschlossen ist
+- Das Symbol in der Symbolleiste zeigt die laufende Zeit
+- Die Zeit von heute, dieser Woche und insgesamt auf einen Blick
+- Projekte, auf Wunsch gruppiert (jede Gruppe lässt sich mit einem Klick auf- und zuklappen) und mit eigener Farbe pro Projekt
+- Verdienst nach deinem Stundensatz
+- Countdown: Eine Aufgabe stoppt von selbst nach der eingestellten Zeit, auf Wunsch mit Benachrichtigung
+- 5 Minuten hinzufügen oder abziehen, wenn du vergessen hast, einen Timer zu starten oder zu stoppen
+- Erledigte Aufgaben archivieren statt löschen
+- Nur eine Aufgabe gleichzeitig (optional)
+- Abwesenheit erkennen: bietet an, die Zeit abzuziehen, in der du nicht am Computer warst (optional)
+- Synchronisierung zwischen Browsern mit demselben Konto (optional)
+- Tastenkürzel zum Öffnen des Trackers und zum Pausieren oder Fortsetzen des Timers
+- Den Tracker in einem eigenen Fenster öffnen und im Blick behalten
+- Aufgaben oder jede Sitzung mit Datum, Start- und Endzeit als CSV exportieren; als JSON sichern und wiederherstellen
+- Helles und dunkles Design
+- English, Türkçe, Deutsch, Français, Español, Italiano und Русский
+
+DATENSCHUTZ
+Deine Aufgaben bleiben in deinem Browser. Simple Time Tracker hat keinen Server und sendet deine Daten nirgendwohin. Ist die Synchronisierung eingeschaltet, bringt die Synchronisierung deines Browsers sie auf deine anderen Geräte.
+
+Open Source: https://github.com/afbora/SimpleTimeTracker
+
+NEUIGKEITEN
+
+3.3.0
+- Projektgruppen lassen sich mit einem Klick auf ihre Überschrift auf- und zuklappen und bleiben so
+- Vor dem Archivieren einer Aufgabe wird nachgefragt, wie beim Zurücksetzen und Löschen
+
+3.2.1
+- Schlichtere Fußzeile: Stunden und Minuten, ohne Werte, die noch null sind
+- Behoben: Ein Stundensatz mit einem Zusatz wie „+ MwSt.“ wurde als eigene Währung gezählt
+
+3.0.0 – 3.2.0
+- Komplett neu geschrieben: kleiner und schneller, mit dunklem Design und 7 Sprachen
+- Deine Aufgaben aus 2.x werden automatisch übernommen, laufende Timer inklusive
+- Synchronisierung zwischen Browsern, Tastenkürzel und ein eigenes Fenster
+- Das Symbol in der Symbolleiste zeigt die laufende Zeit statt RUN
+- Countdown, Verdienst, +5/−5 Minuten, Archiv, Einzelaufgabenmodus und Abwesenheitserkennung
+- Die Zeit von heute und dieser Woche; jede Sitzung lässt sich mit Start- und Endzeit exportieren
+- Nach Projekt gruppieren, Farbe pro Projekt, Sichern und Wiederherstellen
+- Fehler beim Zurücksetzen aller Aufgaben, beim Bearbeiten der Zeit und beim CSV-Export behoben
+
+2.3.0
+- Zurücksetzen von Aufgaben korrigiert
+- Dynamische Reihenfolge und Sortieroptionen hinzugefügt
+
+2.2.0
+- Kompaktere Ansicht
+- Bessere Standardreihenfolge der Aufgaben
+
+2.1.0
+- Daten von WebSQL nach IndexedDB übertragen
+
+2.0.0
+- Von WebSQL auf IndexedDB umgestellt
+- Feld für den Stundensatz hinzugefügt
+- Feld für Notizen hinzugefügt
+- Oberfläche verbessert
+
+1.0.3
+- Zähler für die Gesamtzeit hinzugefügt
+
+1.0.2
+- Löschbestätigungen korrigiert
+
+1.0.1
+- Zurücksetzen aller Aufgaben hinzugefügt
+- Oberfläche verbessert
+
+1.0.0
+- Erste Version

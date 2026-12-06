@@ -1,0 +1,74 @@
+Görevlerine ne kadar zaman harcıyorsun? Simple Time Tracker ile hemen takip etmeye başla. Karmaşık zaman takip uygulamalarından sıkıldın mı? Kayıt yok, hesap yok, gereksiz izin ve özellik yok. Bir görev ekle, zamanlayıcıyı başlat ve durdur. Hepsi bu 🎉
+
+ÖZELLİKLER
+- İstediğin kadar görev için zamanlayıcı; popup kapalıyken de çalışmaya devam eder
+- Araç çubuğu simgesi çalışan süreyi gösterir
+- Bugünün, bu haftanın ve toplam sürenin özeti bir bakışta
+- Projeler; istersen gruplama (her grup tek tıkla açılıp kapanır) ve her projeye ayrı renk
+- Saatlik ücretine göre kazanç
+- Geri sayım: görev, belirlediğin süre dolunca kendiliğinden durur; istersen bildirim gösterir
+- Zamanlayıcıyı başlatmayı ya da durdurmayı unuttuğunda 5 dakika ekle veya çıkar
+- Biten görevleri silmek yerine arşivle
+- Aynı anda yalnızca bir görev (isteğe bağlı)
+- Uzakta olma algılama: bilgisayardan uzakta geçirdiğin süreyi çıkarmayı önerir (isteğe bağlı)
+- Aynı hesapla oturum açılmış tarayıcılar arasında senkronizasyon (isteğe bağlı)
+- Takipçiyi açmak ve zamanlayıcıyı duraklatıp devam ettirmek için klavye kısayolları
+- Takipçiyi ayrı bir pencerede aç ve ekranda açık tut
+- Görevleri ya da her oturumu tarih, başlangıç ve bitiş saatiyle CSV olarak dışa aktar; JSON olarak yedekle ve geri yükle
+- Açık ve koyu tema
+- English, Türkçe, Deutsch, Français, Español, Italiano ve Русский
+
+GİZLİLİK
+Görevlerin tarayıcında kalır. Simple Time Tracker'ın bir sunucusu yoktur ve verilerini hiçbir yere göndermez. Senkronizasyonu açarsan görevlerini diğer cihazlarına tarayıcının kendi senkronizasyonu taşır.
+
+Açık kaynak: https://github.com/afbora/SimpleTimeTracker
+
+YENİLİKLER
+
+3.3.0
+- Proje grupları başlıklarına tıklayınca açılıp kapanır ve öyle kalır
+- Bir görevi arşivlemeden önce, sıfırlama ve silmede olduğu gibi onay istenir
+
+3.2.1
+- Daha sade alt bilgi: saat ve dakika; sıfır olan değerler gösterilmez
+- Düzeltme: arkasında not olan bir ücret ("+ KDV" gibi) ayrı bir para birimi sayılıyordu
+
+3.0.0 – 3.2.0
+- Sıfırdan yeniden yazıldı: daha küçük ve daha hızlı; koyu tema ve 7 dil
+- 2.x'teki görevlerin, çalışan zamanlayıcılar dahil, otomatik olarak taşınır
+- Tarayıcılar arası senkronizasyon, klavye kısayolları ve ayrı pencere
+- Araç çubuğu simgesi RUN yerine çalışan süreyi gösterir
+- Geri sayım, kazanç, +5/−5 dakika, arşiv, tek görev modu ve uzakta olma algılama
+- Bugünün ve bu haftanın süresi; her oturum başlangıç ve bitiş saatiyle dışa aktarılabilir
+- Projeye göre gruplama, projeye özel renk, yedekleme ve geri yükleme
+- Tüm görevleri sıfırlama, süre düzenleme ve CSV dışa aktarmadaki hatalar düzeltildi
+
+2.3.0
+- Görev sıfırlama düzeltildi
+- Dinamik sıralama ve sıralama seçenekleri eklendi
+
+2.2.0
+- Daha kompakt görünüm
+- Görevlerin varsayılan sırası iyileştirildi
+
+2.1.0
+- Veriler WebSQL'den IndexedDB'ye taşındı
+
+2.0.0
+- WebSQL'den IndexedDB'ye geçildi
+- Saatlik ücret alanı eklendi
+- Notlar alanı eklendi
+- Arayüz iyileştirildi
+
+1.0.3
+- Toplam süre sayacı eklendi
+
+1.0.2
+- Silme onayları düzeltildi
+
+1.0.1
+- Tüm görevleri sıfırlama eklendi
+- Arayüz iyileştirildi
+
+1.0.0
+- İlk sürüm

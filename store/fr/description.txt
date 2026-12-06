@@ -1,0 +1,74 @@
+Combien de temps passez-vous sur vos tâches ? Commencez à le mesurer dès maintenant avec Simple Time Tracker. Fatigué des applications de suivi du temps compliquées ? Sans inscription, sans compte, sans permissions ni fonctions inutiles. Ajoutez une tâche, lancez puis arrêtez le chronomètre. C’est tout 🎉
+
+FONCTIONNALITÉS
+- Des chronomètres pour autant de tâches que vous voulez ; ils continuent de tourner quand le popup est fermé
+- L’icône de la barre d’outils affiche le temps en cours
+- Le temps du jour, de la semaine et le total en un coup d’œil
+- Des projets, avec regroupement facultatif (chaque groupe s’ouvre et se ferme d’un clic) et une couleur par projet
+- Les gains calculés à partir de votre taux horaire
+- Compte à rebours : la tâche s’arrête d’elle-même au bout du temps choisi, avec une notification facultative
+- Ajoutez ou retirez 5 minutes quand vous avez oublié de lancer ou d’arrêter un chronomètre
+- Archivez les tâches terminées au lieu de les supprimer
+- Une seule tâche à la fois (facultatif)
+- Détection d’absence : propose de retirer le temps passé loin de l’ordinateur (facultatif)
+- Synchronisation entre navigateurs connectés au même compte (facultatif)
+- Raccourcis clavier pour ouvrir le suivi et pour mettre en pause ou reprendre le chronomètre
+- Ouvrez le suivi dans sa propre fenêtre et gardez-le à l’écran
+- Exportez les tâches ou chaque session avec la date, l’heure de début et de fin en CSV ; sauvegardez et restaurez en JSON
+- Thème clair et sombre
+- English, Türkçe, Deutsch, Français, Español, Italiano et Русский
+
+CONFIDENTIALITÉ
+Vos tâches restent dans votre navigateur. Simple Time Tracker n’a pas de serveur et n’envoie vos données nulle part. Si la synchronisation est activée, c’est la synchronisation de votre navigateur qui les transmet à vos autres appareils.
+
+Open source : https://github.com/afbora/SimpleTimeTracker
+
+NOUVEAUTÉS
+
+3.3.0
+- Les groupes de projets s’ouvrent et se ferment d’un clic sur leur titre, et restent ainsi
+- L’archivage d’une tâche demande d’abord une confirmation, comme la réinitialisation et la suppression
+
+3.2.1
+- Un pied de page plus simple : heures et minutes, sans les valeurs encore à zéro
+- Correction : un taux horaire suivi d’une mention comme « + TVA » était compté comme une devise à part
+
+3.0.0 – 3.2.0
+- Entièrement réécrit : plus léger et plus rapide, avec un thème sombre et 7 langues
+- Vos tâches de la version 2.x sont reprises automatiquement, chronomètres en cours compris
+- Synchronisation entre navigateurs, raccourcis clavier et fenêtre séparée
+- L’icône de la barre d’outils affiche le temps en cours au lieu de RUN
+- Compte à rebours, gains, +5/−5 minutes, archives, mode tâche unique et détection d’absence
+- Le temps du jour et de la semaine ; chaque session peut être exportée avec son heure de début et de fin
+- Regroupement par projet, une couleur par projet, sauvegarde et restauration
+- Corrections pour la réinitialisation de toutes les tâches, la modification du temps et l’export CSV
+
+2.3.0
+- Correction de la réinitialisation des tâches
+- Ajout de l’ordre dynamique et des options de tri
+
+2.2.0
+- Affichage plus compact
+- Meilleur ordre par défaut des tâches
+
+2.1.0
+- Données transférées de WebSQL vers IndexedDB
+
+2.0.0
+- Passage de WebSQL à IndexedDB
+- Ajout du champ taux horaire
+- Ajout du champ notes
+- Interface améliorée
+
+1.0.3
+- Ajout du compteur de temps total
+
+1.0.2
+- Correction des confirmations de suppression
+
+1.0.1
+- Ajout de la réinitialisation de toutes les tâches
+- Interface améliorée
+
+1.0.0
+- Première version
