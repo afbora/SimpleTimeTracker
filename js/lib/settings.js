@@ -21,6 +21,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   idle_minutes: 10,
   countdown_notify: false,
   show_archived: false,
+  // Projects whose group is collapsed in the popup, as shown in the group header.
+  collapsed_groups: [],
 });
 
 export const SORT_FIELDS = ['id', 'name', 'project', 'start', 'time'];
@@ -41,8 +43,21 @@ export async function getSettings(local) {
   }
 
   settings.min_timer_seconds = Math.max(0, Math.floor(Number(settings.min_timer_seconds) || 0));
+  settings.collapsed_groups = Array.isArray(settings.collapsed_groups)
+    ? [...new Set(settings.collapsed_groups.filter((project) => typeof project === 'string'))]
+    : [];
 
   return settings;
+}
+
+/** The collapsed groups after a click on a group header. */
+export function toggleCollapsed(collapsed, project) {
+  return collapsed.includes(project) ? collapsed.filter((item) => item !== project) : [...collapsed, project];
+}
+
+/** The collapsed groups with this project open, e.g. when a task is saved into it. */
+export function expandGroup(collapsed, project) {
+  return collapsed.filter((item) => item !== project);
 }
 
 export function isSettingKey(key) {
