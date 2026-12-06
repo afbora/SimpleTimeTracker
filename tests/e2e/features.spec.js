@@ -35,6 +35,13 @@ test('archives a task and brings it back', async ({ popup }) => {
   await expect(row(popup, 'Finished project')).toHaveClass(/running/);
 
   await row(popup, 'Finished project').getByRole('button', { name: 'Archive' }).click();
+  await expect(popup.locator('#confirm-message')).toHaveText('Archive “Finished project”?');
+  await expect(popup.locator('#confirm-button')).not.toHaveClass(/danger/);
+  await popup.getByRole('button', { name: 'Cancel' }).click();
+  await expect(row(popup, 'Finished project')).toHaveClass(/running/);
+
+  await row(popup, 'Finished project').getByRole('button', { name: 'Archive' }).click();
+  await popup.locator('#confirm-button').click();
   await expect(row(popup, 'Finished project')).toHaveCount(0);
   await expect.poll(() => badgeText(popup)).toBe('');
 
@@ -178,6 +185,7 @@ test('keeps the archived header a plain heading', async ({ popup }) => {
   await popup.evaluate(() => chrome.storage.local.set({ group_by_project: true, show_archived: true }));
   await addTask(popup, 'Old', 'Alpha');
   await row(popup, 'Old').getByRole('button', { name: 'Archive' }).click();
+  await popup.locator('#confirm-button').click();
 
   await expect(popup.locator('.group-name')).toHaveText(['Archived (1)']);
   await expect(popup.locator('.group-toggle')).toHaveCount(0);

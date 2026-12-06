@@ -125,6 +125,15 @@
       }
     }
   },
+  "confirmArchive": {
+    "message": "Отправить «$name$» в архив?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
   "confirmResetAll": {
     "message": "Сбросить время и историю сессий всех задач?"
   },

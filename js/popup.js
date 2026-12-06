@@ -384,10 +384,12 @@ function openTaskForm(task = null) {
   form.elements.name.focus();
 }
 
-function askConfirm(message, buttonLabel, action) {
+function askConfirm(message, buttonLabel, action, { danger = true } = {}) {
   state.confirm = action;
   $('#confirm-message').textContent = message;
+  $('#confirm-message').classList.toggle('danger-text', danger);
   $('#confirm-button').textContent = buttonLabel;
+  $('#confirm-button').classList.toggle('danger', danger);
   showPanel('confirm');
   $('#confirm-button').focus();
 }
@@ -452,7 +454,8 @@ async function onClick(event) {
         openTaskForm(task);
         break;
       case 'archive':
-        await setArchived(store, id, true, settings);
+        // Archiving can be undone, so it is asked without the red of reset and delete.
+        askConfirm(t('confirmArchive', task.name), t('archive'), () => setArchived(store, id, true, settings), { danger: false });
         break;
       case 'unarchive':
         await setArchived(store, id, false, settings);

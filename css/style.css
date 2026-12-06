@@ -481,8 +481,11 @@ textarea:focus {
   margin: .5rem 0 1rem;
   font-size: 13px;
   font-weight: 600;
-  color: var(--danger);
   overflow-wrap: anywhere;
+}
+
+.confirm-message.danger-text {
+  color: var(--danger);
 }
 
 .banner {

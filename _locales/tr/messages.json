@@ -125,6 +125,15 @@
       }
     }
   },
+  "confirmArchive": {
+    "message": "“$name$” arşivlensin mi?",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
   "confirmResetAll": {
     "message": "Tüm görevlerin süresi ve oturum geçmişi sıfırlansın mı?"
   },
