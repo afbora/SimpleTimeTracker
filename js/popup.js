@@ -49,7 +49,6 @@ async function init() {
   document.body.classList.toggle('popup', !isWindow);
   document.body.classList.toggle('window', isWindow);
   $('#open-window').hidden = isWindow;
-  $('#version').textContent = chrome.runtime.getManifest().version;
 
   // Listen first: changes made while the page starts (sync, options, service worker)
   // are picked up by the refresh at the end of init.

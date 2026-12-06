@@ -24,6 +24,7 @@ async function init() {
   const settings = await getSettings(local);
   t = await setupI18n(settings.language);
 
+  $('#version').textContent = chrome.runtime.getManifest().version;
   $('#language').append(new Option(t('languageAuto'), 'auto'), ...Object.entries(LANGUAGES).map(([code, name]) => new Option(name, code)));
   $('#idle_minutes').append(...IDLE_MINUTES.map((minutes) => new Option(t('minutesOption', minutes), minutes)));
 

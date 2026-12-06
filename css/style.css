@@ -463,7 +463,7 @@ textarea:focus {
 #footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: .35rem .75rem;
   background: var(--bar);
   border-top: 1px solid var(--border);
