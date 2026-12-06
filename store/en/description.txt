@@ -1,0 +1,74 @@
+How much time do you spend on your tasks? Start tracking it right now with Simple Time Tracker. Tired of complicated time tracking apps? No sign-up, no account, no unnecessary permissions or features. Add a task, start and stop the timer. And that's it 🎉
+
+FEATURES
+- Timers for any number of tasks; they keep running when the popup is closed
+- The toolbar icon shows the running time
+- Today's, this week's and the total time at a glance
+- Projects, with optional grouping (each group opens and closes with a click) and a color per project
+- Earnings from your hourly rate
+- Countdown: a task stops by itself after the time you set, with an optional notification
+- Add or take off 5 minutes when you forgot to start or stop a timer
+- Archive finished tasks instead of deleting them
+- Only one task at a time (optional)
+- Idle detection: offers to remove the time you were away from the computer (optional)
+- Sync between browsers signed in to the same account (optional)
+- Keyboard shortcuts to open the tracker and to pause or resume the timer
+- Open the tracker in its own window and keep it on screen
+- Export tasks or every session with date, start and end time as CSV; back up and restore as JSON
+- Light and dark theme
+- English, Türkçe, Deutsch, Français, Español, Italiano and Русский
+
+PRIVACY
+Your tasks stay in your browser. Simple Time Tracker has no server and sends your data nowhere. With sync turned on, your browser's own sync carries them to your other devices.
+
+Open source: https://github.com/afbora/SimpleTimeTracker
+
+WHAT'S NEW
+
+3.3.0
+- Project groups open and close with a click on their header, and stay that way
+- Archiving a task asks first, like reset and delete
+
+3.2.1
+- A simpler footer: hours and minutes, without the values that are still zero
+- Fix: a rate with a note after it, like "+ VAT", was counted as a separate currency
+
+3.0.0 – 3.2.0
+- Rewritten from scratch: smaller and faster, with a dark theme and 7 languages
+- Your tasks from 2.x move over automatically, running timers included
+- Sync between browsers, keyboard shortcuts and a separate window
+- The toolbar icon shows the running time instead of RUN
+- Countdown, earnings, +5/−5 minutes, archive, single-task mode and idle detection
+- Today's and this week's time; every session can be exported with its start and end time
+- Group by project, a color per project, backup and restore
+- Fixes for Reset all, editing the time and CSV export
+
+2.3.0
+- Fixed resetting tasks
+- Added dynamic ordering and sort options
+
+2.2.0
+- More compact view
+- Improved default order of tasks
+
+2.1.0
+- Moved data from WebSQL to IndexedDB
+
+2.0.0
+- Switched to IndexedDB from WebSQL
+- Added hourly rate field
+- Added notes field
+- Improved UI
+
+1.0.3
+- Added total time counter
+
+1.0.2
+- Fixed delete confirmations
+
+1.0.1
+- Added reset all
+- Improved UI
+
+1.0.0
+- Initial version

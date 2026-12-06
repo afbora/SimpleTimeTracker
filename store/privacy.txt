@@ -1,0 +1,17 @@
+Single purpose:
+Track the time spent on tasks with start/stop timers.
+
+storage:
+Saves tasks, session history and settings in the browser, and syncs tasks between the user's browsers when the user turns sync on.
+
+alarms:
+Updates the running time on the toolbar icon once a minute and stops a countdown when it ends, while the popup is closed.
+
+idle:
+Only when the user turns on idle detection (off by default): notices that the computer was idle or locked while a timer ran, so the user can remove that time.
+
+notifications (optional permission):
+Shows a notification when a countdown ends, only if the user turns this on in the options.
+
+Remote code: No, the extension does not use remote code.
+Data usage: the extension does not collect or transmit any user data.
