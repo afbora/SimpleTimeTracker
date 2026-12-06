@@ -463,12 +463,18 @@ textarea:focus {
 #footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: .35rem .75rem;
   background: var(--bar);
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* A dot between the values that are shown */
+#times > :not([hidden]) ~ :not([hidden])::before {
+  content: "\00B7";
+  margin: 0 .35em;
 }
 
 #earnings {

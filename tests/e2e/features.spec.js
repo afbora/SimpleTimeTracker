@@ -9,6 +9,12 @@ async function openOptions(context, extensionUrl) {
   return options;
 }
 
+test('shows the version in the options, not in the popup', async ({ context, popup, extensionUrl }) => {
+  const options = await openOptions(context, extensionUrl);
+  await expect(options.locator('#version')).toHaveText(/^\d+\.\d+\.\d+$/);
+  await expect(popup.locator('#version')).toHaveCount(0);
+});
+
 test('adds and subtracts five minutes', async ({ popup }) => {
   await addTask(popup, 'Forgot to start');
   const task = row(popup, 'Forgot to start');

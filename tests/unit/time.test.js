@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  fileStamp, firstDayOfWeek, formatClock, formatDate, formatDuration, parseDuration, startOfDay, startOfWeek,
+  fileStamp, firstDayOfWeek, formatClock, formatDate, formatDuration, formatHoursMinutes, parseDuration, startOfDay, startOfWeek,
 } from '../../js/lib/time.js';
 
 describe('formatDuration', () => {
@@ -18,6 +18,20 @@ describe('formatDuration', () => {
     expect(formatDuration(NaN)).toBe('0:00:00');
     expect(formatDuration(undefined)).toBe('0:00:00');
     expect(formatDuration(-20)).toBe('0:00:00');
+  });
+});
+
+describe('formatHoursMinutes', () => {
+  it.each([
+    [0, '0:00'],
+    [59, '0:00'],
+    [60, '0:01'],
+    [3723, '1:02'],
+    [75_759, '21:02'],
+    [-20, '0:00'],
+    [NaN, '0:00'],
+  ])('formats %d seconds as %s', (seconds, text) => {
+    expect(formatHoursMinutes(seconds)).toBe(text);
   });
 });
 

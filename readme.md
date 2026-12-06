@@ -56,6 +56,12 @@ set `PW_CHANNEL`, for example `PW_CHANNEL=msedge npm run test:e2e`.
 
 # CHANGELOG
 
+## 3.2.1
+
+- Simpler footer: hours and minutes instead of seconds, values that are still zero are left out, and the earnings are listed largest first, in the number format of the interface language
+- The version number moved from the popup to the bottom of the options page
+- Fix: a rate with a note after it, like `₺500/h + KDV`, was counted as a separate currency in the earnings
+
 ## 3.2.0
 
 - This week's time in the footer; the week starts on Monday or Sunday, as is usual where the browser is set up

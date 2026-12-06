@@ -17,8 +17,23 @@ test('creates, starts and stops a task', async ({ popup }) => {
   await task.getByRole('button', { name: 'Stop: Write report' }).click();
   await expect(task).not.toHaveClass(/running/);
   await expect.poll(() => badgeText(popup)).toBe('');
-  await expect(popup.locator('#total')).not.toHaveText('Total 0:00:00');
-  await expect(popup.locator('#week')).toHaveText(await popup.locator('#today').textContent().then((today) => today.replace('Today', 'This week')));
+  // Under a minute, the footer has nothing to show yet.
+  await expect(popup.locator('#footer')).toBeHidden();
+});
+
+test('shows today, this week and the total in hours and minutes', async ({ popup }) => {
+  await addTask(popup, 'Report');
+  const id = await popup.locator('.task').getAttribute('data-id');
+
+  await popup.evaluate(async (id) => {
+    const end = Math.floor(Date.now() / 1000);
+    const { [`task:${id}`]: task } = await chrome.storage.local.get(`task:${id}`);
+    await chrome.storage.local.set({ [`task:${id}`]: { ...task, time: 125 }, [`log:${id}`]: [[end - 125, end]] });
+  }, id);
+
+  await expect(popup.locator('#today')).toHaveText('Today 0:02');
+  await expect(popup.locator('#week')).toHaveText('This week 0:02');
+  await expect(popup.locator('#total')).toHaveText('Total 0:02');
 });
 
 test('keeps counting while the popup is closed', async ({ context, popup, extensionUrl }) => {
@@ -52,6 +67,9 @@ test('edits a task and validates the time', async ({ popup }) => {
   await expect(task.locator('.timer')).toHaveText('1:30:00');
   await expect(task.locator('.task-meta')).toHaveText('40 EUR · 60.00 EUR');
   await expect(task.locator('.task-main')).toHaveAttribute('title', 'Weekly sync');
+  await expect(popup.locator('#total')).toHaveText('Total 1:30');
+  await expect(popup.locator('#today')).toBeHidden();
+  await expect(popup.locator('#week')).toBeHidden();
   await expect(popup.locator('#earnings')).toHaveText('Earned 60.00 EUR');
 });
 
