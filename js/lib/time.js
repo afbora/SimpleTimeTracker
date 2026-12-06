@@ -10,6 +10,12 @@ export function formatDuration(totalSeconds) {
   return `${h}:${pad2(m)}:${pad2(seconds % 60)}`;
 }
 
+/** 3723 -> "1:02", for totals where seconds are only noise. */
+export function formatHoursMinutes(totalSeconds) {
+  const seconds = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+  return `${Math.floor(seconds / 3600)}:${pad2(Math.floor((seconds % 3600) / 60))}`;
+}
+
 const UNIT_SECONDS = { h: 3600, m: 60, s: 1 };
 const CLOCK = /^\d+(?::\d{1,2}){1,2}$/;
 const NUMBER = /^\d+(?:\.\d+)?$/;

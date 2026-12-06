@@ -471,6 +471,12 @@ textarea:focus {
   font-variant-numeric: tabular-nums;
 }
 
+/* A dot between the values that are shown */
+#times > :not([hidden]) ~ :not([hidden])::before {
+  content: "\00B7";
+  margin: 0 .35em;
+}
+
 #earnings {
   flex-basis: 100%;
   text-align: right;

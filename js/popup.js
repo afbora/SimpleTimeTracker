@@ -9,7 +9,7 @@ import {
   countdownEnd, createTask, elapsed, groupByProject, projectColor, remainingSeconds, resetTask, secondsThisWeek,
   secondsToday, sortTasks, totalSeconds, updateTask,
 } from './lib/tasks.js';
-import { fileStamp, firstDayOfWeek, formatClock, formatDuration, parseDuration } from './lib/time.js';
+import { fileStamp, firstDayOfWeek, formatClock, formatDuration, formatHoursMinutes, parseDuration } from './lib/time.js';
 
 const store = new TaskStore(chrome.storage);
 const local = chrome.storage.local;
@@ -221,13 +221,21 @@ function metaText(task, now) {
   const earned = taskEarnings(task, now);
 
   if (earned) {
-    parts.push(earned.rate.format(earned.value));
+    parts.push(earned.rate.format(earned.value, document.documentElement.lang));
   }
   if (task.countdown > 0) {
     parts.push(`⏳ ${formatDuration(task.countdown)}`);
   }
 
   return parts.filter(Boolean).join(' · ');
+}
+
+/** Sets the text, and hides the element while it is empty. */
+function showText(element, text) {
+  if (element.textContent !== text) {
+    element.textContent = text;
+  }
+  element.hidden = text === '';
 }
 
 let countdownReported = 0;
@@ -255,14 +263,21 @@ function updateClock(now = Date.now()) {
     group.timer.textContent = formatDuration(totalSeconds(group.tasks, now));
   }
 
+  // The footer shows hours and minutes, and leaves out what is still zero.
   const active = activeTasks();
-  $('#today').textContent = t('todayTime', formatDuration(secondsToday(state.tasks, state.logs, now)));
-  $('#week').textContent = t('weekTime', formatDuration(secondsThisWeek(state.tasks, state.logs, now, FIRST_DAY_OF_WEEK)));
-  $('#total').textContent = t('totalTime', formatDuration(totalSeconds(active, now)));
+  const times = [
+    ['#today', 'todayTime', secondsToday(state.tasks, state.logs, now)],
+    ['#week', 'weekTime', secondsThisWeek(state.tasks, state.logs, now, FIRST_DAY_OF_WEEK)],
+    ['#total', 'totalTime', totalSeconds(active, now)],
+  ];
 
-  const earnings = formatEarnings(active, now);
-  $('#earnings').hidden = earnings.length === 0;
-  $('#earnings').textContent = earnings.length > 0 ? t('earnedTotal', earnings.join(' · ')) : '';
+  for (const [selector, key, seconds] of times) {
+    showText($(selector), seconds < 60 ? '' : t(key, formatHoursMinutes(seconds)));
+  }
+
+  const earnings = formatEarnings(active, now, document.documentElement.lang);
+  showText($('#earnings'), earnings.length > 0 ? t('earnedTotal', earnings.join(' · ')) : '');
+  $('#footer').hidden = times.every(([, , seconds]) => seconds < 60) && earnings.length === 0;
 
   // A countdown is over: the service worker stops it and notifies. Wake it once in
   // case its alarm is late.
