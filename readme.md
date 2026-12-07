@@ -10,6 +10,9 @@ How much time spend on tasks? Start tracking it right now with Simple Time Track
 ## Features
 
 - Start and stop timers for any number of tasks, grouped by project if you like; a project group opens and closes with a click
+- Type a name and press Enter to add a task and start it; the same box finds tasks, archived ones too
+- Clean rows: edit, reset, archive and delete are in a ⋯ menu that shows on hover, and a delete, reset or archive can be undone
+- Works from the keyboard: N new task, / find, arrows to move, Space to start or stop
 - Timers keep running while the popup is closed, and the icon shows the running time
 - Countdowns: a task stops by itself after the time you set, with an optional notification
 - Earnings from the hourly rate, per task and in total
@@ -21,6 +24,7 @@ How much time spend on tasks? Start tracking it right now with Simple Time Track
 - Keyboard shortcuts: open the tracker and pause or resume the timer
 - Open the tracker in its own window and keep it on screen
 - Export tasks or every start/stop session as CSV, back up and restore as JSON
+- Daily backups of the last 7 days in the browser, to go back to a day (optional, off by default)
 - Ignore accidental short sessions with a minimum session length
 - Today's, this week's and the total time at a glance
 - English, Türkçe, Deutsch, Français, Español, Italiano and Русский
@@ -45,16 +49,25 @@ set `PW_CHANNEL`, for example `PW_CHANNEL=msedge npm run test:e2e`.
 | Path               | What it holds                                                      |
 |--------------------|--------------------------------------------------------------------|
 | `js/lib/`          | Logic without DOM: tasks, time, storage, migration, CSV, i18n,     |
-|                    | earnings, badge and idle detection                                 |
+|                    | earnings, badge, idle detection and daily backups                  |
 | `js/popup.js`      | The popup and the separate window                                  |
 | `js/options.js`    | The options page                                                   |
-| `js/background.js` | Service worker: upgrade from v2, badge, countdowns, idle detection |
-|                    | and keyboard shortcuts                                             |
+| `js/background.js` | Service worker: upgrade from v2, badge, countdowns, idle detection,|
+|                    | daily backups and keyboard shortcuts                               |
 | `_locales/`        | Translations in the `chrome.i18n` format                           |
 | `tests/unit/`      | Vitest tests, with an in-memory `chrome.storage`                   |
 | `tests/e2e/`       | Playwright tests against the built extension                       |
 
 # CHANGELOG
+
+## 3.4.0
+
+- Find or add a task from the box at the top: typing filters the list by name and project, in closed groups and in the archive too; Enter starts the task with that name, or adds it and starts it
+- Cleaner rows: edit, reset, archive and delete moved into a ⋯ menu; ±5 and ⋯ show when the mouse is over a row
+- Undo for ten seconds after deleting, resetting or archiving a task, and after Reset all and Delete all
+- Keyboard keys in the list: N for a new task, / to find, the arrows to move between tasks and Space to start or stop
+- Daily backups (optional, off by default): a copy of the tasks once a day, the last 7 days kept in the browser; the options list them by day and can go back to one, keeping what was there before
+- A friendlier empty list that says how to start
 
 ## 3.3.0
 
