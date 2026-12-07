@@ -1,4 +1,4 @@
-import { addTask, badgeText, expect, test } from './fixtures.js';
+import { addTask, badgeText, expect, taskAction, test } from './fixtures.js';
 
 const row = (popup, name) => popup.locator('.task', { hasText: name });
 
@@ -34,13 +34,13 @@ test('archives a task and brings it back', async ({ popup }) => {
   await row(popup, 'Finished project').locator('.play').click();
   await expect(row(popup, 'Finished project')).toHaveClass(/running/);
 
-  await row(popup, 'Finished project').getByRole('button', { name: 'Archive' }).click();
+  await taskAction(popup, 'Finished project', 'Archive');
   await expect(popup.locator('#confirm-message')).toHaveText('Archive “Finished project”?');
   await expect(popup.locator('#confirm-button')).not.toHaveClass(/danger/);
   await popup.getByRole('button', { name: 'Cancel' }).click();
   await expect(row(popup, 'Finished project')).toHaveClass(/running/);
 
-  await row(popup, 'Finished project').getByRole('button', { name: 'Archive' }).click();
+  await taskAction(popup, 'Finished project', 'Archive');
   await popup.locator('#confirm-button').click();
   await expect(row(popup, 'Finished project')).toHaveCount(0);
   await expect.poll(() => badgeText(popup)).toBe('');
@@ -52,7 +52,7 @@ test('archives a task and brings it back', async ({ popup }) => {
   await expect(archived).toHaveClass(/archived/);
   await expect(archived.locator('.play')).toHaveCount(0);
 
-  await archived.getByRole('button', { name: 'Unarchive' }).click();
+  await taskAction(popup, 'Finished project', 'Unarchive');
   await expect(popup.locator('.group-name')).toHaveCount(0);
   await expect(row(popup, 'Finished project')).not.toHaveClass(/archived/);
 });
@@ -184,9 +184,49 @@ test('shows a running task in a collapsed group and opens the group for a new ta
 test('keeps the archived header a plain heading', async ({ popup }) => {
   await popup.evaluate(() => chrome.storage.local.set({ group_by_project: true, show_archived: true }));
   await addTask(popup, 'Old', 'Alpha');
-  await row(popup, 'Old').getByRole('button', { name: 'Archive' }).click();
+  await taskAction(popup, 'Old', 'Archive');
   await popup.locator('#confirm-button').click();
 
   await expect(popup.locator('.group-name')).toHaveText(['Archived (1)']);
   await expect(popup.locator('.group-toggle')).toHaveCount(0);
+});
+
+test('keeps the row actions in a menu that shows what fits the task', async ({ popup }) => {
+  await addTask(popup, 'First');
+  await addTask(popup, 'Second');
+  const first = popup.getByRole('button', { name: 'Actions: First', exact: true });
+  const menu = popup.locator('#task-menu');
+
+  // The row shows no action links, and ±5 and ⋯ only while the row is hovered.
+  await expect(row(popup, 'First').getByRole('button', { name: 'Edit' })).toHaveCount(0);
+  await popup.mouse.move(0, 0);
+  await expect(first).toHaveCSS('opacity', '0');
+
+  await first.click();
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole('button', { name: 'Edit' })).toBeFocused();
+  await expect(menu.getByRole('button', { name: 'Unarchive' })).toBeHidden();
+  await expect(row(popup, 'First')).toHaveClass(/menu-open/);
+
+  // Arrow keys move through the menu; Escape goes back to the button.
+  await popup.keyboard.press('ArrowDown');
+  await expect(menu.getByRole('button', { name: 'Reset' })).toBeFocused();
+  await popup.keyboard.press('ArrowUp');
+  await popup.keyboard.press('ArrowUp');
+  await expect(menu.getByRole('button', { name: 'Delete' })).toBeFocused();
+  await popup.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(first).toBeFocused();
+
+  // Another row's button moves the menu there; the same button closes it.
+  await popup.getByRole('button', { name: 'Actions: Second', exact: true }).click();
+  await first.click();
+  await expect(menu).toBeVisible();
+  await expect(row(popup, 'First')).toHaveClass(/menu-open/);
+  await expect(row(popup, 'Second')).not.toHaveClass(/menu-open/);
+  await first.click();
+  await expect(menu).toBeHidden();
+
+  await taskAction(popup, 'Second', 'Edit');
+  await expect(popup.getByLabel('Task name')).toHaveValue('Second');
 });

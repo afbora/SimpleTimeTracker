@@ -64,6 +64,10 @@ async function init() {
   document.addEventListener('click', onClick);
   $('#task-form').addEventListener('submit', onSaveTask);
   $('#confirm-form').addEventListener('submit', onConfirm);
+  for (const menu of document.querySelectorAll('.menu')) {
+    menu.addEventListener('toggle', onMenuToggle);
+    menu.addEventListener('keydown', onMenuKey);
+  }
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !$('#list').checkVisibility()) {
       event.preventDefault();
@@ -220,10 +224,20 @@ function renderTask(task) {
     row.style.setProperty('--project-color', color);
   }
 
-  // Archived tasks can only be edited, brought back or deleted.
-  const remove = task.archived ? ['reset', 'archive', '.adjust', '.play'] : ['unarchive'];
-  for (const name of remove) {
-    row.querySelector(name.startsWith('.') ? name : `[data-action="${name}"]`).remove();
+  // Archived tasks are not timed: no ±5, no play button.
+  if (task.archived) {
+    row.querySelector('.adjust').remove();
+    row.querySelector('.play').remove();
+  }
+
+  const menuButton = row.querySelector('.menu-button');
+  menuButton.setAttribute('aria-label', `${t('taskActions')}: ${task.name}`);
+
+  // The list was drawn again while this task's menu is open.
+  const menu = $('#task-menu');
+  if (menu.dataset.id === task.id && menu.matches(':popover-open')) {
+    row.classList.add('menu-open');
+    menu.anchor = menuButton;
   }
 
   const play = row.querySelector('.play');
@@ -341,9 +355,99 @@ function updateProjectsList() {
 // Panels
 
 function closeMenu() {
-  const menu = $('#menu');
-  if (menu.matches(':popover-open')) {
+  for (const menu of document.querySelectorAll('.menu:popover-open')) {
     menu.hidePopover();
+  }
+}
+
+/**
+ * Opens the menu of one task under its ⋯ button. The menu is shared by all rows:
+ * a click on another row's button moves it there, a second click closes it.
+ */
+function openTaskMenu(button, task) {
+  const menu = $('#task-menu');
+  const wasOpen = menu.matches(':popover-open') && menu.dataset.id === task.id;
+
+  // Closing and opening in one go sends a single toggle event, so the previous row is cleaned up here.
+  closeMenu();
+  clearMenuState();
+  if (wasOpen) {
+    return;
+  }
+
+  menu.dataset.id = task.id;
+  menu.anchor = button;
+  menu.querySelector('[data-action="reset"]').hidden = task.archived;
+  menu.querySelector('[data-action="archive"]').hidden = task.archived;
+  menu.querySelector('[data-action="unarchive"]').hidden = !task.archived;
+
+  menu.showPopover();
+  placeMenu(menu, button);
+  button.closest('.task').classList.add('menu-open');
+  menu.querySelector('button:not([hidden])').focus();
+}
+
+/** Below the button, or above it when there is no room below. */
+function placeMenu(menu, button) {
+  const box = button.getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = menu;
+  let top = box.bottom + 2;
+
+  if (top + height > innerHeight && box.top - height - 2 >= 0) {
+    top = box.top - height - 2;
+  }
+
+  menu.style.left = `${Math.max(4, Math.min(box.right - width, innerWidth - width - 4))}px`;
+  menu.style.top = `${top}px`;
+  makeRoom(menu);
+}
+
+/** The popup is only as tall as its content; it grows so that an open menu is not cut off. */
+function makeRoom(menu) {
+  const bottom = menu.getBoundingClientRect().bottom + scrollY + 8;
+  if (!isWindow && bottom > document.body.offsetHeight) {
+    document.body.style.minHeight = `${bottom}px`;
+  }
+}
+
+function clearMenuState() {
+  document.body.style.minHeight = '';
+  for (const row of document.querySelectorAll('.task.menu-open')) {
+    row.classList.remove('menu-open');
+  }
+}
+
+function onMenuToggle(event) {
+  if (event.newState === 'open') {
+    makeRoom(event.target);
+  } else {
+    clearMenuState();
+  }
+}
+
+/** Arrow keys move through a menu; Escape closes it and goes back to its button. */
+function onMenuKey(event) {
+  const menu = event.currentTarget;
+  const items = [...menu.querySelectorAll('button:not([hidden])')];
+  const index = items.indexOf(document.activeElement);
+  const next = {
+    ArrowDown: items[(index + 1) % items.length],
+    ArrowUp: items[(index - 1 + items.length) % items.length],
+    Home: items[0],
+    End: items.at(-1),
+  }[event.key];
+
+  if (next) {
+    event.preventDefault();
+    next.focus();
+  } else if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    menu.hidePopover();
+    const anchor = menu.id === 'task-menu' ? menu.anchor : document.querySelector(`[popovertarget="${menu.id}"]`);
+    if (anchor?.isConnected) {
+      anchor.focus();
+    }
   }
 }
 
@@ -428,6 +532,11 @@ async function onClick(event) {
   const task = id ? state.tasks.find((item) => item.id === id) : null;
   const { t, settings } = state;
 
+  // An item of a menu was picked.
+  if (button.closest('.menu')) {
+    closeMenu();
+  }
+
   try {
     switch (button.dataset.action) {
       case 'new':
@@ -440,6 +549,11 @@ async function onClick(event) {
         settings.collapsed_groups = toggleCollapsed(settings.collapsed_groups, button.dataset.project);
         render();
         await local.set({ collapsed_groups: settings.collapsed_groups });
+        break;
+      case 'task-menu':
+        // The menu is opened here rather than by the browser, so it can move between rows.
+        event.preventDefault();
+        openTaskMenu(button, task);
         break;
       case 'toggle':
         await toggleTask(store, id, settings);

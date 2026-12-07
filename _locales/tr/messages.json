@@ -23,6 +23,9 @@
   "more": {
     "message": "Diğer"
   },
+  "taskActions": {
+    "message": "İşlemler"
+  },
   "exportSummary": {
     "message": "Görevleri dışa aktar (CSV)"
   },

@@ -52,4 +52,10 @@ export async function addTask(popup, name, project = '') {
   await expect(popup.locator('.task', { hasText: name })).toBeVisible();
 }
 
+/** Picks an item from a task's ⋯ menu. */
+export async function taskAction(popup, name, action) {
+  await popup.getByRole('button', { name: `Actions: ${name}`, exact: true }).click();
+  await popup.locator('#task-menu').getByRole('button', { name: action, exact: true }).click();
+}
+
 export const badgeText = (page) => page.evaluate(() => chrome.action.getBadgeText({}));

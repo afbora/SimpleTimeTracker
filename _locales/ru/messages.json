@@ -23,6 +23,9 @@
   "more": {
     "message": "Ещё"
   },
+  "taskActions": {
+    "message": "Действия"
+  },
   "exportSummary": {
     "message": "Экспорт задач (CSV)"
   },
