@@ -56,6 +56,9 @@
   "noMatchesHint": {
     "message": "Appuyez sur Entrée pour l'ajouter comme nouvelle tâche et la démarrer."
   },
+  "popupKeys": {
+    "message": "Dans la liste : N nouvelle tâche · / chercher · ↑ ↓ se déplacer · Espace démarrer/arrêter"
+  },
   "findOrAdd": {
     "message": "Chercher ou ajouter une tâche"
   },

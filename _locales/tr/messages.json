@@ -56,6 +56,9 @@
   "noMatchesHint": {
     "message": "Yeni görev olarak ekleyip başlatmak için Enter'a basın."
   },
+  "popupKeys": {
+    "message": "Listede: N yeni görev · / bul · ↑ ↓ gezin · Boşluk başlat/durdur"
+  },
   "findOrAdd": {
     "message": "Görev bul veya ekle"
   },

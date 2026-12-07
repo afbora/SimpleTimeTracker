@@ -348,3 +348,40 @@ test('lets the undo offer go after a few seconds', async ({ popup }) => {
   await expect(popup.locator('#toast')).toBeHidden();
   await expect(row(popup, 'Gone for good')).toHaveCount(0);
 });
+
+test('works from the keyboard', async ({ popup }) => {
+  await popup.evaluate(() => chrome.storage.local.set({ group_by_project: true }));
+  await addTask(popup, 'One', 'Alpha');
+  await addTask(popup, 'Two', 'Alpha');
+  await popup.evaluate(() => document.activeElement.blur());
+
+  // Arrows go through the group header and the tasks; Space starts the task in focus.
+  await popup.keyboard.press('ArrowDown');
+  await expect(popup.getByRole('button', { name: /^Alpha/ })).toBeFocused();
+  await popup.keyboard.press('ArrowDown');
+  await expect(popup.getByRole('button', { name: 'Start: One' })).toBeFocused();
+  await popup.keyboard.press('ArrowDown');
+  await popup.keyboard.press('Space');
+  await expect(row(popup, 'Two')).toHaveClass(/running/);
+  await popup.keyboard.press('Space');
+  await expect(row(popup, 'Two')).not.toHaveClass(/running/);
+
+  // Up from the first stop reaches the find box; down from there comes back.
+  await popup.keyboard.press('ArrowUp');
+  await popup.keyboard.press('ArrowUp');
+  await popup.keyboard.press('ArrowUp');
+  await expect(popup.getByRole('searchbox')).toBeFocused();
+  await popup.keyboard.press('ArrowDown');
+  await expect(popup.getByRole('button', { name: /^Alpha/ })).toBeFocused();
+
+  // "/" goes to the find box, N opens the form for a new task.
+  await popup.keyboard.press('/');
+  await expect(popup.getByRole('searchbox')).toBeFocused();
+  await expect(popup.getByRole('searchbox')).toHaveValue('');
+  await popup.getByRole('searchbox').blur();
+  await popup.keyboard.press('n');
+  await expect(popup.getByLabel('Task name')).toBeFocused();
+  await expect(popup.getByLabel('Task name')).toHaveValue('');
+  await popup.keyboard.press('Escape');
+  await expect(popup.locator('#task-form')).toBeHidden();
+});

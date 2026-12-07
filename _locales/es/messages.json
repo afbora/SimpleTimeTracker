@@ -56,6 +56,9 @@
   "noMatchesHint": {
     "message": "Pulsa Intro para añadirla como tarea nueva e iniciarla."
   },
+  "popupKeys": {
+    "message": "En la lista: N nueva tarea · / buscar · ↑ ↓ moverse · Espacio iniciar/detener"
+  },
   "findOrAdd": {
     "message": "Buscar o añadir una tarea"
   },

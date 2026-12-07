@@ -56,6 +56,9 @@
   "noMatchesHint": {
     "message": "Press Enter to add it as a new task and start it."
   },
+  "popupKeys": {
+    "message": "In the list: N new task · / find · ↑ ↓ move · Space start or stop"
+  },
   "findOrAdd": {
     "message": "Find or add a task"
   },

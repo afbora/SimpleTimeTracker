@@ -56,6 +56,9 @@
   "noMatchesHint": {
     "message": "Premi Invio per aggiungerla come nuova attività e avviarla."
   },
+  "popupKeys": {
+    "message": "Nell'elenco: N nuova attività · / cerca · ↑ ↓ spostarsi · Spazio avvia/ferma"
+  },
   "findOrAdd": {
     "message": "Cerca o aggiungi un'attività"
   },

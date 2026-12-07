@@ -221,6 +221,12 @@ button {
   color: var(--muted);
 }
 
+.empty-keys {
+  margin-top: .75rem !important;
+  font-size: 11px;
+  color: var(--muted);
+}
+
 .group {
   display: flex;
   justify-content: space-between;
@@ -387,7 +393,7 @@ button {
 }
 
 .task:hover :is(.adjust, .menu-button),
-.task:focus-within :is(.adjust, .menu-button),
+.task:has(:focus-visible) :is(.adjust, .menu-button),
 .task.menu-open :is(.adjust, .menu-button) {
   opacity: 1;
 }
@@ -400,7 +406,9 @@ button {
   }
 }
 
-.task.menu-open {
+/* The row whose menu is open, or that has the keyboard focus; a running row keeps its color. */
+.task:not(.running).menu-open,
+.task:not(.running):has(:focus-visible) {
   background: var(--hover-custom, var(--hover));
 }
 

@@ -75,12 +75,7 @@ async function init() {
     menu.addEventListener('toggle', onMenuToggle);
     menu.addEventListener('keydown', onMenuKey);
   }
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !$('#list').checkVisibility()) {
-      event.preventDefault();
-      showList();
-    }
-  });
+  document.addEventListener('keydown', onKey);
 
   ready = true;
   await refreshSettings();
@@ -163,14 +158,16 @@ function render() {
   const archived = sortTasks(shown.filter((task) => task.archived), settings, now);
   const showArchived = settings.show_archived || searching;
   const fragment = document.createDocumentFragment();
-  // The list is drawn again, so the group header that had the focus gets it back.
-  const focusedGroup = document.activeElement?.closest?.('.group-toggle')?.dataset.project;
+  // The list is drawn again, so the group header or task button that had the focus gets it back.
+  const focused = document.activeElement?.closest?.('#list .group-toggle, #list .task [data-action]');
+  const focusedGroup = focused?.dataset.project;
+  const focusedTask = focused?.closest('.task') ? { id: focused.closest('.task').dataset.id, action: focused.dataset.action } : null;
 
   state.rows.clear();
   state.groups = [];
 
   if (active.length === 0 && (archived.length === 0 || !showArchived)) {
-    fragment.append(searching ? emptyState(t('noMatches', query.trim()), t('noMatchesHint')) : emptyState(t('noTasks'), t('noTasksHint')));
+    fragment.append(searching ? emptyState(t('noMatches', query.trim()), t('noMatchesHint')) : emptyState(t('noTasks'), t('noTasksHint'), t('popupKeys')));
   } else if (settings.group_by_project) {
     for (const group of groupByProject(active)) {
       // While searching, every group shows what it found.
@@ -192,17 +189,24 @@ function render() {
   if (focusedGroup !== undefined) {
     [...$('#list').querySelectorAll('.group-toggle')].find((toggle) => toggle.dataset.project === focusedGroup)?.focus();
   }
+  if (focusedTask) {
+    const row = [...$('#list').querySelectorAll('.task')].find((item) => item.dataset.id === focusedTask.id);
+    (row?.querySelector(`[data-action="${focusedTask.action}"]`) ?? row?.querySelector('.play'))?.focus();
+  }
   renderIdleBanner();
   updateProjectsList();
   updateClock(now);
 }
 
-function emptyState(title, hint) {
+function emptyState(title, hint, keys = '') {
   const box = Object.assign(document.createElement('div'), { className: 'empty' });
   box.append(
     Object.assign(document.createElement('p'), { className: 'empty-title', textContent: title }),
     Object.assign(document.createElement('p'), { className: 'empty-hint', textContent: hint }),
   );
+  if (keys) {
+    box.append(Object.assign(document.createElement('p'), { className: 'empty-keys', textContent: keys }));
+  }
   return box;
 }
 
@@ -549,6 +553,50 @@ function describeError(error) {
 }
 
 // ---------------------------------------------------------------------------
+// Keyboard
+
+/**
+ * Keys of the list: N adds a task, / goes to the find box, the arrows move between
+ * tasks and group headers, and Space or Enter starts or stops the task in focus.
+ */
+function onKey(event) {
+  if (event.key === 'Escape' && !$('#list').checkVisibility()) {
+    event.preventDefault();
+    showList();
+    return;
+  }
+
+  const typing = event.target.closest?.('input, textarea, select');
+  if (typing || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey
+    || $('#list').hidden || document.querySelector('.menu:popover-open')) {
+    return;
+  }
+
+  if (event.key.toLowerCase() === 'n' || event.code === 'KeyN') {
+    event.preventDefault();
+    openTaskForm();
+  } else if (event.key === '/') {
+    event.preventDefault();
+    $('#find').focus();
+  } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    moveFocus(event.key === 'ArrowDown' ? 1 : -1);
+  }
+}
+
+/** Moves the focus to the next or previous task or group header; above the first is the find box. */
+function moveFocus(step) {
+  const stops = [$('#find'), ...$('#list').querySelectorAll('.group-toggle, .task')];
+  const active = document.activeElement;
+  const current = stops.findIndex((stop) => stop === active || (stop.classList.contains('task') && stop.contains(active)));
+  const next = stops[current === -1 ? (step > 0 ? 1 : stops.length - 1) : current + step];
+
+  if (next) {
+    (next.classList.contains('task') ? next.querySelector('.play') ?? next.querySelector('.menu-button') : next).focus();
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Actions
 
 async function onClick(event) {
@@ -676,6 +724,9 @@ function onFindKey(event) {
   if (event.key === 'Enter') {
     event.preventDefault();
     quickAdd().catch(showError);
+  } else if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    moveFocus(1);
   } else if (event.key === 'Escape' && event.target.value !== '') {
     // The first Escape empties the box; the next one closes the popup as usual.
     event.preventDefault();
