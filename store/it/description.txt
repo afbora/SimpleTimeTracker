@@ -2,6 +2,8 @@ Quanto tempo dedichi alle tue attività? Inizia subito a misurarlo con Simple Ti
 
 FUNZIONI
 - Cronometri per tutte le attività che vuoi; continuano a contare anche a popup chiuso
+- Scrivi un nome e premi Invio: l’attività viene aggiunta e avviata; la stessa casella trova le tue attività
+- Un elenco pulito: le azioni di ogni attività sono in un menu ⋯, e un’eliminazione o un azzeramento si possono annullare
 - L’icona nella barra degli strumenti mostra il tempo in corso
 - Il tempo di oggi, di questa settimana e il totale a colpo d’occhio
 - Progetti, con raggruppamento facoltativo (ogni gruppo si apre e si chiude con un clic) e un colore per progetto
@@ -13,8 +15,10 @@ FUNZIONI
 - Rilevamento assenza: propone di togliere il tempo passato lontano dal computer (facoltativo)
 - Sincronizzazione tra browser con lo stesso account (facoltativo)
 - Scorciatoie da tastiera per aprire il tracker e per mettere in pausa o riprendere il cronometro
+- Tasti nell’elenco: N per una nuova attività, / per cercare, le frecce e Spazio per avviare o fermare
 - Apri il tracker in una finestra a parte e tienilo sempre sullo schermo
 - Esporta le attività o ogni sessione con data, ora di inizio e di fine in CSV; fai il backup e ripristinalo in JSON
+- Backup giornalieri degli ultimi 7 giorni, per tornare a un giorno preciso (facoltativo)
 - Tema chiaro e scuro
 - English, Türkçe, Deutsch, Français, Español, Italiano e Русский
 
@@ -24,6 +28,13 @@ Le tue attività restano nel tuo browser. Simple Time Tracker non ha un server e
 Open source: https://github.com/afbora/SimpleTimeTracker
 
 NOVITÀ
+
+3.4.0
+- Cerca o aggiungi un’attività dalla casella in alto; Invio la aggiunge e la avvia
+- Righe più pulite: modifica, azzera, archivia ed elimina sono ora in un menu ⋯
+- Annulla dopo aver eliminato, azzerato o archiviato un’attività
+- Tasti nell’elenco: N, /, le frecce e Spazio
+- Backup giornalieri degli ultimi 7 giorni, per tornare a un giorno preciso (facoltativo, disattivato per impostazione predefinita)
 
 3.3.0
 - I gruppi di progetti si aprono e si chiudono con un clic sul titolo, e restano così

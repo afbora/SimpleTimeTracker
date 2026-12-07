@@ -2,6 +2,8 @@
 
 FUNCIONES
 - Cronómetros para todas las tareas que quieras; siguen en marcha aunque cierres la ventana emergente
+- Escribe un nombre y pulsa Intro: la tarea se añade y empieza; el mismo cuadro encuentra tus tareas
+- Una lista limpia: las acciones de cada tarea están en un menú ⋯, y puedes deshacer un borrado o un reinicio
 - El icono de la barra de herramientas muestra el tiempo en marcha
 - El tiempo de hoy, de esta semana y el total de un vistazo
 - Proyectos, con agrupación opcional (cada grupo se abre y se cierra con un clic) y un color por proyecto
@@ -13,8 +15,10 @@ FUNCIONES
 - Detección de ausencia: ofrece quitar el tiempo que estuviste lejos del ordenador (opcional)
 - Sincronización entre navegadores con la misma cuenta (opcional)
 - Atajos de teclado para abrir el control y para pausar o reanudar el cronómetro
+- Teclas en la lista: N para una tarea nueva, / para buscar, las flechas y Espacio para iniciar o detener
 - Abre el control en su propia ventana y tenlo siempre a la vista
 - Exporta las tareas o cada sesión con fecha, hora de inicio y de fin en CSV; haz copias de seguridad y restáuralas en JSON
+- Copias diarias de los últimos 7 días, para volver a un día concreto (opcional)
 - Tema claro y oscuro
 - English, Türkçe, Deutsch, Français, Español, Italiano y Русский
 
@@ -24,6 +28,13 @@ Tus tareas se quedan en tu navegador. Simple Time Tracker no tiene servidor y no
 Código abierto: https://github.com/afbora/SimpleTimeTracker
 
 NOVEDADES
+
+3.4.0
+- Busca o añade una tarea desde el cuadro de arriba; Intro la añade y la inicia
+- Filas más limpias: editar, reiniciar, archivar y eliminar pasan a un menú ⋯
+- Deshacer después de eliminar, reiniciar o archivar una tarea
+- Teclas en la lista: N, /, las flechas y Espacio
+- Copias diarias de los últimos 7 días, para volver a un día concreto (opcional, desactivado por defecto)
 
 3.3.0
 - Los grupos de proyectos se abren y se cierran con un clic en su título, y se quedan así

@@ -2,6 +2,8 @@ Combien de temps passez-vous sur vos tâches ? Commencez à le mesurer dès main
 
 FONCTIONNALITÉS
 - Des chronomètres pour autant de tâches que vous voulez ; ils continuent de tourner quand le popup est fermé
+- Tapez un nom et appuyez sur Entrée : la tâche est ajoutée et démarre ; le même champ retrouve vos tâches
+- Une liste épurée : les actions d’une tâche sont dans un menu ⋯, et une suppression ou une réinitialisation peut être annulée
 - L’icône de la barre d’outils affiche le temps en cours
 - Le temps du jour, de la semaine et le total en un coup d’œil
 - Des projets, avec regroupement facultatif (chaque groupe s’ouvre et se ferme d’un clic) et une couleur par projet
@@ -13,8 +15,10 @@ FONCTIONNALITÉS
 - Détection d’absence : propose de retirer le temps passé loin de l’ordinateur (facultatif)
 - Synchronisation entre navigateurs connectés au même compte (facultatif)
 - Raccourcis clavier pour ouvrir le suivi et pour mettre en pause ou reprendre le chronomètre
+- Des touches dans la liste : N pour une nouvelle tâche, / pour chercher, les flèches et Espace pour démarrer ou arrêter
 - Ouvrez le suivi dans sa propre fenêtre et gardez-le à l’écran
 - Exportez les tâches ou chaque session avec la date, l’heure de début et de fin en CSV ; sauvegardez et restaurez en JSON
+- Une sauvegarde quotidienne des 7 derniers jours, pour revenir à un jour donné (facultatif)
 - Thème clair et sombre
 - English, Türkçe, Deutsch, Français, Español, Italiano et Русский
 
@@ -24,6 +28,13 @@ Vos tâches restent dans votre navigateur. Simple Time Tracker n’a pas de serv
 Open source : https://github.com/afbora/SimpleTimeTracker
 
 NOUVEAUTÉS
+
+3.4.0
+- Cherchez ou ajoutez une tâche depuis le champ en haut ; Entrée l’ajoute et la démarre
+- Des lignes plus épurées : modifier, réinitialiser, archiver et supprimer sont passés dans un menu ⋯
+- Annulation possible après la suppression, la réinitialisation ou l’archivage d’une tâche
+- Des touches dans la liste : N, /, les flèches et Espace
+- Une sauvegarde quotidienne des 7 derniers jours, pour revenir à un jour donné (facultatif, désactivé par défaut)
 
 3.3.0
 - Les groupes de projets s’ouvrent et se ferment d’un clic sur leur titre, et restent ainsi
