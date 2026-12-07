@@ -332,6 +332,55 @@
   "backupInvalid": {
     "message": "Этот файл не является резервной копией Simple Time Tracker."
   },
+  "autoBackup": {
+    "message": "Сохранять резервную копию за каждый день на этом компьютере"
+  },
+  "autoBackupHint": {
+    "message": "Создаётся раз в день, пока браузер открыт. Хранятся последние 7 дней, только в этом браузере."
+  },
+  "dailyBackups": {
+    "message": "Ежедневные копии"
+  },
+  "noDailyBackups": {
+    "message": "Ежедневных копий пока нет."
+  },
+  "beforeRestore": {
+    "message": "До последнего восстановления"
+  },
+  "backupSummary": {
+    "message": "Задач: $count$ · Всего $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Восстановить"
+  },
+  "confirmRestoreDay": {
+    "message": "Заменить задачи этой копией ($date$)? Текущее состояние сохранится как «До последнего восстановления».",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Копия восстановлена: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
   "saved": {
     "message": "Сохранено."
   },

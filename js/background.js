@@ -1,9 +1,11 @@
 // Service worker: runs the v2 upgrade, keeps the toolbar badge up to date (running
-// time, "END" after a countdown), stops countdowns on time, records idle time and
-// handles keyboard shortcuts. It sleeps between alarms and storage changes.
+// time, "END" after a countdown), stops countdowns on time, records idle time,
+// takes the daily backup when it is on and handles keyboard shortcuts. It sleeps
+// between alarms and storage changes.
 
 import { finishDueCountdowns, toggleAll } from './lib/actions.js';
 import { badgeState } from './lib/badge.js';
+import { takeDailyBackup } from './lib/daily-backup.js';
 import { loadTranslator } from './lib/i18n.js';
 import { idleTransition } from './lib/idle.js';
 import { migrate } from './lib/migrate.js';
@@ -16,6 +18,7 @@ const local = chrome.storage.local;
 
 const BADGE_ALARM = 'badge';
 const COUNTDOWN_ALARM = 'countdown';
+const BACKUP_ALARM = 'backup';
 const FLAG_KEYS = ['idle_pending', 'countdown_done'];
 
 /** Creates, moves or clears a one-off alarm. */
@@ -106,10 +109,29 @@ async function onIdleState(state) {
   }
 }
 
+/**
+ * With daily backups on, an hourly alarm takes the day's backup soon after it starts;
+ * the first one is taken right away. Off, the alarm goes.
+ */
+async function configureBackup() {
+  const settings = await getSettings(local);
+
+  if (!settings.auto_backup) {
+    await chrome.alarms.clear(BACKUP_ALARM);
+    return;
+  }
+
+  if (!(await chrome.alarms.get(BACKUP_ALARM))) {
+    await chrome.alarms.create(BACKUP_ALARM, { periodInMinutes: 60 });
+  }
+  await takeDailyBackup(store);
+}
+
 async function init() {
   await migrate({ local });
   await configureIdle();
   await refresh();
+  await configureBackup();
 }
 
 chrome.runtime.onInstalled.addListener(() => {
@@ -120,8 +142,12 @@ chrome.runtime.onStartup.addListener(() => {
   init().catch(console.error);
 });
 
-chrome.alarms.onAlarm.addListener(() => {
-  refresh().catch(console.error);
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === BACKUP_ALARM) {
+    configureBackup().catch(console.error);
+  } else {
+    refresh().catch(console.error);
+  }
 });
 
 chrome.idle.onStateChanged.addListener((state) => {
@@ -137,6 +163,10 @@ chrome.storage.onChanged.addListener((changes) => {
 
   if (keys.includes('idle_minutes')) {
     configureIdle().catch(console.error);
+  }
+
+  if (keys.includes('auto_backup')) {
+    configureBackup().catch(console.error);
   }
 });
 

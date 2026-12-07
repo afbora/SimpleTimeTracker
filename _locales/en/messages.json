@@ -332,6 +332,55 @@
   "backupInvalid": {
     "message": "This file is not a Simple Time Tracker backup."
   },
+  "autoBackup": {
+    "message": "Keep a backup of every day on this computer"
+  },
+  "autoBackupHint": {
+    "message": "Taken once a day while the browser is open. The last 7 days are kept, in this browser only."
+  },
+  "dailyBackups": {
+    "message": "Daily backups"
+  },
+  "noDailyBackups": {
+    "message": "No daily backup yet."
+  },
+  "beforeRestore": {
+    "message": "Before the last restore"
+  },
+  "backupSummary": {
+    "message": "Tasks: $count$ · Total $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "confirmRestoreDay": {
+    "message": "Replace your tasks with this backup ($date$)? Your tasks as they are now are kept as “Before the last restore”.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Backup restored: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
   "saved": {
     "message": "Saved."
   },

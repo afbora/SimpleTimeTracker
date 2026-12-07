@@ -385,3 +385,39 @@ test('works from the keyboard', async ({ popup }) => {
   await popup.keyboard.press('Escape');
   await expect(popup.locator('#task-form')).toBeHidden();
 });
+
+test('keeps daily backups only when turned on, and goes back to one', async ({ context, popup, extensionUrl }) => {
+  await addTask(popup, 'Monday report', 'Acme');
+  const options = await openOptions(context, extensionUrl);
+  const toggle = options.getByLabel('Keep a backup of every day on this computer');
+  const list = options.getByRole('list', { name: 'Daily backups' });
+
+  await expect(toggle).not.toBeChecked();
+  await expect(list).toBeHidden();
+  expect(await options.evaluate(() => chrome.alarms.get('backup'))).toBeUndefined();
+
+  await toggle.check();
+  await expect(list.getByRole('listitem')).toHaveCount(1);
+  await expect(list.getByRole('listitem')).toContainText(/^Today, .*Tasks: 1 · Total 0:00Restore$/);
+  await expect.poll(() => options.evaluate(() => chrome.alarms.get('backup').then((alarm) => alarm?.periodInMinutes))).toBe(60);
+
+  // Later the task is deleted; going back to today's backup brings it back.
+  await taskAction(popup, 'Monday report', 'Delete');
+  await popup.locator('#confirm-button').click();
+  await expect(row(popup, 'Monday report')).toHaveCount(0);
+
+  await list.getByRole('button', { name: /^Restore: Today/ }).click();
+  await expect(options.locator('#restore-message')).toContainText('Replace your tasks with this backup (Today, ');
+  await options.locator('#restore-yes').click();
+  await expect(options.locator('#status')).toContainText('Backup restored: Today, ');
+  await expect(row(popup, 'Monday report')).toBeVisible();
+
+  // What was there before the restore is kept, so the restore can be undone.
+  await expect(list.getByRole('listitem')).toHaveCount(2);
+  await expect(list.getByRole('listitem').first()).toContainText('Before the last restore');
+  await expect(list.getByRole('listitem').first()).toContainText('Tasks: 0');
+
+  await toggle.uncheck();
+  await expect.poll(() => options.evaluate(() => chrome.alarms.get('backup'))).toBeUndefined();
+  await expect(list.getByRole('listitem')).toHaveCount(2);
+});

@@ -101,6 +101,20 @@
 
     <fieldset>
         <legend data-i18n="sectionBackup">Backup</legend>
+        <div class="field">
+            <label class="check"><input type="checkbox" name="auto_backup"> <span data-i18n="autoBackup">Keep a backup of every day on this computer</span></label>
+            <p class="hint" data-i18n="autoBackupHint">Taken once a day while the browser is open. The last 7 days are kept, in this browser only.</p>
+        </div>
+        <div id="daily-backups" class="daily-backups" hidden>
+            <ul id="daily-backup-list" data-i18n-label="dailyBackups"></ul>
+            <div id="restore-confirm" class="restore-confirm" hidden>
+                <p id="restore-message"></p>
+                <div class="row">
+                    <button type="button" class="button" id="restore-yes" data-i18n="restore">Restore</button>
+                    <button type="button" class="button" id="restore-no" data-i18n="cancel">Cancel</button>
+                </div>
+            </div>
+        </div>
         <div class="row">
             <button type="button" class="button" id="backup-download" data-i18n="backupDownload">Download backup</button>
             <button type="button" class="button" id="backup-restore" data-i18n="backupRestore">Restore backup</button>

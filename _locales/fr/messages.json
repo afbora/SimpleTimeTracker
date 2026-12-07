@@ -332,6 +332,55 @@
   "backupInvalid": {
     "message": "Ce fichier n’est pas une sauvegarde Simple Time Tracker."
   },
+  "autoBackup": {
+    "message": "Garder une sauvegarde de chaque jour sur cet ordinateur"
+  },
+  "autoBackupHint": {
+    "message": "Créée une fois par jour quand le navigateur est ouvert. Les 7 derniers jours sont conservés, uniquement dans ce navigateur."
+  },
+  "dailyBackups": {
+    "message": "Sauvegardes quotidiennes"
+  },
+  "noDailyBackups": {
+    "message": "Pas encore de sauvegarde quotidienne."
+  },
+  "beforeRestore": {
+    "message": "Avant la dernière restauration"
+  },
+  "backupSummary": {
+    "message": "Tâches : $count$ · Total $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Restaurer"
+  },
+  "confirmRestoreDay": {
+    "message": "Remplacer vos tâches par cette sauvegarde ($date$) ? L'état actuel est conservé sous « Avant la dernière restauration ».",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Sauvegarde restaurée : $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
   "saved": {
     "message": "Enregistré."
   },

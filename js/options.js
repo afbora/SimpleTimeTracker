@@ -1,10 +1,11 @@
 import { createBackup, mergeBackup, parseBackup } from './lib/backup.js';
+import { backupLabel, BEFORE_RESTORE, listBackups, restoreDailyBackup, takeDailyBackup } from './lib/daily-backup.js';
 import { LANGUAGES, setupI18n } from './lib/i18n.js';
 import { IDLE_MINUTES } from './lib/idle.js';
 import { DEFAULT_SETTINGS, getSettings } from './lib/settings.js';
 import { isTaskKey, logKey, TaskStore } from './lib/store.js';
 import { projectColor, projectKey } from './lib/tasks.js';
-import { fileStamp } from './lib/time.js';
+import { fileStamp, formatHoursMinutes } from './lib/time.js';
 
 const store = new TaskStore(chrome.storage);
 const local = chrome.storage.local;
@@ -41,6 +42,12 @@ async function init() {
   $('#backup-download').addEventListener('click', downloadBackup);
   $('#backup-restore').addEventListener('click', () => $('#backup-file').click());
   $('#backup-file').addEventListener('change', restoreBackup);
+  $('#daily-backup-list').addEventListener('click', askRestoreDay);
+  $('#restore-yes').addEventListener('click', restoreDay);
+  $('#restore-no').addEventListener('click', () => {
+    $('#restore-confirm').hidden = true;
+  });
+  await renderBackups();
 
   chrome.storage.onChanged.addListener((changes) => {
     if (Object.keys(changes).some(isTaskKey)) {
@@ -52,7 +59,7 @@ async function init() {
 function fill(settings) {
   const { elements } = form;
 
-  for (const name of ['dynamic_tasks', 'group_by_project', 'badge_time', 'project_colors', 'single_task', 'countdown_notify', 'idle_detection', 'sync_enabled']) {
+  for (const name of ['dynamic_tasks', 'group_by_project', 'badge_time', 'project_colors', 'single_task', 'countdown_notify', 'idle_detection', 'sync_enabled', 'auto_backup']) {
     elements[name].checked = settings[name];
   }
 
@@ -107,6 +114,14 @@ async function onChange(event) {
   }
 
   await save({ [name]: value }, name === 'language' ? () => location.reload() : undefined);
+
+  // Turned on, the first backup is taken right away so it can be seen in the list.
+  if (name === 'auto_backup') {
+    if (value) {
+      await takeDailyBackup(store).catch((error) => showStatus(t('errorSave', error.message), true));
+    }
+    await renderBackups();
+  }
 }
 
 function onClick(event) {
@@ -235,6 +250,62 @@ async function restoreBackup(event) {
   } catch (error) {
     showStatus(error.message === 'invalid-backup' ? t('backupInvalid') : t('errorSave', error.message), true);
   }
+}
+
+/** The daily backups, newest first, each with a button to go back to it. */
+async function renderBackups() {
+  const backups = await listBackups();
+  const on = form.elements.auto_backup.checked;
+  const lang = document.documentElement.lang;
+
+  const rows = backups.map((backup) => {
+    const row = document.createElement('li');
+    const label = backup.id === BEFORE_RESTORE ? `${t('beforeRestore')} (${backupLabel(backup.at, lang)})` : backupLabel(backup.at, lang);
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'link', textContent: t('restore') });
+    button.dataset.id = backup.id;
+    button.dataset.label = label;
+    button.setAttribute('aria-label', `${t('restore')}: ${label}`);
+
+    row.append(
+      Object.assign(document.createElement('span'), { className: 'backup-day', textContent: label }),
+      Object.assign(document.createElement('span'), { className: 'backup-summary', textContent: t('backupSummary', backup.count, formatHoursMinutes(backup.seconds)) }),
+      button,
+    );
+    return row;
+  });
+
+  if (rows.length === 0 && on) {
+    rows.push(Object.assign(document.createElement('li'), { className: 'hint', textContent: t('noDailyBackups') }));
+  }
+
+  $('#daily-backup-list').replaceChildren(...rows);
+  $('#daily-backups').hidden = rows.length === 0;
+  $('#restore-confirm').hidden = true;
+}
+
+function askRestoreDay(event) {
+  const button = event.target.closest('button[data-id]');
+
+  if (button) {
+    const confirm = $('#restore-confirm');
+    confirm.dataset.id = button.dataset.id;
+    confirm.dataset.label = button.dataset.label;
+    $('#restore-message').textContent = t('confirmRestoreDay', button.dataset.label);
+    confirm.hidden = false;
+    $('#restore-yes').focus();
+  }
+}
+
+async function restoreDay() {
+  const { id, label } = $('#restore-confirm').dataset;
+
+  try {
+    await restoreDailyBackup(store, id);
+    showStatus(t('dayRestored', label));
+  } catch (error) {
+    showStatus(t('errorSave', error.message), true);
+  }
+  await renderBackups();
 }
 
 function showStatus(message, isError = false) {

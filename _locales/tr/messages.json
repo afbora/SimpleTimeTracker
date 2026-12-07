@@ -332,6 +332,55 @@
   "backupInvalid": {
     "message": "Bu dosya bir Simple Time Tracker yedeği değil."
   },
+  "autoBackup": {
+    "message": "Her günün yedeğini bu bilgisayarda sakla"
+  },
+  "autoBackupHint": {
+    "message": "Tarayıcı açıkken günde bir kez alınır. Son 7 gün saklanır, yalnızca bu tarayıcıda."
+  },
+  "dailyBackups": {
+    "message": "Günlük yedekler"
+  },
+  "noDailyBackups": {
+    "message": "Henüz günlük yedek yok."
+  },
+  "beforeRestore": {
+    "message": "Son geri yüklemeden önce"
+  },
+  "backupSummary": {
+    "message": "Görev: $count$ · Toplam $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Geri yükle"
+  },
+  "confirmRestoreDay": {
+    "message": "Görevleriniz bu yedekle ($date$) değiştirilsin mi? Şu anki hâlleri “Son geri yüklemeden önce” olarak saklanır.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Yedek geri yüklendi: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
   "saved": {
     "message": "Kaydedildi."
   },

@@ -705,6 +705,52 @@ body.options {
   font-size: 13px;
 }
 
+/* The daily backups, one row per day */
+.options .daily-backups {
+  margin: 0 0 .75rem;
+}
+
+.options .daily-backups ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.options .daily-backups li {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .3rem 0;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.options .daily-backups li:first-child {
+  border-top: 0;
+}
+
+.options .backup-day {
+  font-weight: 600;
+}
+
+.options .backup-summary {
+  flex: 1;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.options .restore-confirm {
+  margin-top: .5rem;
+  padding: .5rem .6rem;
+  background: var(--warning-bg);
+  border-radius: 4px;
+}
+
+.options .restore-confirm p {
+  margin: 0 0 .5rem;
+  font-size: 13px;
+}
+
 .options .credits {
   display: flex;
   flex-wrap: wrap;
