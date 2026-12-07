@@ -60,7 +60,7 @@
     "message": "Dans la liste : N nouvelle tâche · / chercher · ↑ ↓ se déplacer · Espace démarrer/arrêter"
   },
   "findOrAdd": {
-    "message": "Chercher ou ajouter une tâche"
+    "message": "Chercher ou ajouter"
   },
   "findHint": {
     "message": "La saisie filtre la liste. Entrée démarre la tâche de ce nom, ou la crée d'abord."

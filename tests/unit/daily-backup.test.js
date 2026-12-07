@@ -54,6 +54,7 @@ describe('helpers', () => {
     expect(backupLabel(NOW - 60_000, 'en', NOW)).toBe('Today, 09:11 AM');
     expect(backupLabel(NOW - DAY, 'tr', NOW)).toBe('Dün, 09:12');
     expect(backupLabel(NOW - 4 * DAY, 'de', NOW)).toBe('Donnerstag, 3. Dezember, 09:12');
+    expect(backupLabel(NOW - 2 * DAY, 'ru', NOW)).toBe('Суббота, 5 декабря, 09:12');
   });
 });
 

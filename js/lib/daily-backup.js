@@ -63,12 +63,12 @@ export function backupLabel(at, lang = 'en', now = Date.now()) {
 
   if (days === 0 || days === 1) {
     day = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(-days, 'day');
-    day = day.charAt(0).toLocaleUpperCase(lang) + day.slice(1);
   } else {
     day = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(at);
   }
 
-  return `${day}, ${time}`;
+  // "bugün" and "суббота" start with a capital in a list.
+  return `${day.charAt(0).toLocaleUpperCase(lang)}${day.slice(1)}, ${time}`;
 }
 
 // ---------------------------------------------------------------------------
