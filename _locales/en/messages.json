@@ -41,6 +41,27 @@
   "noTasks": {
     "message": "No tasks yet."
   },
+  "noTasksHint": {
+    "message": "Type a task name in the box above and press Enter to start tracking."
+  },
+  "noMatches": {
+    "message": "No tasks match “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Press Enter to add it as a new task and start it."
+  },
+  "findOrAdd": {
+    "message": "Find or add a task"
+  },
+  "findHint": {
+    "message": "Typing filters the list. Enter starts the task with this name, or adds it first."
+  },
   "noProject": {
     "message": "No project"
   },

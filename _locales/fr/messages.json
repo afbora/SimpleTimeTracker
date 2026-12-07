@@ -41,6 +41,27 @@
   "noTasks": {
     "message": "Aucune tâche pour l’instant."
   },
+  "noTasksHint": {
+    "message": "Saisissez un nom de tâche dans le champ ci-dessus et appuyez sur Entrée pour lancer le chronomètre."
+  },
+  "noMatches": {
+    "message": "Aucune tâche ne correspond à « $query$ ».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Appuyez sur Entrée pour l'ajouter comme nouvelle tâche et la démarrer."
+  },
+  "findOrAdd": {
+    "message": "Chercher ou ajouter une tâche"
+  },
+  "findHint": {
+    "message": "La saisie filtre la liste. Entrée démarre la tâche de ce nom, ou la crée d'abord."
+  },
   "noProject": {
     "message": "Sans projet"
   },

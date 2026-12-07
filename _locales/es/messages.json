@@ -41,6 +41,27 @@
   "noTasks": {
     "message": "Todavía no hay tareas."
   },
+  "noTasksHint": {
+    "message": "Escribe el nombre de una tarea en el cuadro de arriba y pulsa Intro para empezar a medir el tiempo."
+  },
+  "noMatches": {
+    "message": "Ninguna tarea coincide con «$query$».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Pulsa Intro para añadirla como tarea nueva e iniciarla."
+  },
+  "findOrAdd": {
+    "message": "Buscar o añadir una tarea"
+  },
+  "findHint": {
+    "message": "Al escribir se filtra la lista. Intro inicia la tarea con este nombre o la crea primero."
+  },
   "noProject": {
     "message": "Sin proyecto"
   },

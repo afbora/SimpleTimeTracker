@@ -33,6 +33,8 @@ const state = {
   editingTime: '',
   editingCountdown: '',
   confirm: null,
+  /** What is typed in the find box: the list shows only the tasks that match it. */
+  query: '',
 };
 
 const isWindow = new URLSearchParams(location.search).get('view') === 'window';
@@ -64,6 +66,8 @@ async function init() {
   document.addEventListener('click', onClick);
   $('#task-form').addEventListener('submit', onSaveTask);
   $('#confirm-form').addEventListener('submit', onConfirm);
+  $('#find').addEventListener('input', onFind);
+  $('#find').addEventListener('keydown', onFindKey);
   for (const menu of document.querySelectorAll('.menu')) {
     menu.addEventListener('toggle', onMenuToggle);
     menu.addEventListener('keydown', onMenuKey);
@@ -140,11 +144,21 @@ async function onStorageChanged(changes) {
 
 const activeTasks = () => state.tasks.filter((task) => !task.archived);
 
+/** Whether a task's name or project contains the text typed in the find box. */
+function matches(task, query) {
+  const text = query.trim().toLocaleLowerCase();
+  return text === '' || [task.name, task.project].some((value) => value.toLocaleLowerCase().includes(text));
+}
+
 function render() {
   const now = Date.now();
-  const { t, settings } = state;
-  const active = sortTasks(activeTasks(), settings, now);
-  const archived = sortTasks(state.tasks.filter((task) => task.archived), settings, now);
+  const { t, settings, query } = state;
+  const searching = query.trim() !== '';
+  const shown = state.tasks.filter((task) => matches(task, query));
+  const active = sortTasks(shown.filter((task) => !task.archived), settings, now);
+  // A search looks in the archive too, so an archived task can be found again.
+  const archived = sortTasks(shown.filter((task) => task.archived), settings, now);
+  const showArchived = settings.show_archived || searching;
   const fragment = document.createDocumentFragment();
   // The list is drawn again, so the group header that had the focus gets it back.
   const focusedGroup = document.activeElement?.closest?.('.group-toggle')?.dataset.project;
@@ -152,14 +166,12 @@ function render() {
   state.rows.clear();
   state.groups = [];
 
-  if (active.length === 0 && (archived.length === 0 || !settings.show_archived)) {
-    const empty = document.createElement('p');
-    empty.className = 'empty';
-    empty.textContent = t('noTasks');
-    fragment.append(empty);
+  if (active.length === 0 && (archived.length === 0 || !showArchived)) {
+    fragment.append(searching ? emptyState(t('noMatches', query.trim()), t('noMatchesHint')) : emptyState(t('noTasks'), t('noTasksHint')));
   } else if (settings.group_by_project) {
     for (const group of groupByProject(active)) {
-      const collapsed = settings.collapsed_groups.includes(group.project);
+      // While searching, every group shows what it found.
+      const collapsed = !searching && settings.collapsed_groups.includes(group.project);
       fragment.append(renderGroup(group.project || t('noProject'), group.tasks, { project: group.project, collapsed }));
       if (!collapsed) {
         fragment.append(...group.tasks.map(renderTask));
@@ -169,7 +181,7 @@ function render() {
     fragment.append(...active.map(renderTask));
   }
 
-  if (settings.show_archived && archived.length > 0) {
+  if (showArchived && archived.length > 0) {
     fragment.append(renderGroup(`${t('archived')} (${archived.length})`, null), ...archived.map(renderTask));
   }
 
@@ -180,6 +192,15 @@ function render() {
   renderIdleBanner();
   updateProjectsList();
   updateClock(now);
+}
+
+function emptyState(title, hint) {
+  const box = Object.assign(document.createElement('div'), { className: 'empty' });
+  box.append(
+    Object.assign(document.createElement('p'), { className: 'empty-title', textContent: title }),
+    Object.assign(document.createElement('p'), { className: 'empty-hint', textContent: hint }),
+  );
+  return box;
 }
 
 /**
@@ -455,6 +476,7 @@ function showPanel(panel) {
   hideError();
   closeMenu();
   $('#list').hidden = panel !== null;
+  $('#find').hidden = panel !== null;
   $('#idle-banner').hidden = panel !== null || !state.idlePending;
   $('#task-form').hidden = panel !== 'task';
   $('#confirm-form').hidden = panel !== 'confirm';
@@ -474,6 +496,8 @@ function openTaskForm(task = null) {
   state.editing = task?.id ?? null;
   state.editingCountdown = task?.countdown ? formatDuration(task.countdown) : '';
   form.elements.countdown.value = state.editingCountdown;
+  // A new task starts with what was typed in the find box.
+  form.elements.name.value = task ? '' : state.query.trim();
 
   if (task) {
     state.editingTime = formatDuration(elapsed(task));
@@ -627,6 +651,61 @@ async function onClick(event) {
   }
 }
 
+function onFind() {
+  state.query = $('#find').value;
+  closeMenu();
+  render();
+}
+
+function clearFind() {
+  $('#find').value = '';
+  state.query = '';
+}
+
+function onFindKey(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    quickAdd().catch(showError);
+  } else if (event.key === 'Escape' && event.target.value !== '') {
+    // The first Escape empties the box; the next one closes the popup as usual.
+    event.preventDefault();
+    clearFind();
+    render();
+  }
+}
+
+/**
+ * Enter in the find box starts the task with that name, or adds it and starts it.
+ * Its group opens, so the running task can be seen.
+ */
+async function quickAdd() {
+  const name = $('#find').value.trim();
+  const { settings } = state;
+
+  if (name === '') {
+    return;
+  }
+
+  const sameName = (task) => task.name.trim().toLocaleLowerCase() === name.toLocaleLowerCase();
+  let task = activeTasks().find(sameName) ?? state.tasks.find(sameName);
+
+  if (!task) {
+    task = createTask({ name }, Date.now());
+    await store.save([task]);
+  }
+  if (!task.running) {
+    await toggleTask(store, task.id, settings);
+  }
+
+  clearFind();
+  render();
+
+  const project = task.project.trim();
+  if (settings.group_by_project && settings.collapsed_groups.includes(project)) {
+    await local.set({ collapsed_groups: expandGroup(settings.collapsed_groups, project) });
+  }
+}
+
 /** Reads the countdown field: "" for none, else seconds, or null when it is not a duration. */
 function readCountdown(input) {
   const text = input.value.trim();
@@ -656,6 +735,7 @@ async function onSaveTask(event) {
 
     if (state.editing === null) {
       await store.save([createTask({ name, project: elements.project.value, countdown }, now)]);
+      clearFind();
     } else {
       const task = await store.get(state.editing);
       if (!task) {

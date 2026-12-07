@@ -41,6 +41,27 @@
   "noTasks": {
     "message": "Задач пока нет."
   },
+  "noTasksHint": {
+    "message": "Введите название задачи в поле выше и нажмите Enter, чтобы начать отсчёт времени."
+  },
+  "noMatches": {
+    "message": "Нет задач по запросу «$query$».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Нажмите Enter, чтобы добавить её как новую задачу и запустить."
+  },
+  "findOrAdd": {
+    "message": "Найти или добавить задачу"
+  },
+  "findHint": {
+    "message": "Ввод фильтрует список. Enter запускает задачу с этим названием или сначала создаёт её."
+  },
   "noProject": {
     "message": "Без проекта"
   },

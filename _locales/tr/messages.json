@@ -41,6 +41,27 @@
   "noTasks": {
     "message": "Henüz görev yok."
   },
+  "noTasksHint": {
+    "message": "Yukarıdaki kutuya bir görev adı yazıp Enter'a basın; süre hemen başlar."
+  },
+  "noMatches": {
+    "message": "“$query$” ile eşleşen görev yok.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Yeni görev olarak ekleyip başlatmak için Enter'a basın."
+  },
+  "findOrAdd": {
+    "message": "Görev bul veya ekle"
+  },
+  "findHint": {
+    "message": "Yazdıkça liste süzülür. Enter bu addaki görevi başlatır; yoksa önce ekler."
+  },
   "noProject": {
     "message": "Projesiz"
   },

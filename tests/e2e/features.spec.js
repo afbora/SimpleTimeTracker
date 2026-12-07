@@ -230,3 +230,71 @@ test('keeps the row actions in a menu that shows what fits the task', async ({ p
   await taskAction(popup, 'Second', 'Edit');
   await expect(popup.getByLabel('Task name')).toHaveValue('Second');
 });
+
+test('finds tasks and adds one with Enter', async ({ popup }) => {
+  const find = popup.getByRole('searchbox', { name: 'Find or add a task' });
+  await expect(popup.getByText('Type a task name in the box above and press Enter to start tracking.')).toBeVisible();
+
+  // Enter adds the task and starts it.
+  await find.fill('Write report');
+  await expect(popup.getByText('No tasks match “Write report”.')).toBeVisible();
+  await find.press('Enter');
+  await expect(row(popup, 'Write report')).toHaveClass(/running/);
+  await expect(find).toHaveValue('');
+  await expect(find).toBeFocused();
+
+  await addTask(popup, 'Call the bank', 'Personal');
+  await row(popup, 'Write report').locator('.play').click();
+  await expect(row(popup, 'Write report')).not.toHaveClass(/running/);
+
+  // Typing filters by name and project; Escape empties the box.
+  await find.fill('perso');
+  await expect(popup.locator('.task-name')).toHaveText(['Call the bank']);
+  await find.press('Escape');
+  await expect(find).toHaveValue('');
+  await expect(popup.locator('.task')).toHaveCount(2);
+
+  // Enter on an existing name starts that task instead of adding another.
+  await find.fill('write REPORT');
+  await find.press('Enter');
+  await expect(row(popup, 'Write report')).toHaveClass(/running/);
+  await expect(popup.locator('.task')).toHaveCount(2);
+
+  // What is typed becomes the name of a new task.
+  await find.fill('Plan the week');
+  await popup.getByRole('button', { name: 'New' }).click();
+  await expect(popup.getByLabel('Task name')).toHaveValue('Plan the week');
+  await expect(find).toBeHidden();
+  await popup.getByRole('button', { name: 'Save' }).click();
+  await expect(find).toHaveValue('');
+  await expect(popup.locator('.task')).toHaveCount(3);
+});
+
+test('finds archived tasks too', async ({ popup }) => {
+  await addTask(popup, 'Old invoice');
+  await taskAction(popup, 'Old invoice', 'Archive');
+  await popup.locator('#confirm-button').click();
+  await expect(row(popup, 'Old invoice')).toHaveCount(0);
+
+  await popup.getByRole('searchbox').fill('invoice');
+  await expect(popup.locator('.group-name')).toHaveText('Archived (1)');
+  await expect(row(popup, 'Old invoice')).toHaveClass(/archived/);
+
+  // Starting it with Enter brings it back from the archive.
+  await popup.getByRole('searchbox').fill('Old invoice');
+  await popup.getByRole('searchbox').press('Enter');
+  await expect(row(popup, 'Old invoice')).toHaveClass(/running/);
+  await expect(row(popup, 'Old invoice')).not.toHaveClass(/archived/);
+});
+
+test('shows every match while searching, even in a collapsed group', async ({ popup }) => {
+  await popup.evaluate(() => chrome.storage.local.set({ group_by_project: true }));
+  await addTask(popup, 'Hidden one', 'Alpha');
+  await popup.getByRole('button', { name: /^Alpha/ }).click();
+  await expect(row(popup, 'Hidden one')).toHaveCount(0);
+
+  await popup.getByRole('searchbox').fill('hidden');
+  await expect(row(popup, 'Hidden one')).toBeVisible();
+  await popup.getByRole('searchbox').fill('');
+  await expect(row(popup, 'Hidden one')).toHaveCount(0);
+});

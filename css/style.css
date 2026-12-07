@@ -94,6 +94,14 @@ button {
 
 #bar .spacer {
   flex: 1;
+  min-width: 0;
+}
+
+/* Find or add a task */
+#find {
+  height: 26px;
+  padding: 0 .5rem;
+  font-size: 13px;
 }
 
 .button,
@@ -194,10 +202,23 @@ button {
 }
 
 .empty {
-  margin: 1.5rem 0;
+  margin: 1.25rem 1rem;
   text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.empty-title {
   font-size: 14px;
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.empty-hint {
+  margin-top: .35rem !important;
+  color: var(--muted);
 }
 
 .group {
@@ -458,6 +479,7 @@ label {
 }
 
 input[type=text],
+input[type=search],
 input[type=number],
 select,
 textarea {

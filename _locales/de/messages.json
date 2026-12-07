@@ -41,6 +41,27 @@
   "noTasks": {
     "message": "Noch keine Aufgaben."
   },
+  "noTasksHint": {
+    "message": "Geben Sie oben einen Aufgabennamen ein und drücken Sie Enter, um die Zeiterfassung zu starten."
+  },
+  "noMatches": {
+    "message": "Keine Aufgabe passt zu „$query$“.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Mit Enter als neue Aufgabe hinzufügen und starten."
+  },
+  "findOrAdd": {
+    "message": "Aufgabe suchen oder hinzufügen"
+  },
+  "findHint": {
+    "message": "Beim Tippen wird die Liste gefiltert. Enter startet die Aufgabe mit diesem Namen oder legt sie vorher an."
+  },
   "noProject": {
     "message": "Ohne Projekt"
   },
