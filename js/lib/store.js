@@ -107,6 +107,22 @@ export class TaskStore {
     }
   }
 
+  /**
+   * Writes tasks back with their sessions as they were, e.g. to undo a delete or a
+   * reset. `logs` holds the sessions by task id; a task without any loses its log.
+   */
+  async restore(tasks, logs) {
+    await this.save(tasks);
+
+    const keep = tasks.filter((task) => logs[task.id]?.length > 0);
+    const empty = tasks.filter((task) => !(logs[task.id]?.length > 0));
+
+    if (keep.length > 0) {
+      await this.local.set(Object.fromEntries(keep.map((task) => [logKey(task.id), logs[task.id]])));
+    }
+    await this.clearLogs(empty.map((task) => task.id));
+  }
+
   async replaceSessions(id, sessions) {
     if (sessions.length > 0) {
       await this.local.set({ [logKey(id)]: sessions });

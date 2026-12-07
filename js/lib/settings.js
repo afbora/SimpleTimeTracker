@@ -20,6 +20,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   idle_detection: false,
   idle_minutes: 10,
   countdown_notify: false,
+  // A copy of the tasks once a day, kept in this browser (see daily-backup.js).
+  auto_backup: false,
   show_archived: false,
   // Projects whose group is collapsed in the popup, as shown in the group header.
   collapsed_groups: [],

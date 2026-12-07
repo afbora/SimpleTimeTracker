@@ -10,13 +10,13 @@
 <body class="popup">
 <header id="bar">
     <button type="button" class="button" data-action="new"><span class="plus" aria-hidden="true">+</span> <span data-i18n="newTask">New</span></button>
-    <span class="spacer"></span>
+    <span class="spacer"><input type="search" id="find" maxlength="200" autocomplete="off" spellcheck="false" data-i18n-placeholder="findOrAdd" data-i18n-label="findOrAdd" data-i18n-title="findHint"></span>
     <button type="button" class="icon-button" id="open-window" data-action="open-window" data-i18n-title="openWindow" data-i18n-label="openWindow">&#10697;</button>
     <button type="button" class="icon-button" data-action="options" data-i18n-title="options" data-i18n-label="options">&#9881;</button>
     <button type="button" class="icon-button" popovertarget="menu" data-i18n-title="more" data-i18n-label="more">&#8943;</button>
 </header>
 
-<div id="menu" popover>
+<div id="menu" class="menu" popover>
     <button type="button" data-action="export-summary" data-i18n="exportSummary">Export tasks (CSV)</button>
     <button type="button" data-action="export-sessions" data-i18n="exportSessions">Export sessions (CSV)</button>
     <hr>
@@ -24,6 +24,16 @@
     <hr>
     <button type="button" data-action="reset-all" data-i18n="resetAll">Reset all</button>
     <button type="button" data-action="delete-all" class="danger" data-i18n="deleteAll">Delete all</button>
+</div>
+
+<!-- The menu of one task, opened from the ⋯ button of its row -->
+<div id="task-menu" class="menu" popover>
+    <button type="button" data-action="edit" data-i18n="edit">Edit</button>
+    <button type="button" data-action="reset" data-i18n="reset">Reset</button>
+    <button type="button" data-action="archive" data-i18n="archive">Archive</button>
+    <button type="button" data-action="unarchive" data-i18n="unarchive">Unarchive</button>
+    <hr>
+    <button type="button" data-action="delete" class="danger" data-i18n="delete">Delete</button>
 </div>
 
 <main id="content">
@@ -78,6 +88,12 @@
             <button type="button" class="button" data-action="cancel" data-i18n="cancel">Cancel</button>
         </div>
     </form>
+
+    <!-- After a delete, reset or archive, for a few seconds -->
+    <div id="toast" role="status" hidden>
+        <span id="toast-message"></span>
+        <button type="button" class="toast-button" data-action="undo" data-i18n="undo">Undo</button>
+    </div>
 </main>
 
 <footer id="footer">
@@ -90,18 +106,12 @@
         <div class="task-main">
             <div class="task-name"></div>
             <div class="task-meta"></div>
-            <div class="task-actions">
-                <button type="button" class="link" data-action="edit" data-i18n="edit">Edit</button>
-                <button type="button" class="link" data-action="reset" data-i18n="reset">Reset</button>
-                <button type="button" class="link" data-action="archive" data-i18n="archive">Archive</button>
-                <button type="button" class="link" data-action="unarchive" data-i18n="unarchive">Unarchive</button>
-                <button type="button" class="link danger" data-action="delete" data-i18n="delete">Delete</button>
-            </div>
         </div>
         <div class="adjust">
-            <button type="button" class="adjust-button" data-action="minus" data-i18n-title="subtractFive" data-i18n-label="subtractFive">&minus;5</button>
-            <button type="button" class="adjust-button" data-action="plus" data-i18n-title="addFive" data-i18n-label="addFive">+5</button>
+            <button type="button" class="row-button" data-action="minus" data-i18n-title="subtractFive" data-i18n-label="subtractFive">&minus;5</button>
+            <button type="button" class="row-button" data-action="plus" data-i18n-title="addFive" data-i18n-label="addFive">+5</button>
         </div>
+        <button type="button" class="row-button menu-button" data-action="task-menu" popovertarget="task-menu" data-i18n-title="taskActions">&#8943;</button>
         <span class="timer"></span>
         <button type="button" class="play" data-action="toggle"></button>
     </article>

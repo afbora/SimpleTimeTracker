@@ -2,6 +2,8 @@ How much time do you spend on your tasks? Start tracking it right now with Simpl
 
 FEATURES
 - Timers for any number of tasks; they keep running when the popup is closed
+- Type a name and press Enter to add a task and start it; the same box finds your tasks
+- A clean list: task actions sit in a ⋯ menu, and a delete or reset can be undone
 - The toolbar icon shows the running time
 - Today's, this week's and the total time at a glance
 - Projects, with optional grouping (each group opens and closes with a click) and a color per project
@@ -13,8 +15,10 @@ FEATURES
 - Idle detection: offers to remove the time you were away from the computer (optional)
 - Sync between browsers signed in to the same account (optional)
 - Keyboard shortcuts to open the tracker and to pause or resume the timer
+- Keys in the list: N for a new task, / to find, the arrows and Space to start or stop
 - Open the tracker in its own window and keep it on screen
 - Export tasks or every session with date, start and end time as CSV; back up and restore as JSON
+- Daily backups of the last 7 days, to go back to a day (optional)
 - Light and dark theme
 - English, Türkçe, Deutsch, Français, Español, Italiano and Русский
 
@@ -24,6 +28,13 @@ Your tasks stay in your browser. Simple Time Tracker has no server and sends you
 Open source: https://github.com/afbora/SimpleTimeTracker
 
 WHAT'S NEW
+
+3.4.0
+- Find or add a task from the box at the top; Enter adds it and starts it
+- Cleaner rows: edit, reset, archive and delete moved into a ⋯ menu
+- Undo after deleting, resetting or archiving a task
+- Keys in the list: N, /, the arrows and Space
+- Daily backups of the last 7 days, to go back to a day (optional, off by default)
 
 3.3.0
 - Project groups open and close with a click on their header, and stay that way

@@ -2,6 +2,8 @@ Wie viel Zeit verbringst du mit deinen Aufgaben? Erfasse sie ab sofort mit Simpl
 
 FUNKTIONEN
 - Timer für beliebig viele Aufgaben; sie laufen weiter, wenn das Popup geschlossen ist
+- Einen Namen eingeben und Enter drücken: Die Aufgabe wird angelegt und gestartet; dasselbe Feld findet deine Aufgaben
+- Eine aufgeräumte Liste: Die Aktionen einer Aufgabe stecken in einem ⋯-Menü, und Löschen oder Zurücksetzen lässt sich rückgängig machen
 - Das Symbol in der Symbolleiste zeigt die laufende Zeit
 - Die Zeit von heute, dieser Woche und insgesamt auf einen Blick
 - Projekte, auf Wunsch gruppiert (jede Gruppe lässt sich mit einem Klick auf- und zuklappen) und mit eigener Farbe pro Projekt
@@ -13,8 +15,10 @@ FUNKTIONEN
 - Abwesenheit erkennen: bietet an, die Zeit abzuziehen, in der du nicht am Computer warst (optional)
 - Synchronisierung zwischen Browsern mit demselben Konto (optional)
 - Tastenkürzel zum Öffnen des Trackers und zum Pausieren oder Fortsetzen des Timers
+- Tasten in der Liste: N für eine neue Aufgabe, / zum Suchen, die Pfeiltasten und die Leertaste zum Starten oder Stoppen
 - Den Tracker in einem eigenen Fenster öffnen und im Blick behalten
 - Aufgaben oder jede Sitzung mit Datum, Start- und Endzeit als CSV exportieren; als JSON sichern und wiederherstellen
+- Tägliche Sicherungen der letzten 7 Tage, um zu einem Tag zurückzukehren (optional)
 - Helles und dunkles Design
 - English, Türkçe, Deutsch, Français, Español, Italiano und Русский
 
@@ -24,6 +28,13 @@ Deine Aufgaben bleiben in deinem Browser. Simple Time Tracker hat keinen Server 
 Open Source: https://github.com/afbora/SimpleTimeTracker
 
 NEUIGKEITEN
+
+3.4.0
+- Aufgaben im Feld oben suchen oder hinzufügen; Enter legt sie an und startet sie
+- Aufgeräumtere Zeilen: Bearbeiten, Zurücksetzen, Archivieren und Löschen sind jetzt im ⋯-Menü
+- Rückgängig nach dem Löschen, Zurücksetzen oder Archivieren einer Aufgabe
+- Tasten in der Liste: N, /, Pfeiltasten und Leertaste
+- Tägliche Sicherungen der letzten 7 Tage, um zu einem Tag zurückzukehren (optional, standardmäßig aus)
 
 3.3.0
 - Projektgruppen lassen sich mit einem Klick auf ihre Überschrift auf- und zuklappen und bleiben so

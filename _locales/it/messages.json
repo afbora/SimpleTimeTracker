@@ -23,6 +23,9 @@
   "more": {
     "message": "Altro"
   },
+  "taskActions": {
+    "message": "Azioni"
+  },
   "exportSummary": {
     "message": "Esporta attività (CSV)"
   },
@@ -37,6 +40,30 @@
   },
   "noTasks": {
     "message": "Ancora nessuna attività."
+  },
+  "noTasksHint": {
+    "message": "Scrivi il nome di un'attività nella casella qui sopra e premi Invio per iniziare a contare il tempo."
+  },
+  "noMatches": {
+    "message": "Nessuna attività corrisponde a «$query$».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Premi Invio per aggiungerla come nuova attività e avviarla."
+  },
+  "popupKeys": {
+    "message": "Nell'elenco: N nuova attività · / cerca · ↑ ↓ spostarsi · Spazio avvia/ferma"
+  },
+  "findOrAdd": {
+    "message": "Cerca o aggiungi un'attività"
+  },
+  "findHint": {
+    "message": "Scrivendo si filtra l'elenco. Invio avvia l'attività con questo nome, o prima la crea."
   },
   "noProject": {
     "message": "Senza progetto"
@@ -133,6 +160,42 @@
         "example": "Design review"
       }
     }
+  },
+  "taskDeleted": {
+    "message": "Attività «$name$» eliminata.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "Attività «$name$» azzerata.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "Attività «$name$» archiviata.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Tutte le attività sono state eliminate."
+  },
+  "allReset": {
+    "message": "Tutte le attività sono state azzerate."
+  },
+  "undo": {
+    "message": "Annulla"
   },
   "confirmResetAll": {
     "message": "Azzerare il tempo e la cronologia delle sessioni di tutte le attività?"
@@ -268,6 +331,55 @@
   },
   "backupInvalid": {
     "message": "Questo file non è un backup di Simple Time Tracker."
+  },
+  "autoBackup": {
+    "message": "Conserva un backup di ogni giorno su questo computer"
+  },
+  "autoBackupHint": {
+    "message": "Viene creato una volta al giorno mentre il browser è aperto. Si conservano gli ultimi 7 giorni, solo in questo browser."
+  },
+  "dailyBackups": {
+    "message": "Backup giornalieri"
+  },
+  "noDailyBackups": {
+    "message": "Ancora nessun backup giornaliero."
+  },
+  "beforeRestore": {
+    "message": "Prima dell'ultimo ripristino"
+  },
+  "backupSummary": {
+    "message": "Attività: $count$ · Totale $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Ripristina"
+  },
+  "confirmRestoreDay": {
+    "message": "Sostituire le attività con questo backup ($date$)? Lo stato attuale viene conservato come «Prima dell'ultimo ripristino».",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Backup ripristinato: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
   },
   "saved": {
     "message": "Salvato."

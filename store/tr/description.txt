@@ -2,6 +2,8 @@ Görevlerine ne kadar zaman harcıyorsun? Simple Time Tracker ile hemen takip et
 
 ÖZELLİKLER
 - İstediğin kadar görev için zamanlayıcı; popup kapalıyken de çalışmaya devam eder
+- Bir ad yazıp Enter'a bas, görev eklenip başlasın; aynı kutu görevlerini de bulur
+- Sade liste: görev işlemleri ⋯ menüsünde; silme veya sıfırlamayı geri alabilirsin
 - Araç çubuğu simgesi çalışan süreyi gösterir
 - Bugünün, bu haftanın ve toplam sürenin özeti bir bakışta
 - Projeler; istersen gruplama (her grup tek tıkla açılıp kapanır) ve her projeye ayrı renk
@@ -13,8 +15,10 @@ Görevlerine ne kadar zaman harcıyorsun? Simple Time Tracker ile hemen takip et
 - Uzakta olma algılama: bilgisayardan uzakta geçirdiğin süreyi çıkarmayı önerir (isteğe bağlı)
 - Aynı hesapla oturum açılmış tarayıcılar arasında senkronizasyon (isteğe bağlı)
 - Takipçiyi açmak ve zamanlayıcıyı duraklatıp devam ettirmek için klavye kısayolları
+- Listede tuşlar: N yeni görev, / bul, oklar ve Boşluk ile başlat veya durdur
 - Takipçiyi ayrı bir pencerede aç ve ekranda açık tut
 - Görevleri ya da her oturumu tarih, başlangıç ve bitiş saatiyle CSV olarak dışa aktar; JSON olarak yedekle ve geri yükle
+- Son 7 günün günlük yedeği, istediğin güne geri dönmek için (isteğe bağlı)
 - Açık ve koyu tema
 - English, Türkçe, Deutsch, Français, Español, Italiano ve Русский
 
@@ -24,6 +28,13 @@ Görevlerin tarayıcında kalır. Simple Time Tracker'ın bir sunucusu yoktur ve
 Açık kaynak: https://github.com/afbora/SimpleTimeTracker
 
 YENİLİKLER
+
+3.4.0
+- Üstteki kutudan görev bul veya ekle; Enter görevi ekleyip başlatır
+- Daha sade satırlar: düzenle, sıfırla, arşivle ve sil ⋯ menüsüne taşındı
+- Bir görevi sildikten, sıfırladıktan ya da arşivledikten sonra geri alma
+- Listede tuşlar: N, /, oklar ve Boşluk
+- Son 7 günün günlük yedeği, bir güne geri dönmek için (isteğe bağlı, varsayılan olarak kapalı)
 
 3.3.0
 - Proje grupları başlıklarına tıklayınca açılıp kapanır ve öyle kalır

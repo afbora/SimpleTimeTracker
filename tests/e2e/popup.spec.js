@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { addTask, badgeText, expect, test } from './fixtures.js';
+import { addTask, badgeText, expect, taskAction, test } from './fixtures.js';
 
 test('creates, starts and stops a task', async ({ popup }) => {
   await expect(popup.getByText('No tasks yet.')).toBeVisible();
@@ -52,7 +52,7 @@ test('keeps counting while the popup is closed', async ({ context, popup, extens
 
 test('edits a task and validates the time', async ({ popup }) => {
   await addTask(popup, 'Meeting');
-  await popup.locator('.task').getByRole('button', { name: 'Edit' }).click();
+  await taskAction(popup, 'Meeting', 'Edit');
 
   await popup.getByLabel('Time').fill('soon');
   await popup.getByRole('button', { name: 'Save' }).click();
@@ -83,12 +83,12 @@ test('asks before resetting and deleting', async ({ popup }) => {
   await addTask(popup, 'Disposable');
   const task = popup.locator('.task', { hasText: 'Disposable' });
 
-  await task.getByRole('button', { name: 'Delete' }).click();
+  await taskAction(popup, 'Disposable', 'Delete');
   await expect(popup.locator('#confirm-message')).toHaveText('Delete “Disposable”?');
   await popup.getByRole('button', { name: 'Cancel' }).click();
   await expect(task).toBeVisible();
 
-  await task.getByRole('button', { name: 'Delete' }).click();
+  await taskAction(popup, 'Disposable', 'Delete');
   await expect(popup.locator('#confirm-button')).toHaveClass(/danger/);
   await popup.locator('#confirm-button').click();
   await expect(popup.getByText('No tasks yet.')).toBeVisible();

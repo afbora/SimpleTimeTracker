@@ -23,6 +23,9 @@
   "more": {
     "message": "More"
   },
+  "taskActions": {
+    "message": "Actions"
+  },
   "exportSummary": {
     "message": "Export tasks (CSV)"
   },
@@ -37,6 +40,30 @@
   },
   "noTasks": {
     "message": "No tasks yet."
+  },
+  "noTasksHint": {
+    "message": "Type a task name in the box above and press Enter to start tracking."
+  },
+  "noMatches": {
+    "message": "No tasks match “$query$”.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Press Enter to add it as a new task and start it."
+  },
+  "popupKeys": {
+    "message": "In the list: N new task · / find · ↑ ↓ move · Space start or stop"
+  },
+  "findOrAdd": {
+    "message": "Find or add a task"
+  },
+  "findHint": {
+    "message": "Typing filters the list. Enter starts the task with this name, or adds it first."
   },
   "noProject": {
     "message": "No project"
@@ -133,6 +160,42 @@
         "example": "Design review"
       }
     }
+  },
+  "taskDeleted": {
+    "message": "“$name$” deleted.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "“$name$” reset.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "“$name$” archived.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "All tasks deleted."
+  },
+  "allReset": {
+    "message": "All tasks reset."
+  },
+  "undo": {
+    "message": "Undo"
   },
   "confirmResetAll": {
     "message": "Reset the time and session history of all tasks?"
@@ -268,6 +331,55 @@
   },
   "backupInvalid": {
     "message": "This file is not a Simple Time Tracker backup."
+  },
+  "autoBackup": {
+    "message": "Keep a backup of every day on this computer"
+  },
+  "autoBackupHint": {
+    "message": "Taken once a day while the browser is open. The last 7 days are kept, in this browser only."
+  },
+  "dailyBackups": {
+    "message": "Daily backups"
+  },
+  "noDailyBackups": {
+    "message": "No daily backup yet."
+  },
+  "beforeRestore": {
+    "message": "Before the last restore"
+  },
+  "backupSummary": {
+    "message": "Tasks: $count$ · Total $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "confirmRestoreDay": {
+    "message": "Replace your tasks with this backup ($date$)? Your tasks as they are now are kept as “Before the last restore”.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Backup restored: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
   },
   "saved": {
     "message": "Saved."

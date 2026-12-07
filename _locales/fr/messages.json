@@ -23,6 +23,9 @@
   "more": {
     "message": "Plus"
   },
+  "taskActions": {
+    "message": "Actions"
+  },
   "exportSummary": {
     "message": "Exporter les tâches (CSV)"
   },
@@ -37,6 +40,30 @@
   },
   "noTasks": {
     "message": "Aucune tâche pour l’instant."
+  },
+  "noTasksHint": {
+    "message": "Saisissez un nom de tâche dans le champ ci-dessus et appuyez sur Entrée pour lancer le chronomètre."
+  },
+  "noMatches": {
+    "message": "Aucune tâche ne correspond à « $query$ ».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Appuyez sur Entrée pour l'ajouter comme nouvelle tâche et la démarrer."
+  },
+  "popupKeys": {
+    "message": "Dans la liste : N nouvelle tâche · / chercher · ↑ ↓ se déplacer · Espace démarrer/arrêter"
+  },
+  "findOrAdd": {
+    "message": "Chercher ou ajouter"
+  },
+  "findHint": {
+    "message": "La saisie filtre la liste. Entrée démarre la tâche de ce nom, ou la crée d'abord."
   },
   "noProject": {
     "message": "Sans projet"
@@ -133,6 +160,42 @@
         "example": "Design review"
       }
     }
+  },
+  "taskDeleted": {
+    "message": "Tâche « $name$ » supprimée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "Tâche « $name$ » réinitialisée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "Tâche « $name$ » archivée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Toutes les tâches ont été supprimées."
+  },
+  "allReset": {
+    "message": "Toutes les tâches ont été réinitialisées."
+  },
+  "undo": {
+    "message": "Annuler"
   },
   "confirmResetAll": {
     "message": "Réinitialiser la durée et l’historique des sessions de toutes les tâches ?"
@@ -268,6 +331,55 @@
   },
   "backupInvalid": {
     "message": "Ce fichier n’est pas une sauvegarde Simple Time Tracker."
+  },
+  "autoBackup": {
+    "message": "Garder une sauvegarde de chaque jour sur cet ordinateur"
+  },
+  "autoBackupHint": {
+    "message": "Créée une fois par jour quand le navigateur est ouvert. Les 7 derniers jours sont conservés, uniquement dans ce navigateur."
+  },
+  "dailyBackups": {
+    "message": "Sauvegardes quotidiennes"
+  },
+  "noDailyBackups": {
+    "message": "Pas encore de sauvegarde quotidienne."
+  },
+  "beforeRestore": {
+    "message": "Avant la dernière restauration"
+  },
+  "backupSummary": {
+    "message": "Tâches : $count$ · Total $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Restaurer"
+  },
+  "confirmRestoreDay": {
+    "message": "Remplacer vos tâches par cette sauvegarde ($date$) ? L'état actuel est conservé sous « Avant la dernière restauration ».",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Sauvegarde restaurée : $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
   },
   "saved": {
     "message": "Enregistré."

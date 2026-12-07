@@ -94,6 +94,14 @@ button {
 
 #bar .spacer {
   flex: 1;
+  min-width: 0;
+}
+
+/* Find or add a task */
+#find {
+  height: 26px;
+  padding: 0 .5rem;
+  font-size: 13px;
 }
 
 .button,
@@ -137,16 +145,13 @@ button {
   color: var(--danger) !important;
 }
 
-/* Menu
+/* Menus
 ----------------------------------------------------------------------------- */
 
-#menu {
+.menu {
   inset: auto;
-  top: 40px;
-  right: .75rem;
   margin: 0;
   padding: .25rem 0;
-  min-width: 200px;
   background: var(--bg);
   color: var(--fg);
   border: 1px solid var(--border);
@@ -154,7 +159,18 @@ button {
   box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
 }
 
-#menu button {
+#menu {
+  top: 40px;
+  right: .75rem;
+  min-width: 200px;
+}
+
+/* Placed next to its ⋯ button by popup.js */
+#task-menu {
+  min-width: 140px;
+}
+
+.menu button {
   display: block;
   width: 100%;
   padding: .45rem .75rem;
@@ -164,11 +180,13 @@ button {
   cursor: pointer;
 }
 
-#menu button:hover {
+.menu button:hover,
+.menu button:focus-visible {
   background: var(--hover);
+  outline: none;
 }
 
-#menu hr {
+.menu hr {
   margin: .25rem 0;
   border: 0;
   border-top: 1px solid var(--border);
@@ -184,10 +202,29 @@ button {
 }
 
 .empty {
-  margin: 1.5rem 0;
+  margin: 1.25rem 1rem;
   text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.empty-title {
   font-size: 14px;
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.empty-hint {
+  margin-top: .35rem !important;
+  color: var(--muted);
+}
+
+.empty-keys {
+  margin-top: .75rem !important;
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .group {
@@ -310,13 +347,6 @@ button {
   overflow-wrap: anywhere;
 }
 
-.task-actions {
-  margin-top: .1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .1rem .4rem;
-}
-
 .link {
   padding: 0;
   background: none;
@@ -325,22 +355,8 @@ button {
   cursor: pointer;
 }
 
-.link + .link::before {
-  content: "|";
-  margin-right: .4rem;
-  color: var(--muted);
-}
-
 .link:hover {
   color: var(--accent);
-}
-
-.link.danger {
-  color: var(--muted) !important;
-}
-
-.link.danger:hover {
-  color: var(--danger) !important;
 }
 
 .timer {
@@ -363,19 +379,40 @@ button {
   opacity: 1;
 }
 
-/* +5 / -5, shown when the row is hovered or focused */
+/* −5 / +5 and the ⋯ menu, shown when the row is hovered or focused. They stay in
+   the tab order, so the keyboard reaches them too. */
 .adjust {
   display: flex;
   gap: 2px;
-  visibility: hidden;
 }
 
-.task:hover .adjust,
-.task:focus-within .adjust {
-  visibility: visible;
+.adjust,
+.menu-button {
+  opacity: 0;
+  transition: opacity 80ms ease;
 }
 
-.adjust-button {
+.task:hover :is(.adjust, .menu-button),
+.task:has(:focus-visible) :is(.adjust, .menu-button),
+.task.menu-open :is(.adjust, .menu-button) {
+  opacity: 1;
+}
+
+/* Without a mouse to hover with, they are always there. */
+@media (hover: none) {
+  .adjust,
+  .menu-button {
+    opacity: 1;
+  }
+}
+
+/* The row whose menu is open, or that has the keyboard focus; a running row keeps its color. */
+.task:not(.running).menu-open,
+.task:not(.running):has(:focus-visible) {
+  background: var(--hover-custom, var(--hover));
+}
+
+.row-button {
   min-width: 26px;
   height: 20px;
   padding: 0 .25rem;
@@ -389,7 +426,13 @@ button {
   cursor: pointer;
 }
 
-.adjust-button:hover {
+.menu-button {
+  min-width: 22px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.row-button:hover {
   color: var(--fg);
   border-color: var(--muted);
 }
@@ -444,6 +487,7 @@ label {
 }
 
 input[type=text],
+input[type=search],
 input[type=number],
 select,
 textarea {
@@ -509,6 +553,44 @@ textarea:focus {
   padding: .4rem .6rem;
   background: var(--error-bg);
   border-radius: 3px;
+}
+
+/* "Deleted. Undo", kept in view at the bottom while the list scrolls */
+#toast {
+  position: sticky;
+  bottom: .5rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 .75rem .5rem;
+  padding: .4rem .4rem .4rem .75rem;
+  color: var(--bg);
+  background: var(--fg);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+
+#toast-message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast-button {
+  flex: none;
+  padding: .2rem .5rem;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toast-button:hover,
+.toast-button:focus-visible {
+  border-color: currentColor;
+  outline: none;
 }
 
 /* Footer
@@ -620,6 +702,52 @@ body.options {
   align-items: center;
   gap: .5rem;
   margin-bottom: .35rem;
+  font-size: 13px;
+}
+
+/* The daily backups, one row per day */
+.options .daily-backups {
+  margin: 0 0 .75rem;
+}
+
+.options .daily-backups ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.options .daily-backups li {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .3rem 0;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.options .daily-backups li:first-child {
+  border-top: 0;
+}
+
+.options .backup-day {
+  font-weight: 600;
+}
+
+.options .backup-summary {
+  flex: 1;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.options .restore-confirm {
+  margin-top: .5rem;
+  padding: .5rem .6rem;
+  background: var(--warning-bg);
+  border-radius: 4px;
+}
+
+.options .restore-confirm p {
+  margin: 0 0 .5rem;
   font-size: 13px;
 }
 

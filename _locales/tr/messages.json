@@ -23,6 +23,9 @@
   "more": {
     "message": "Diğer"
   },
+  "taskActions": {
+    "message": "İşlemler"
+  },
   "exportSummary": {
     "message": "Görevleri dışa aktar (CSV)"
   },
@@ -37,6 +40,30 @@
   },
   "noTasks": {
     "message": "Henüz görev yok."
+  },
+  "noTasksHint": {
+    "message": "Yukarıdaki kutuya bir görev adı yazıp Enter'a basın; süre hemen başlar."
+  },
+  "noMatches": {
+    "message": "“$query$” ile eşleşen görev yok.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Yeni görev olarak ekleyip başlatmak için Enter'a basın."
+  },
+  "popupKeys": {
+    "message": "Listede: N yeni görev · / bul · ↑ ↓ gezin · Boşluk başlat/durdur"
+  },
+  "findOrAdd": {
+    "message": "Görev bul veya ekle"
+  },
+  "findHint": {
+    "message": "Yazdıkça liste süzülür. Enter bu addaki görevi başlatır; yoksa önce ekler."
   },
   "noProject": {
     "message": "Projesiz"
@@ -133,6 +160,42 @@
         "example": "Design review"
       }
     }
+  },
+  "taskDeleted": {
+    "message": "“$name$” silindi.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "“$name$” sıfırlandı.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "“$name$” arşivlendi.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Tüm görevler silindi."
+  },
+  "allReset": {
+    "message": "Tüm görevler sıfırlandı."
+  },
+  "undo": {
+    "message": "Geri al"
   },
   "confirmResetAll": {
     "message": "Tüm görevlerin süresi ve oturum geçmişi sıfırlansın mı?"
@@ -268,6 +331,55 @@
   },
   "backupInvalid": {
     "message": "Bu dosya bir Simple Time Tracker yedeği değil."
+  },
+  "autoBackup": {
+    "message": "Her günün yedeğini bu bilgisayarda sakla"
+  },
+  "autoBackupHint": {
+    "message": "Tarayıcı açıkken günde bir kez alınır. Son 7 gün saklanır, yalnızca bu tarayıcıda."
+  },
+  "dailyBackups": {
+    "message": "Günlük yedekler"
+  },
+  "noDailyBackups": {
+    "message": "Henüz günlük yedek yok."
+  },
+  "beforeRestore": {
+    "message": "Son geri yüklemeden önce"
+  },
+  "backupSummary": {
+    "message": "Görev: $count$ · Toplam $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Geri yükle"
+  },
+  "confirmRestoreDay": {
+    "message": "Görevleriniz bu yedekle ($date$) değiştirilsin mi? Şu anki hâlleri “Son geri yüklemeden önce” olarak saklanır.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Yedek geri yüklendi: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
   },
   "saved": {
     "message": "Kaydedildi."

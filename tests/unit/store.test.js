@@ -53,6 +53,22 @@ describe('TaskStore', () => {
     expect(await storage.local.get(null)).toEqual({ 'log:b': [[5, 6]] });
   });
 
+  it('restores deleted and reset tasks with their sessions', async () => {
+    await store.save([task('a', { time: 90 }), task('b', { time: 30 })]);
+    await store.addSessions([{ taskId: 'a', session: [1, 91] }]);
+    const before = { tasks: await store.list(), logs: await store.logs() };
+
+    await store.removeAll();
+    await store.restore(before.tasks, before.logs);
+    expect(await store.list()).toEqual(before.tasks);
+    expect(await store.logs()).toEqual({ a: [[1, 91]] });
+
+    // A session added after the snapshot goes again, as does a log the task did not have.
+    await store.addSessions([{ taskId: 'a', session: [100, 110] }, { taskId: 'b', session: [100, 130] }]);
+    await store.restore(before.tasks, before.logs);
+    expect(await store.logs()).toEqual({ a: [[1, 91]] });
+  });
+
   it('removeAll leaves settings alone', async () => {
     await storage.local.set({ sort_by: 'name' });
     await store.save([task('a')]);

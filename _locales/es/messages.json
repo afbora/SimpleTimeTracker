@@ -23,6 +23,9 @@
   "more": {
     "message": "Más"
   },
+  "taskActions": {
+    "message": "Acciones"
+  },
   "exportSummary": {
     "message": "Exportar tareas (CSV)"
   },
@@ -37,6 +40,30 @@
   },
   "noTasks": {
     "message": "Todavía no hay tareas."
+  },
+  "noTasksHint": {
+    "message": "Escribe el nombre de una tarea en el cuadro de arriba y pulsa Intro para empezar a medir el tiempo."
+  },
+  "noMatches": {
+    "message": "Ninguna tarea coincide con «$query$».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Pulsa Intro para añadirla como tarea nueva e iniciarla."
+  },
+  "popupKeys": {
+    "message": "En la lista: N nueva tarea · / buscar · ↑ ↓ moverse · Espacio iniciar/detener"
+  },
+  "findOrAdd": {
+    "message": "Buscar o añadir una tarea"
+  },
+  "findHint": {
+    "message": "Al escribir se filtra la lista. Intro inicia la tarea con este nombre o la crea primero."
   },
   "noProject": {
     "message": "Sin proyecto"
@@ -133,6 +160,42 @@
         "example": "Design review"
       }
     }
+  },
+  "taskDeleted": {
+    "message": "Tarea «$name$» eliminada.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "Tarea «$name$» reiniciada.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "Tarea «$name$» archivada.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Se eliminaron todas las tareas."
+  },
+  "allReset": {
+    "message": "Se reiniciaron todas las tareas."
+  },
+  "undo": {
+    "message": "Deshacer"
   },
   "confirmResetAll": {
     "message": "¿Reiniciar el tiempo y el historial de sesiones de todas las tareas?"
@@ -268,6 +331,55 @@
   },
   "backupInvalid": {
     "message": "Este archivo no es una copia de seguridad de Simple Time Tracker."
+  },
+  "autoBackup": {
+    "message": "Guardar una copia de cada día en este equipo"
+  },
+  "autoBackupHint": {
+    "message": "Se crea una vez al día mientras el navegador está abierto. Se guardan los últimos 7 días, solo en este navegador."
+  },
+  "dailyBackups": {
+    "message": "Copias diarias"
+  },
+  "noDailyBackups": {
+    "message": "Todavía no hay copias diarias."
+  },
+  "beforeRestore": {
+    "message": "Antes de la última restauración"
+  },
+  "backupSummary": {
+    "message": "Tareas: $count$ · Total $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Restaurar"
+  },
+  "confirmRestoreDay": {
+    "message": "¿Sustituir tus tareas por esta copia ($date$)? El estado actual se guarda como «Antes de la última restauración».",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Copia restaurada: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
   },
   "saved": {
     "message": "Guardado."

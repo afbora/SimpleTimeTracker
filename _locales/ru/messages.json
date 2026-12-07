@@ -23,6 +23,9 @@
   "more": {
     "message": "Ещё"
   },
+  "taskActions": {
+    "message": "Действия"
+  },
   "exportSummary": {
     "message": "Экспорт задач (CSV)"
   },
@@ -37,6 +40,30 @@
   },
   "noTasks": {
     "message": "Задач пока нет."
+  },
+  "noTasksHint": {
+    "message": "Введите название задачи в поле выше и нажмите Enter, чтобы начать отсчёт времени."
+  },
+  "noMatches": {
+    "message": "Нет задач по запросу «$query$».",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Нажмите Enter, чтобы добавить её как новую задачу и запустить."
+  },
+  "popupKeys": {
+    "message": "В списке: N — новая задача · / — поиск · ↑ ↓ — переход · Пробел — старт/стоп"
+  },
+  "findOrAdd": {
+    "message": "Найти или добавить задачу"
+  },
+  "findHint": {
+    "message": "Ввод фильтрует список. Enter запускает задачу с этим названием или сначала создаёт её."
   },
   "noProject": {
     "message": "Без проекта"
@@ -133,6 +160,42 @@
         "example": "Design review"
       }
     }
+  },
+  "taskDeleted": {
+    "message": "Задача «$name$» удалена.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "Задача «$name$» сброшена.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "Задача «$name$» перенесена в архив.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Все задачи удалены."
+  },
+  "allReset": {
+    "message": "Все задачи сброшены."
+  },
+  "undo": {
+    "message": "Отменить"
   },
   "confirmResetAll": {
     "message": "Сбросить время и историю сессий всех задач?"
@@ -268,6 +331,55 @@
   },
   "backupInvalid": {
     "message": "Этот файл не является резервной копией Simple Time Tracker."
+  },
+  "autoBackup": {
+    "message": "Сохранять резервную копию за каждый день на этом компьютере"
+  },
+  "autoBackupHint": {
+    "message": "Создаётся раз в день, пока браузер открыт. Хранятся последние 7 дней, только в этом браузере."
+  },
+  "dailyBackups": {
+    "message": "Ежедневные копии"
+  },
+  "noDailyBackups": {
+    "message": "Ежедневных копий пока нет."
+  },
+  "beforeRestore": {
+    "message": "До последнего восстановления"
+  },
+  "backupSummary": {
+    "message": "Задач: $count$ · Всего $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Восстановить"
+  },
+  "confirmRestoreDay": {
+    "message": "Заменить задачи этой копией ($date$)? Текущее состояние сохранится как «До последнего восстановления».",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Копия восстановлена: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
   },
   "saved": {
     "message": "Сохранено."

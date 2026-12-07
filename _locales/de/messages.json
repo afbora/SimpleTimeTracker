@@ -23,6 +23,9 @@
   "more": {
     "message": "Mehr"
   },
+  "taskActions": {
+    "message": "Aktionen"
+  },
   "exportSummary": {
     "message": "Aufgaben exportieren (CSV)"
   },
@@ -37,6 +40,30 @@
   },
   "noTasks": {
     "message": "Noch keine Aufgaben."
+  },
+  "noTasksHint": {
+    "message": "Geben Sie oben einen Aufgabennamen ein und drücken Sie Enter, um die Zeiterfassung zu starten."
+  },
+  "noMatches": {
+    "message": "Keine Aufgabe passt zu „$query$“.",
+    "placeholders": {
+      "query": {
+        "content": "$1",
+        "example": "report"
+      }
+    }
+  },
+  "noMatchesHint": {
+    "message": "Mit Enter als neue Aufgabe hinzufügen und starten."
+  },
+  "popupKeys": {
+    "message": "In der Liste: N neue Aufgabe · / suchen · ↑ ↓ wechseln · Leertaste starten/stoppen"
+  },
+  "findOrAdd": {
+    "message": "Suchen oder hinzufügen"
+  },
+  "findHint": {
+    "message": "Beim Tippen wird die Liste gefiltert. Enter startet die Aufgabe mit diesem Namen oder legt sie vorher an."
   },
   "noProject": {
     "message": "Ohne Projekt"
@@ -133,6 +160,42 @@
         "example": "Design review"
       }
     }
+  },
+  "taskDeleted": {
+    "message": "„$name$“ gelöscht.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "„$name$“ zurückgesetzt.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "„$name$“ archiviert.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Alle Aufgaben gelöscht."
+  },
+  "allReset": {
+    "message": "Alle Aufgaben zurückgesetzt."
+  },
+  "undo": {
+    "message": "Rückgängig"
   },
   "confirmResetAll": {
     "message": "Zeit und Sitzungsverlauf aller Aufgaben zurücksetzen?"
@@ -268,6 +331,55 @@
   },
   "backupInvalid": {
     "message": "Diese Datei ist keine Simple-Time-Tracker-Sicherung."
+  },
+  "autoBackup": {
+    "message": "Jeden Tag eine Sicherung auf diesem Computer behalten"
+  },
+  "autoBackupHint": {
+    "message": "Wird einmal am Tag erstellt, während der Browser geöffnet ist. Die letzten 7 Tage bleiben erhalten, nur in diesem Browser."
+  },
+  "dailyBackups": {
+    "message": "Tägliche Sicherungen"
+  },
+  "noDailyBackups": {
+    "message": "Noch keine tägliche Sicherung."
+  },
+  "beforeRestore": {
+    "message": "Vor der letzten Wiederherstellung"
+  },
+  "backupSummary": {
+    "message": "Aufgaben: $count$ · Gesamt $time$",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      },
+      "time": {
+        "content": "$2",
+        "example": "12:30"
+      }
+    }
+  },
+  "restore": {
+    "message": "Wiederherstellen"
+  },
+  "confirmRestoreDay": {
+    "message": "Ihre Aufgaben durch diese Sicherung ($date$) ersetzen? Der aktuelle Stand bleibt als „Vor der letzten Wiederherstellung“ erhalten.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
+  },
+  "dayRestored": {
+    "message": "Sicherung wiederhergestellt: $date$.",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Today, 09:12"
+      }
+    }
   },
   "saved": {
     "message": "Gespeichert."
