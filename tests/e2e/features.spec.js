@@ -298,3 +298,53 @@ test('shows every match while searching, even in a collapsed group', async ({ po
   await popup.getByRole('searchbox').fill('');
   await expect(row(popup, 'Hidden one')).toHaveCount(0);
 });
+
+test('undoes a delete, a reset and a delete all', async ({ popup }) => {
+  await addTask(popup, 'Keep me');
+  await addTask(popup, 'Other');
+  const id = await row(popup, 'Keep me').getAttribute('data-id');
+  await popup.evaluate(async (id) => {
+    const end = Math.floor(Date.now() / 1000);
+    const { [`task:${id}`]: task } = await chrome.storage.local.get(`task:${id}`);
+    await chrome.storage.local.set({ [`task:${id}`]: { ...task, time: 600 }, [`log:${id}`]: [[end - 600, end]] });
+  }, id);
+  await expect(row(popup, 'Keep me').locator('.timer')).toHaveText('0:10:00');
+
+  const toast = popup.getByRole('status').filter({ has: popup.getByRole('button', { name: 'Undo' }) });
+
+  await taskAction(popup, 'Keep me', 'Delete');
+  await popup.locator('#confirm-button').click();
+  await expect(row(popup, 'Keep me')).toHaveCount(0);
+  await expect(toast).toContainText('“Keep me” deleted.');
+  await toast.getByRole('button', { name: 'Undo' }).click();
+  await expect(toast).toBeHidden();
+  await expect(row(popup, 'Keep me').locator('.timer')).toHaveText('0:10:00');
+  expect(await popup.evaluate((id) => chrome.storage.local.get(`log:${id}`), id)).toHaveProperty(`log:${id}`);
+
+  await taskAction(popup, 'Keep me', 'Reset');
+  await popup.locator('#confirm-button').click();
+  await expect(row(popup, 'Keep me').locator('.timer')).toHaveText('0:00:00');
+  await toast.getByRole('button', { name: 'Undo' }).click();
+  await expect(row(popup, 'Keep me').locator('.timer')).toHaveText('0:10:00');
+  await expect(popup.locator('#today')).toHaveText('Today 0:10');
+
+  await popup.getByRole('button', { name: 'More' }).click();
+  await popup.getByRole('button', { name: 'Delete all' }).click();
+  await popup.locator('#confirm-button').click();
+  await expect(popup.locator('.task')).toHaveCount(0);
+  await expect(toast).toContainText('All tasks deleted.');
+  await toast.getByRole('button', { name: 'Undo' }).click();
+  await expect(popup.locator('.task')).toHaveCount(2);
+});
+
+test('lets the undo offer go after a few seconds', async ({ popup }) => {
+  await popup.clock.install();
+  await addTask(popup, 'Gone for good');
+  await taskAction(popup, 'Gone for good', 'Delete');
+  await popup.locator('#confirm-button').click();
+  await expect(popup.locator('#toast')).toBeVisible();
+
+  await popup.clock.runFor(11_000);
+  await expect(popup.locator('#toast')).toBeHidden();
+  await expect(row(popup, 'Gone for good')).toHaveCount(0);
+});

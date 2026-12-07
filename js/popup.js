@@ -16,6 +16,7 @@ const local = chrome.storage.local;
 const $ = (selector) => document.querySelector(selector);
 
 const ADJUST_SECONDS = 5 * 60;
+const UNDO_SECONDS = 10;
 // The week starts on Monday or Sunday depending on where the browser is set up.
 const FIRST_DAY_OF_WEEK = firstDayOfWeek(navigator.language);
 const FLAG_KEYS = ['idle_pending'];
@@ -35,6 +36,8 @@ const state = {
   confirm: null,
   /** What is typed in the find box: the list shows only the tasks that match it. */
   query: '',
+  /** The tasks and sessions as they were before the last delete, reset or archive. */
+  undo: null,
 };
 
 const isWindow = new URLSearchParams(location.search).get('view') === 'window';
@@ -475,6 +478,9 @@ function onMenuKey(event) {
 function showPanel(panel) {
   hideError();
   closeMenu();
+  if (panel !== null) {
+    hideUndo();
+  }
   $('#list').hidden = panel !== null;
   $('#find').hidden = panel !== null;
   $('#idle-banner').hidden = panel !== null || !state.idlePending;
@@ -593,32 +599,36 @@ async function onClick(event) {
         break;
       case 'archive':
         // Archiving can be undone, so it is asked without the red of reset and delete.
-        askConfirm(t('confirmArchive', task.name), t('archive'), () => setArchived(store, id, true, settings), { danger: false });
+        askConfirm(t('confirmArchive', task.name), t('archive'), () => undoable(t('taskArchived', task.name), [id], () => setArchived(store, id, true, settings)), { danger: false });
         break;
       case 'unarchive':
         await setArchived(store, id, false, settings);
         break;
       case 'reset':
-        askConfirm(t('confirmReset', task.name), t('reset'), async () => {
-          const latest = await store.get(task.id);
+        askConfirm(t('confirmReset', task.name), t('reset'), () => undoable(t('taskReset', task.name), [id], async () => {
+          const latest = await store.get(id);
           if (latest) {
             await store.save([resetTask(latest, Date.now())]);
-            await store.clearLogs([latest.id]);
+            await store.clearLogs([id]);
           }
-        });
+        }));
         break;
       case 'delete':
-        askConfirm(t('confirmDelete', task.name), t('delete'), () => store.remove([task.id]));
+        askConfirm(t('confirmDelete', task.name), t('delete'), () => undoable(t('taskDeleted', task.name), [id], () => store.remove([id])));
         break;
       case 'reset-all':
-        askConfirm(t('confirmResetAll'), t('resetAll'), async () => {
+        askConfirm(t('confirmResetAll'), t('resetAll'), () => undoable(t('allReset'), null, async () => {
           const now = Date.now();
-          await store.save(state.tasks.map((item) => resetTask(item, now)));
-          await store.clearLogs(state.tasks.map((item) => item.id));
-        });
+          const tasks = await store.list();
+          await store.save(tasks.map((item) => resetTask(item, now)));
+          await store.clearLogs(tasks.map((item) => item.id));
+        }));
         break;
       case 'delete-all':
-        askConfirm(t('confirmDeleteAll'), t('deleteAll'), () => store.removeAll());
+        askConfirm(t('confirmDeleteAll'), t('deleteAll'), () => undoable(t('allDeleted'), null, () => store.removeAll()));
+        break;
+      case 'undo':
+        await undo();
         break;
       case 'toggle-archived':
         closeMenu();
@@ -703,6 +713,43 @@ async function quickAdd() {
   const project = task.project.trim();
   if (settings.group_by_project && settings.collapsed_groups.includes(project)) {
     await local.set({ collapsed_groups: expandGroup(settings.collapsed_groups, project) });
+  }
+}
+
+/**
+ * Runs a change to the tasks with these ids (null: all of them) and offers to undo it
+ * for a few seconds, by writing them back as they were with their sessions.
+ */
+async function undoable(message, ids, change) {
+  const [tasks, logs] = await Promise.all([store.list(), store.logs()]);
+  const touched = ids === null ? tasks : tasks.filter((task) => ids.includes(task.id));
+  const before = { tasks: touched, logs: Object.fromEntries(touched.map((task) => [task.id, logs[task.id] ?? []])) };
+
+  await change();
+
+  state.undo = before;
+  $('#toast-message').textContent = message;
+  $('#toast').hidden = false;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(hideUndo, UNDO_SECONDS * 1000);
+}
+
+let undoTimer;
+
+function hideUndo() {
+  clearTimeout(undoTimer);
+  state.undo = null;
+  $('#toast').hidden = true;
+}
+
+async function undo() {
+  const before = state.undo;
+  hideUndo();
+
+  if (before) {
+    // Newer than the change, so the restored copy wins wherever copies are merged.
+    const now = Date.now();
+    await store.restore(before.tasks.map((task) => ({ ...task, updatedAt: now })), before.logs);
   }
 }
 

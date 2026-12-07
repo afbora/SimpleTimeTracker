@@ -88,6 +88,12 @@
             <button type="button" class="button" data-action="cancel" data-i18n="cancel">Cancel</button>
         </div>
     </form>
+
+    <!-- After a delete, reset or archive, for a few seconds -->
+    <div id="toast" role="status" hidden>
+        <span id="toast-message"></span>
+        <button type="button" class="toast-button" data-action="undo" data-i18n="undo">Undo</button>
+    </div>
 </main>
 
 <footer id="footer">

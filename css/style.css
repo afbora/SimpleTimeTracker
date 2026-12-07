@@ -547,6 +547,44 @@ textarea:focus {
   border-radius: 3px;
 }
 
+/* "Deleted. Undo", kept in view at the bottom while the list scrolls */
+#toast {
+  position: sticky;
+  bottom: .5rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 .75rem .5rem;
+  padding: .4rem .4rem .4rem .75rem;
+  color: var(--bg);
+  background: var(--fg);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+
+#toast-message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast-button {
+  flex: none;
+  padding: .2rem .5rem;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toast-button:hover,
+.toast-button:focus-visible {
+  border-color: currentColor;
+  outline: none;
+}
+
 /* Footer
 ----------------------------------------------------------------------------- */
 

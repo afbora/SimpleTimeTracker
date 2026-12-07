@@ -158,6 +158,42 @@
       }
     }
   },
+  "taskDeleted": {
+    "message": "Attività «$name$» eliminata.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "Attività «$name$» azzerata.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "Attività «$name$» archiviata.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Tutte le attività sono state eliminate."
+  },
+  "allReset": {
+    "message": "Tutte le attività sono state azzerate."
+  },
+  "undo": {
+    "message": "Annulla"
+  },
   "confirmResetAll": {
     "message": "Azzerare il tempo e la cronologia delle sessioni di tutte le attività?"
   },

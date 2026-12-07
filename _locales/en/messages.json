@@ -158,6 +158,42 @@
       }
     }
   },
+  "taskDeleted": {
+    "message": "“$name$” deleted.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "“$name$” reset.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "“$name$” archived.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "All tasks deleted."
+  },
+  "allReset": {
+    "message": "All tasks reset."
+  },
+  "undo": {
+    "message": "Undo"
+  },
   "confirmResetAll": {
     "message": "Reset the time and session history of all tasks?"
   },

@@ -158,6 +158,42 @@
       }
     }
   },
+  "taskDeleted": {
+    "message": "Задача «$name$» удалена.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "Задача «$name$» сброшена.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "Задача «$name$» перенесена в архив.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Все задачи удалены."
+  },
+  "allReset": {
+    "message": "Все задачи сброшены."
+  },
+  "undo": {
+    "message": "Отменить"
+  },
   "confirmResetAll": {
     "message": "Сбросить время и историю сессий всех задач?"
   },

@@ -158,6 +158,42 @@
       }
     }
   },
+  "taskDeleted": {
+    "message": "„$name$“ gelöscht.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "„$name$“ zurückgesetzt.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "„$name$“ archiviert.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Alle Aufgaben gelöscht."
+  },
+  "allReset": {
+    "message": "Alle Aufgaben zurückgesetzt."
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
   "confirmResetAll": {
     "message": "Zeit und Sitzungsverlauf aller Aufgaben zurücksetzen?"
   },

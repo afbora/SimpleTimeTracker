@@ -158,6 +158,42 @@
       }
     }
   },
+  "taskDeleted": {
+    "message": "Tâche « $name$ » supprimée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "Tâche « $name$ » réinitialisée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "Tâche « $name$ » archivée.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Toutes les tâches ont été supprimées."
+  },
+  "allReset": {
+    "message": "Toutes les tâches ont été réinitialisées."
+  },
+  "undo": {
+    "message": "Annuler"
+  },
   "confirmResetAll": {
     "message": "Réinitialiser la durée et l’historique des sessions de toutes les tâches ?"
   },

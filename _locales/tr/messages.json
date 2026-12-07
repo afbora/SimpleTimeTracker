@@ -158,6 +158,42 @@
       }
     }
   },
+  "taskDeleted": {
+    "message": "“$name$” silindi.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskReset": {
+    "message": "“$name$” sıfırlandı.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "taskArchived": {
+    "message": "“$name$” arşivlendi.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Design review"
+      }
+    }
+  },
+  "allDeleted": {
+    "message": "Tüm görevler silindi."
+  },
+  "allReset": {
+    "message": "Tüm görevler sıfırlandı."
+  },
+  "undo": {
+    "message": "Geri al"
+  },
   "confirmResetAll": {
     "message": "Tüm görevlerin süresi ve oturum geçmişi sıfırlansın mı?"
   },
